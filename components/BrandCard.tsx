@@ -43,6 +43,24 @@ export function BrandCard({
       if (sessionStorage.getItem(revealKey)) setRevealed(true);
     } catch {}
   }, [revealKey]);
+  // "Werkte de code?": één antwoord per merk per sessie. Het antwoord gaat als event 'works' of
+  // 'fails' naar de statistiek, zodat in het beheer te zien is welke codes niet meer werken.
+  const [verdict, setVerdict] = useState<"works" | "fails" | null>(null);
+  const verdictKey = `kortio-verdict-${brand.id}`;
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(verdictKey);
+      if (saved === "works" || saved === "fails") setVerdict(saved);
+    } catch {}
+  }, [verdictKey]);
+  function answer(value: "works" | "fails") {
+    if (verdict) return;
+    setVerdict(value);
+    track(value, brand.id);
+    try {
+      sessionStorage.setItem(verdictKey, value);
+    } catch {}
+  }
   // Affiliate-links krijgen de merk-slug als sub-id mee (zie withClickRef).
   const website = withClickRef(safeWebURL(brand.website_url), slugify(brand.name));
   const source = safeWebURL(brand.url_image);
@@ -244,6 +262,27 @@ export function BrandCard({
               : ""}
         </span>
       </div>
+      {revealed && brand.code && (
+        <div className="code-feedback">
+          {verdict === null ? (
+            <>
+              <span>Werkte de code?</span>
+              <button type="button" onClick={() => answer("works")}>
+                Ja
+              </button>
+              <button type="button" onClick={() => answer("fails")}>
+                Nee
+              </button>
+            </>
+          ) : (
+            <p role="status">
+              {verdict === "works"
+                ? "Fijn, bedankt voor het melden."
+                : "Bedankt voor het melden. We kijken de code na."}
+            </p>
+          )}
+        </div>
+      )}
       {appLink && (
         <a
           className="app-promo"

@@ -2,7 +2,7 @@ import { supabase } from "./supabase";
 
 // Eigen, privacyvriendelijke statistiek: geen cookies, geen IP. Alleen een willekeurige id
 // per browsersessie (sessionStorage), zodat we unieke bezoekers per dag kunnen tellen.
-export type WebEvent = "view" | "reveal" | "copy" | "shop";
+export type WebEvent = "view" | "reveal" | "copy" | "shop" | "works" | "fails";
 
 function visitor(): string {
   try {

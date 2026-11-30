@@ -20,6 +20,8 @@ type BrandRow = {
   copies: number;
   shops: number;
   visitors: number;
+  works: number; // "Werkte de code?" → Ja
+  fails: number; // "Werkte de code?" → Nee
   pageViews: number; // weergaven van de eigen merkpagina /m/<merk>
 };
 type Referrer = { referrer: string; views: number; visitors: number };
@@ -116,6 +118,9 @@ export default function WebStats() {
           copies: Number(r.copies),
           shops: Number(r.shops),
           visitors: Number(r.visitors),
+          // Kolommen uit sql/2026-11-30-web-events-feedback.sql; 0 als die nog niet gedraaid is.
+          works: Number(r.works ?? 0),
+          fails: Number(r.fails ?? 0),
         })),
       );
       setLoading(false);
@@ -366,6 +371,8 @@ export default function WebStats() {
               <th className="px-3 py-2 text-right">Code onthuld</th>
               <th className="px-3 py-2 text-right">Opnieuw gekopieerd</th>
               <th className="px-3 py-2 text-right">Naar webshop</th>
+              <th className="px-3 py-2 text-right">Werkte</th>
+              <th className="px-3 py-2 text-right">Werkte niet</th>
             </tr>
           </thead>
           <tbody>
@@ -376,11 +383,20 @@ export default function WebStats() {
                 <td className="px-3 py-2 text-right font-semibold">{b.reveals}</td>
                 <td className="px-3 py-2 text-right">{b.copies}</td>
                 <td className="px-3 py-2 text-right">{b.shops}</td>
+                <td className="px-3 py-2 text-right">{b.works}</td>
+                {/* Meer "nee" dan "ja": de code is waarschijnlijk verlopen. */}
+                <td
+                  className={`px-3 py-2 text-right ${
+                    b.fails > b.works ? "font-semibold text-red-700" : ""
+                  }`}
+                >
+                  {b.fails}
+                </td>
               </tr>
             ))}
             {!loading && !brandError && brandTable.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-slate-400">
+                <td colSpan={7} className="px-3 py-6 text-center text-slate-400">
                   Nog geen codes onthuld.
                 </td>
               </tr>
@@ -391,7 +407,9 @@ export default function WebStats() {
 
       <p className="text-xs text-slate-400 mt-3">
         Bezoeker = één browsersessie. "Code onthuld" kopieert de code ook meteen; "Opnieuw
-        gekopieerd" telt extra klikken daarna. Gemeten sinds 25 november 2026, zonder cookies.
+        gekopieerd" telt extra klikken daarna. "Werkte" en "Werkte niet" zijn de antwoorden op de
+        vraag "Werkte de code?" na het onthullen (sinds 30 november 2026); een rood getal betekent
+        meer nee dan ja. Gemeten sinds 25 november 2026, zonder cookies.
       </p>
     </section>
   );

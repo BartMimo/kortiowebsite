@@ -3146,3 +3146,37 @@ img {
     flex: 1 1 0;
   }
 }
+
+/* "Werkte de code?" onder een onthulde code */
+.code-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.code-feedback span {
+  flex: 1;
+  font-weight: 600;
+}
+.code-feedback button {
+  min-width: 62px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #c9d3e6;
+  border-radius: 100px;
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.code-feedback button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.code-feedback p {
+  font-size: 13px;
+  color: var(--muted);
+}
