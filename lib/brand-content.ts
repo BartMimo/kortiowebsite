@@ -1550,7 +1550,7 @@ export const brandContent: Record<string, BrandContent> = {
   },
   snuggs: {
     about:
-      "Snuggs verkoopt menstruatieondergoed.",
+      "Snuggs verkoopt absorberend ondergoed: menstruatieondergoed, incontinentieondergoed en menstruatiezwemkleding.",
     checked: "2026-11-30",
   },
   squarespace: {
