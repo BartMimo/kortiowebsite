@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-export { safeWebURL, isCurrentBrand } from "./brand-utils";
+export { safeWebURL, isCurrentBrand, withClickRef } from "./brand-utils";
 export type Category = { id: string; name: string };
 export type Brand = {
   id: string;

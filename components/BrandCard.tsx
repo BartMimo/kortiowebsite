@@ -2,22 +2,30 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Copy, ExternalLink, Scissors, Star } from "lucide-react";
 import { track } from "../lib/track";
-import { Brand, safeWebURL } from "../lib/catalog";
+import { Brand, safeWebURL, withClickRef } from "../lib/catalog";
 import { imageKey } from "../lib/brand-utils";
+import { slugify } from "../lib/slug";
+import { offerText } from "../lib/brand-seo";
 import { brandImages } from "../lib/brand-images";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
 // href: link naar de merkpagina (overzicht en categoriepagina's). Op de merkpagina zelf niet.
 // headingLevel: h2 op de merkpagina (direct onder de h1), anders h3 onder de h2 van het overzicht.
+// variant "hero": de grote bon bovenaan de merkpagina. facts: korte feiten onder de korting.
+// Herontwerp december 2026: de korting is het grootste element; de merknaam staat klein bovenaan.
 export function BrandCard({
   brand,
   href,
   logoAlt = "",
   headingLevel: Heading = "h3",
+  variant = "grid",
+  facts = [],
 }: {
   brand: Brand;
   href?: string;
   logoAlt?: string;
   headingLevel?: "h2" | "h3";
+  variant?: "grid" | "hero";
+  facts?: string[];
 }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -35,7 +43,8 @@ export function BrandCard({
       if (sessionStorage.getItem(revealKey)) setRevealed(true);
     } catch {}
   }, [revealKey]);
-  const website = safeWebURL(brand.website_url);
+  // Affiliate-links krijgen de merk-slug als sub-id mee (zie withClickRef).
+  const website = withClickRef(safeWebURL(brand.website_url), slugify(brand.name));
   const source = safeWebURL(brand.url_image);
   let fingerprint = 5381;
   for (const character of imageKey(brand.url_image))
@@ -100,8 +109,23 @@ export function BrandCard({
           timeZone: "Europe/Amsterdam",
         }).format(new Date(brand.valid_until))
       : null;
+  const hero = variant === "hero";
+  // "€25 Korting" -> "€25 korting"; eigennamen en de merknaam blijven staan.
+  const offer = offerText(brand.discount_text, [brand.name]);
+  // Lange aanbiedingen ("15% extra korting op geselecteerde ASICS") krijgen een kleiner lettertype.
+  const longOffer = offer.length > 22;
+  // Op de bon zegt de knop wat er gebeurt; bij een lange merknaam past dat niet op één regel.
+  const revealLabel = !hero
+    ? "Toon code"
+    : !website
+      ? "Toon de code"
+      : brand.name.length <= 14
+        ? `Toon code en open ${brand.name}`
+        : "Toon code en open de webshop";
   return (
-    <article className={`brand-card${brand.is_featured ? " is-featured" : ""}`}>
+    <article
+      className={`brand-card${brand.is_featured ? " is-featured" : ""}${hero ? " is-hero" : ""}`}
+    >
       <div className="brand-card-top">
         <div className="brand-image">
           {image && !imageFailed ? (
@@ -118,6 +142,9 @@ export function BrandCard({
             brand.name.slice(0, 2).toUpperCase()
           )}
         </div>
+        <Heading className="brand-card-name">
+          {href ? <Link to={href}>{brand.name}</Link> : brand.name}
+        </Heading>
         {brand.category_name && (
           <span className="category-badge">{brand.category_name}</span>
         )}
@@ -128,13 +155,21 @@ export function BrandCard({
           Uitgelicht
         </span>
       )}
-      <Heading className="brand-card-name">
-        {href ? <Link to={href}>{brand.name}</Link> : brand.name}
-      </Heading>
-      <p className="brand-offer">
-        {brand.discount_text || "Bekijk het aanbod bij dit merk."}
+      <p className={`brand-offer${longOffer ? " is-long" : ""}`}>
+        {offer || "Bekijk het aanbod bij dit merk."}
       </p>
       {until && <p className="brand-validity">Geldig t/m {until}</p>}
+      {facts.length > 0 && (
+        <ul className="brand-facts">
+          {facts.map((fact) => (
+            <li key={fact}>
+              <Check aria-hidden="true" />
+              {fact}
+            </li>
+          ))}
+        </ul>
+      )}
+      {hero && <div className="ticket-perforation" aria-hidden="true" />}
       {brand.code ? (
         <div className={`coupon-wrap ${revealed ? "is-open" : ""}`}>
           <button
@@ -163,7 +198,7 @@ export function BrandCard({
                 <span key={side} className={`tear tear-${side}`} aria-hidden="true">
                   <span className="tear-label">
                     <Scissors />
-                    Tik om de code te zien
+                    {revealLabel}
                   </span>
                 </span>
               ))}
@@ -172,6 +207,17 @@ export function BrandCard({
         </div>
       ) : (
         <p className="copy-note">Voor dit aanbod is geen code beschikbaar.</p>
+      )}
+      {hero && brand.code && !revealed && website && (
+        <p className="reveal-explainer">
+          De code wordt gekopieerd. De webshop opent in een nieuw tabblad.
+        </p>
+      )}
+      {revealed && brand.code && (
+        <p className="reveal-hint">
+          <Check aria-hidden="true" />
+          Plak de code bij het afrekenen in de webshop.
+        </p>
       )}
       <div className="brand-card-bottom">
         {website ? (

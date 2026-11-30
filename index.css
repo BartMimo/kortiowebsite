@@ -2689,3 +2689,451 @@ img {
     padding-bottom: 60px;
   }
 }
+
+/* ==========================================================================
+   Herontwerp december 2026
+   De korting is het grootste element; merknaam en logo staan klein bovenaan.
+   Dit blok staat bewust onderaan: het gaat voor op de oudere regels hierboven,
+   ook op die in de media queries.
+   ========================================================================== */
+
+/* --- Kaart ---------------------------------------------------------------- */
+.brand-card {
+  padding: 20px;
+  border-radius: 20px;
+}
+.brand-card-top {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.brand-image {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.brand-card h3,
+.brand-card h2.brand-card-name {
+  flex: 1;
+  min-width: 0;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.category-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.featured-badge {
+  margin-bottom: 10px;
+}
+.brand-offer {
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.brand-offer.is-long {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.brand-validity {
+  font-size: 12px;
+  margin: -8px 0 14px;
+}
+/* Uitgelicht: rustiger dan de gouden gloed, zodat het bij blauw en mint past. */
+.brand-card.is-featured {
+  border: 1px solid #e3c768;
+  box-shadow: none;
+  background: #fffdf6;
+}
+.brand-card.is-featured:hover {
+  border-color: #d4a72c;
+  box-shadow: 0 9px 25px #1b345409;
+}
+/* De knop: egaal blauw in plaats van gestreept. */
+.coupon-cover,
+.tear {
+  background: var(--blue);
+}
+.tear {
+  box-shadow: none;
+}
+.coupon-cover:hover,
+.coupon-cover.tearing {
+  background: none;
+}
+.tear-label {
+  font-family: var(--heading);
+  font-size: 15px;
+  font-weight: 800;
+}
+.coupon-button {
+  min-height: 52px;
+}
+.coupon-button code {
+  font-size: 15px;
+}
+.brand-card-bottom {
+  margin-top: 14px;
+}
+.brand-card-bottom a {
+  font-size: 13px;
+}
+.copy-note {
+  font-size: 12px;
+}
+.reveal-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f6948;
+}
+.reveal-hint svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.reveal-explainer {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.brand-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: -4px 0 18px;
+}
+.brand-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14532d;
+  background: var(--mint);
+  border-radius: 100px;
+  padding: 6px 11px;
+}
+.brand-facts svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- De bon bovenaan de merkpagina ---------------------------------------- */
+.brand-card.is-hero {
+  padding: 26px;
+  box-shadow: 0 10px 30px #17283e0f;
+}
+.brand-card.is-hero:hover {
+  border-color: var(--line);
+}
+.brand-card.is-hero .brand-offer {
+  font-size: clamp(40px, 7vw, 58px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.brand-card.is-hero .brand-offer.is-long {
+  font-size: clamp(24px, 4vw, 32px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.brand-card.is-hero .coupon-button {
+  min-height: 60px;
+}
+.brand-card.is-hero .coupon-button code {
+  font-size: 18px;
+}
+.brand-card.is-hero .tear-label {
+  font-size: 16px;
+}
+/* Scheurlijn met twee inkepingen, zoals bij een kortingsbon. */
+.ticket-perforation {
+  position: relative;
+  border-top: 2px dashed #d5dce8;
+  margin: 4px -12px 22px;
+}
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.ticket-perforation::before {
+  left: -25px;
+}
+.ticket-perforation::after {
+  right: -25px;
+}
+
+/* --- Merkpagina ----------------------------------------------------------- */
+.merk-bg {
+  background: var(--paper);
+}
+.merk-main {
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+  padding: 32px 0 64px;
+}
+.merk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 8px;
+}
+.merk-content {
+  min-width: 0;
+}
+.merk-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.merk-panel-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.merk-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.merk-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  counter-reset: merk-step;
+}
+.merk-steps li {
+  counter-increment: merk-step;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.merk-steps li::before {
+  content: counter(merk-step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eef3ff;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.merk-related {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.merk-related li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-top: 1px solid #eef1f6;
+  font-size: 15px;
+}
+.merk-related li:first-child {
+  border-top: 0;
+}
+.merk-related a {
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+}
+.merk-related a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.merk-related span {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-size: 14px;
+  text-align: right;
+  max-width: 45%;
+}
+@media (min-width: 960px) {
+  .merk-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+  }
+  .merk-aside {
+    position: sticky;
+    top: 108px;
+  }
+}
+
+/* --- Bovenbalk: zoeken in plaats van de app-knop -------------------------- */
+.header-search {
+  position: relative;
+  flex: 0 1 260px;
+  min-width: 0;
+  margin-left: auto;
+}
+.header-search input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #d6deea;
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 0 12px 0 38px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.header-search svg {
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.header-app-link {
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .header-app-link {
+    display: none;
+  }
+  .header-search {
+    flex: 1 1 auto;
+  }
+  .header-search input {
+    font-size: 16px;
+  }
+}
+
+/* --- Homepage: zoekveld als middelpunt ------------------------------------ */
+.catalog-intro {
+  padding: 48px 0 40px;
+  text-align: center;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.catalog-intro h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+.hero-search {
+  flex: none;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.hero-search input {
+  height: 62px;
+  border: 2px solid var(--blue);
+  border-radius: 16px;
+  padding: 12px 52px;
+  font-size: 17px;
+  box-shadow: 0 10px 30px #245bf31f;
+}
+.hero-search > svg {
+  left: 19px;
+  top: 21px;
+  width: 21px;
+  height: 21px;
+  color: var(--blue);
+}
+.hero-search button {
+  top: 12px;
+  right: 12px;
+}
+.catalog-intro-copy {
+  max-width: 560px;
+  margin: 18px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.catalog-body {
+  padding-top: 32px;
+}
+.catalog-toolbar {
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+@media (max-width: 520px) {
+  .catalog-intro {
+    padding: 28px 0 26px;
+  }
+  .catalog-intro h1 {
+    font-size: 30px;
+    margin-bottom: 18px;
+  }
+  .hero-search input {
+    height: 56px;
+    font-size: 16px;
+    padding: 12px 46px;
+  }
+  .hero-search > svg {
+    left: 16px;
+    top: 18px;
+    width: 20px;
+    height: 20px;
+  }
+  .hero-search button {
+    top: 9px;
+    right: 9px;
+  }
+  .brand-card.is-hero {
+    padding: 20px;
+  }
+  .ticket-perforation {
+    margin: 4px -8px 20px;
+  }
+  .ticket-perforation::before {
+    left: -23px;
+  }
+  .ticket-perforation::after {
+    right: -23px;
+  }
+}

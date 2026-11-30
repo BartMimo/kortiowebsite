@@ -6,7 +6,7 @@ import { BrandCard } from "../components/BrandCard";
 import { AppStoreButton, PlayStoreButton } from "../components/ui/AppStoreButton";
 import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
-import { isCurrentBrand, safeWebURL } from "../lib/catalog";
+import { isCurrentBrand, safeWebURL, withClickRef } from "../lib/catalog";
 import { brandAlias, nameWithAlias } from "../lib/brand-aliases";
 import { brandContent } from "../lib/brand-content";
 import {
@@ -43,6 +43,17 @@ export default function MerkLink() {
         .filter((f) => f)
         .map((f) => f!.source))]
     : [];
+
+  // Korte feiten onder de korting op de bon. Alleen wat letterlijk uit de merkfeiten of de
+  // testdatum volgt: "Gratis verzending" alleen als verzenden zonder voorwaarde gratis is.
+  const returnDays = content?.returns?.text.match(/(\d+) dagen/)?.[1];
+  const cardFacts = [
+    content?.shipping && /^Verzenden is gratis\./.test(content.shipping.text)
+      ? "Gratis verzending"
+      : null,
+    returnDays ? `Retour binnen ${returnDays} dagen` : null,
+    brand?.last_verified_at ? `Getest op ${dateNL(brand.last_verified_at, false)}` : null,
+  ].filter((fact): fact is string => !!fact);
 
   const faq = brand
     ? [
@@ -130,7 +141,8 @@ export default function MerkLink() {
         }
       />
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-xl px-4 py-12">
+      <div className="merk-bg">
+      <main id="main-content" tabIndex={-1} className="merk-main">
         {loading && <p role="status">Een momentje…</p>}
         {!loading && error && (
           <p>
@@ -163,8 +175,10 @@ export default function MerkLink() {
                 Ook gezocht als {alias} kortingscode
               </p>
             )}
+            <div className="merk-layout">
+            <div className="merk-content">
             {expired ? (
-              <div className="mb-6 rounded-xl border p-5">
+              <div className="merk-panel mb-6">
                 <p className="font-semibold">
                   Op dit moment is er geen geldige {brand.name} kortingscode.
                 </p>
@@ -176,7 +190,7 @@ export default function MerkLink() {
                 </p>
                 {safeWebURL(brand.website_url) && (
                   <a
-                    href={safeWebURL(brand.website_url)!}
+                    href={withClickRef(safeWebURL(brand.website_url), key)!}
                     target="_blank"
                     rel="sponsored noopener noreferrer"
                     className="mt-3 inline-block underline"
@@ -187,32 +201,35 @@ export default function MerkLink() {
               </div>
             ) : (
               <>
-                <p className="mb-6 text-sm" style={{ color: "var(--muted)" }}>
+                <p className="mb-4 text-sm" style={{ color: "var(--muted)" }}>
                   {offer ? `${brand.discount_text} bij ${brand.name}` : `Actuele code voor ${brand.name}`}
                   {verified ? ` · getest op ${verified}` : ""}
                   {until ? ` · geldig t/m ${until}` : ""}
                 </p>
-                {/* Mensen zoeken ook op "<merk> code", "korting" en "actiecode" (Search Console nov 2026). */}
-                <p className="mb-6">
-                  Op zoek naar korting bij {brand.name}? Met deze {brand.name} code (ook wel
-                  actiecode of promocode genoemd){" "}
-                  {offer ? `krijg je ${offer}.` : "bespaar je bij het afrekenen."}
-                </p>
+                {/* De bon staat direct onder de kop: de bezoeker komt voor de code, niet voor de tekst. */}
                 <BrandCard
                   brand={brand}
                   logoAlt={`Logo van ${brand.name}`}
                   headingLevel="h2"
+                  variant="hero"
+                  facts={cardFacts}
                 />
-                <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
+                <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
                   Kortio ontvangt mogelijk een vergoeding als je via onze link bestelt. Dat kost
                   jou niets extra.
+                </p>
+                {/* Mensen zoeken ook op "<merk> code", "korting" en "actiecode" (Search Console nov 2026). */}
+                <p className="mt-6">
+                  Op zoek naar korting bij {brand.name}? Met deze {brand.name} code (ook wel
+                  actiecode of promocode genoemd){" "}
+                  {offer ? `krijg je ${offer}.` : "bespaar je bij het afrekenen."}
                 </p>
 
                 <section className="mt-10">
                   <h2 className="mb-3 text-xl font-semibold">
                     Zo gebruik je de {brand.name} kortingscode of actiecode
                   </h2>
-                  <ol className="list-decimal space-y-2 pl-5">
+                  <ol className="merk-steps">
                     <li>
                       Tik hierboven op de code. Hij verschijnt, staat meteen op je klembord en de
                       webshop van {brand.name} opent in een nieuw tabblad.
@@ -248,18 +265,20 @@ export default function MerkLink() {
                     <h2 className="mb-3 text-xl font-semibold">
                       Verzending en retour bij {brand.name}
                     </h2>
-                    {content.shipping && (
-                      <>
-                        <h3 className="font-semibold">Verzenden</h3>
-                        <p className="mb-3 mt-1">{content.shipping.text}</p>
-                      </>
-                    )}
-                    {content.returns && (
-                      <>
-                        <h3 className="font-semibold">Retourneren</h3>
-                        <p className="mt-1">{content.returns.text}</p>
-                      </>
-                    )}
+                    <div className="merk-facts">
+                      {content.shipping && (
+                        <div className="merk-panel">
+                          <h3 className="merk-panel-label">Verzenden</h3>
+                          <p>{content.shipping.text}</p>
+                        </div>
+                      )}
+                      {content.returns && (
+                        <div className="merk-panel">
+                          <h3 className="merk-panel-label">Retourneren</h3>
+                          <p>{content.returns.text}</p>
+                        </div>
+                      )}
+                    </div>
                   </section>
                 )}
                 {!!content.savings?.length && (
@@ -299,36 +318,32 @@ export default function MerkLink() {
               <section className="mt-10">
                 <h2 className="mb-3 text-xl font-semibold">Veelgestelde vragen over {brand.name}</h2>
                 {faq.map((f) => (
-                  <div key={f.q} className="mb-4">
+                  <div key={f.q} className="merk-panel mb-3">
                     <h3 className="font-semibold">{f.q}</h3>
                     <p className="mt-1">{f.a}</p>
                   </div>
                 ))}
               </section>
             )}
+            </div>
 
+            <aside className="merk-aside">
             {related.length > 0 && (
-              <section className="mt-10">
-                <h2 className="mb-3 text-xl font-semibold">
+              <section className="merk-panel">
+                <h2 className="mb-1 text-lg font-semibold">
                   Meer kortingscodes
                   {brand.category_name ? ` voor ${brand.category_name.toLowerCase()}` : ""}
                 </h2>
-                <ul className="grid grid-cols-2 gap-2">
+                <ul className="merk-related">
                   {related.map((b) => (
                     <li key={b.id}>
-                      <Link to={`/m/${slugify(b.name)}`} className="underline">
-                        {b.name} kortingscode
-                      </Link>
-                      {b.discount_text && (
-                        <span className="block text-sm" style={{ color: "var(--muted)" }}>
-                          {b.discount_text}
-                        </span>
-                      )}
+                      <Link to={`/m/${slugify(b.name)}`}>{b.name} kortingscode</Link>
+                      {b.discount_text && <span>{offerText(b.discount_text, [b.name])}</span>}
                     </li>
                   ))}
                 </ul>
                 {category && (
-                  <p className="mt-4">
+                  <p className="mt-3 text-sm">
                     <Link to={`/kortingscodes/${category.slug}`} className="underline">
                       Alle kortingscodes voor {category.label.toLowerCase()}
                     </Link>
@@ -336,6 +351,8 @@ export default function MerkLink() {
                 )}
               </section>
             )}
+            </aside>
+            </div>
           </>
         )}
         {!loading && !error && !brand && (
@@ -358,6 +375,7 @@ export default function MerkLink() {
           </div>
         </section>
       </main>
+      </div>
       <Footer />
     </>
   );

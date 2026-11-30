@@ -1,17 +1,22 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { ArrowDownToLine, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowDownToLine, Menu, Search, X } from "lucide-react";
 import { Logo } from "./ui/Logo";
 
+// Bezoekers komen voor een merk of een categorie, niet voor de app: het menu wijst daarom naar
+// de codes. De app houdt één link rechts en de links in de footer ("Hoe het werkt", "Bekijk de app").
 const links = [
   { label: "Alle merken", to: "/" },
-  { label: "Hoe het werkt", to: "/home#how-it-works" },
-  { label: "De app", to: "/home#screenshots" },
-  { label: "Merk aanmelden", to: "/merk-toevoegen" },
+  { label: "Mode", to: "/kortingscodes/mode" },
+  { label: "Sport", to: "/kortingscodes/sport" },
+  { label: "Beauty", to: "/kortingscodes/beauty" },
+  { label: "Wonen", to: "/kortingscodes/wonen" },
 ];
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const location = useLocation();
+  const navigate = useNavigate();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -37,6 +42,15 @@ export function Navbar() {
       media.removeEventListener("change", onResize);
     };
   }, [open]);
+  // Zoeken vanaf elke pagina: het merkenoverzicht op / leest de zoekterm uit ?q=.
+  function onSearch(e: FormEvent) {
+    e.preventDefault();
+    const term = query.trim();
+    navigate(term ? `/?q=${encodeURIComponent(term)}` : "/");
+    setQuery("");
+  }
+  // Het overzicht zelf heeft al een groot zoekveld; daar geen tweede in de balk.
+  const showSearch = location.pathname !== "/";
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -66,12 +80,24 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-          <Link
-            to="/home#download"
-            className="button button-primary header-download"
-          >
-            Download de app
-            <ArrowDownToLine size={15} aria-hidden="true" />
+          {showSearch && (
+            <form className="header-search" role="search" onSubmit={onSearch}>
+              <Search aria-hidden="true" />
+              <label className="sr-only" htmlFor="header-search-input">
+                Zoek een merk
+              </label>
+              <input
+                id="header-search-input"
+                type="search"
+                autoComplete="off"
+                placeholder="Zoek een merk"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </form>
+          )}
+          <Link to="/home#download" className="nav-link header-app-link">
+            De app
           </Link>
           <button
             ref={toggleRef}
@@ -103,6 +129,9 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <Link to="/merk-toevoegen" className="nav-link">
+                Merk aanmelden
+              </Link>
               <Link to="/home#download" className="button button-primary">
                 Download de app
                 <ArrowDownToLine size={16} aria-hidden="true" />

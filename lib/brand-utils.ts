@@ -37,3 +37,40 @@ export function isCurrentBrand(
     (!brand.valid_until || brand.valid_until.slice(0, 10) >= today)
   );
 }
+// Affiliate-links krijgen de merk-slug mee als sub-id, zodat in het netwerk te zien is welke
+// merkpagina een verkoop opleverde. Awin noemt dat clickref, Daisycon ws. Alle andere links,
+// en links waar al een sub-id in staat, blijven precies zoals ze zijn.
+export function withClickRef(
+  url: string | null | undefined,
+  ref: string,
+): string | null {
+  if (!url) return null;
+  if (!/^[a-z0-9-]{1,50}$/.test(ref)) return url;
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  if (parsed.hash) return url;
+  const query = parsed.searchParams;
+  if (/(^|\.)awin1\.com$/.test(parsed.hostname)) {
+    if (query.get("clickref")) return url;
+    return url.includes("&ued=")
+      ? url.replace("&ued=", `&clickref=${ref}&ued=`)
+      : `${url}${url.includes("?") ? "&" : "?"}clickref=${ref}`;
+  }
+  if (
+    parsed.pathname === "/c/" &&
+    query.has("si") &&
+    query.has("li") &&
+    query.has("wi")
+  ) {
+    if (query.get("ws")) return url;
+    const emptyWs = /([?&])ws=(?=&|$)/;
+    return emptyWs.test(url)
+      ? url.replace(emptyWs, `$1ws=${ref}`)
+      : `${url}&ws=${ref}`;
+  }
+  return url;
+}

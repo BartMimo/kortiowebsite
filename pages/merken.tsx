@@ -9,6 +9,7 @@ import { CTA } from "../components/CTA";
 import { CategoryLinks } from "../components/CategoryLinks";
 import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
+import { popularRank } from "../lib/popular";
 const normalize = (s: string) =>
   s
     .normalize("NFD")
@@ -37,8 +38,10 @@ export default function MerkenPage() {
       )
       .sort(
         (a, b) =>
+          // Standaard: uitgelicht, dan de meest gebruikte merken (lib/popular.ts), dan op naam.
           (sort === "featured"
-            ? Number(b.is_featured) - Number(a.is_featured)
+            ? Number(b.is_featured) - Number(a.is_featured) ||
+              popularRank(slugify(a.name)) - popularRank(slugify(b.name))
             : 0) ||
           (sort === "za"
             ? b.name.localeCompare(a.name, "nl")
@@ -69,54 +72,43 @@ export default function MerkenPage() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro catalog-intro">
+          {/* Herontwerp december 2026: het zoekveld is het middelpunt, direct onder de kop. */}
           <div className="site-container">
-            <div className="section-label">
-              Gratis kortingscodes voor merken &amp; webshops
-            </div>
             <h1>
-              Kortingscodes van jouw
-              <br />
-              <span>favoriete merken.</span>
+              Kortingscodes van jouw <span>favoriete merken.</span>
             </h1>
-            <div className="catalog-intro-bottom">
-              <p className="section-copy">
-                Zoek gratis kortingscodes voor mode, sport, beauty, eten en
-                meer. Kies je merk, kopieer de code en bekijk de voorwaarden in
-                de webshop.
-              </p>
-              <div className="catalog-intro-illustration" aria-hidden="true">
-                <div className="small-ticket">%</div>
-                <div className="small-ticket">€</div>
-              </div>
+            <div className="search-field hero-search">
+              <Search aria-hidden="true" />
+              <label className="sr-only" htmlFor="brand-search">
+                Zoek een merk of kortingscode
+              </label>
+              <input
+                id="brand-search"
+                type="search"
+                autoComplete="off"
+                placeholder="Welk merk zoek je?"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <button
+                  aria-label="Zoekopdracht wissen"
+                  onClick={() => setSearch("")}
+                >
+                  <X aria-hidden="true" />
+                </button>
+              )}
             </div>
+            <p className="catalog-intro-copy">
+              Gratis kortingscodes voor mode, sport, beauty, eten en meer. Tik
+              op een code: hij wordt gekopieerd en de webshop opent.
+            </p>
           </div>
         </section>
         <section className="catalog-body" aria-label="Merken en kortingscodes">
           <div className="site-container">
             <h2 className="sr-only">Vind je merk en kortingscode</h2>
             <div className="catalog-toolbar">
-              <div className="search-field">
-                <Search aria-hidden="true" />
-                <label className="sr-only" htmlFor="brand-search">
-                  Zoek een merk of kortingscode
-                </label>
-                <input
-                  id="brand-search"
-                  type="search"
-                  autoComplete="off"
-                  placeholder="Welk merk zoek je?"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-                {search && (
-                  <button
-                    aria-label="Zoekopdracht wissen"
-                    onClick={() => setSearch("")}
-                  >
-                    <X aria-hidden="true" />
-                  </button>
-                )}
-              </div>
               <div className="sort-control">
                 <label htmlFor="brand-sort">Sorteer op</label>
                 <select
@@ -124,7 +116,7 @@ export default function MerkenPage() {
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
                 >
-                  <option value="featured">Uitgelicht eerst</option>
+                  <option value="featured">Populair eerst</option>
                   <option value="az">Naam A–Z</option>
                   <option value="za">Naam Z–A</option>
                 </select>
