@@ -3137,3 +3137,12 @@ img {
     right: -23px;
   }
 }
+/* Het woordmerk mag niet krimpen als het zoekveld ernaast staat (mobiel). */
+.wordmark {
+  flex-shrink: 0;
+}
+@media (max-width: 800px) {
+  .header-search {
+    flex: 1 1 0;
+  }
+}
