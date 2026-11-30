@@ -169,12 +169,15 @@ export function BrandCard({
             brand.name.slice(0, 2).toUpperCase()
           )}
         </div>
-        <Heading className="brand-card-name">
-          {href ? <Link to={href}>{brand.name}</Link> : brand.name}
-        </Heading>
-        {brand.category_name && (
-          <span className="category-badge">{brand.category_name}</span>
-        )}
+        {/* Naam met de categorie eronder: zo breekt een lange merknaam niet midden in een woord. */}
+        <div className="brand-card-title">
+          <Heading className="brand-card-name">
+            {href ? <Link to={href}>{brand.name}</Link> : brand.name}
+          </Heading>
+          {brand.category_name && (
+            <span className="category-badge">{brand.category_name}</span>
+          )}
+        </div>
       </div>
       {brand.is_featured && (
         <span className="featured-badge">
