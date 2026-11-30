@@ -757,4 +757,941 @@ export const brandContent: Record<string, BrandContent> = {
     },
     checked,
   },
+  // --- Toegevoegd op 30 november 2026 -------------------------------------------------------
+  // Verzending, retour en besparen: opgezocht op de site van het merk en daarna per feit
+  // gecontroleerd of elk bedrag en elke termijn letterlijk op de bronpagina staat. De zin onder
+  // 'about' beschrijft alleen wat het merk verkoopt; bij merken zonder bron is die zin geschreven
+  // op basis van algemene kennis over het merk.
+  "16-08": {
+    about:
+      "16/08 verkoopt kleding voor mannen en vrouwen, zoals jassen, knitwear, shirts, jeans en sportkleding. Ook zijn er cadeaubonnen.",
+    shipping: {
+      text: "De levertijd is 1 tot 2 werkdagen.",
+      source: "https://www.1608wear.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt 14 dagen vanaf de verzenddatum om te retourneren. Bij terugbetaling naar je oorspronkelijke betaalmethode zijn de retourkosten €5,50 binnen Nederland.",
+      source: "https://1608wear.com/pages/retouren",
+    },
+    checked: "2026-11-30",
+  },
+  aaiko: {
+    about:
+      "Aaiko is een modemerk voor vrouwen en meisjes met onder meer blouses, jassen, broeken, jurken en knitwear. Ook zijn er accessoires en een cadeaubon.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €3,95; vanaf €75 is het gratis. Levering duurt 1 tot 2 werkdagen.",
+      source: "https://aaiko.com/pages/shipping",
+    },
+    returns: {
+      text: "Je hebt 14 dagen na ontvangst om te retourneren. Retourneren binnen Nederland en België kost €3,95.",
+      source: "https://aaiko.com/pages/returns",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je €10 korting op je eerste bestelling.",
+        source: "https://aaiko.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "alix-the-label": {
+    about:
+      "Alix The Label verkoopt kleding, zoals truien, shirts, broeken en blazers, via een eigen webshop.",
+    shipping: {
+      text: "Vanaf €150 is verzenden binnen Nederland gratis.",
+      source: "https://www.alixthelabel.com/customer-service",
+    },
+    returns: {
+      text: "Je hebt 14 dagen om te retourneren en betaalt de portokosten van de retour zelf. Ruilen kan op dit moment niet.",
+      source: "https://www.alixthelabel.com/customer-service",
+    },
+    checked: "2026-11-30",
+  },
+  appelhoes: {
+    about:
+      "Appelhoes verkoopt hoesjes en accessoires voor Apple-apparaten, vooral iPhone-hoesjes. Ook zijn er universele en waterdichte hoesjes en telefoonkoorden.",
+    shipping: {
+      text: "Bestel je voor 21:00, dan wordt je bestelling dezelfde dag verzonden.",
+      source: "https://www.appelhoes.nl/",
+    },
+    returns: {
+      text: "Je hebt 60 dagen bedenktijd en ruilen is gratis.",
+      source: "https://www.appelhoes.nl/",
+    },
+    checked: "2026-11-30",
+  },
+  "athletic-bee": {
+    about:
+      "Athletic Bee verkoopt sportkleding, vooral voor vrouwen, zoals leggings, shorts, sportbeha's en tops. Ook zijn er tassen, sokken en andere accessoires.",
+    checked: "2026-11-30",
+  },
+  "be-golden": {
+    about:
+      "Be Golden verkoopt sieraden zoals armbanden, kettingen, ringen en oorbellen. Ook zijn er accessoires, telefoonhoesjes en cadeaubonnen.",
+    shipping: {
+      text: "Bestel je op een werkdag voor 23:59, dan heb je je bestelling de volgende dag in huis.",
+      source: "https://begoldenlabel.com/pages/verzending-levering",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren of ruilen, als de artikelen ongebruikt zijn.",
+      source: "https://begoldenlabel.com/pages/ruilen-retourneren",
+    },
+    checked: "2026-11-30",
+  },
+  "beter-bed": {
+    about:
+      "Beter Bed verkoopt matrassen, bedden, boxsprings, kussens, dekbedden en slaapkamermeubels.",
+    returns: {
+      text: "Je kunt een online bestelling tot 14 dagen na levering ontbinden. Een retourzending per post kost €5,95; ophalen door Beter Bed kost €99.",
+      source: "https://www.beterbed.nl/retourneren",
+    },
+    checked: "2026-11-30",
+  },
+  "bjorn-borg": {
+    about:
+      "Björn Borg verkoopt sportkleding, ondergoed, schoenen, tassen en accessoires voor mannen, vrouwen en kinderen. Ook zijn er badkleding en pyjama's.",
+    returns: {
+      text: "Retourneren kan binnen 30 dagen. Er worden €3,95 retourkosten in rekening gebracht.",
+      source: "https://www.bjornborg.com/nl/faq/retour-and-terugbetalin/",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor e-mailupdates krijg je 10% korting. Dit geldt alleen voor producten tegen de normale prijs.",
+        source: "https://www.bjornborg.com",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "blue-tomato": {
+    about:
+      "Blue Tomato is een webshop voor snowboarden, skiën, surfen en skaten, met de bijbehorende kleding en schoenen.",
+    checked: "2026-11-30",
+  },
+  "by-bcm": {
+    about:
+      "By BCM verkoopt zilveren sieraden zoals oorbellen, kettingen, armbanden, ringen en bedels. Je kunt ook zelf sieraden samenstellen.",
+    shipping: {
+      text: "Vanaf €50 is verzenden gratis.",
+      source: "https://bybcm.nl/pages/verzending-en-retourneren",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren, op eigen kosten. Het retourtarief voor Nederland is €3,20 en wordt ingehouden bij de terugbetaling.",
+      source: "https://bybcm.nl/pages/verzending-en-retourneren",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% welkomstkorting.",
+        source: "https://bybcm.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "city-game": {
+    about:
+      "City Game verkoopt speurtochten en stadsspellen die je zelf in een stad speelt, bijvoorbeeld in Rotterdam en Maastricht.",
+    checked: "2026-11-30",
+  },
+  "clay-and-glow": {
+    about:
+      "Clay and Glow verkoopt huidverzorging en make-up, zoals kleimaskers, serums, reinigers en zonnebrand.",
+    returns: {
+      text: "Je hebt 60 dagen om te retourneren, ook als je het product hebt gebruikt. Het product moet dan nog minstens voor de helft vol zijn. De retourkosten zijn voor eigen rekening.",
+      source: "https://clayandglow.com/policies/refund-policy",
+    },
+    checked: "2026-11-30",
+  },
+  "clean-nutrition": {
+    about:
+      "Clean Nutrition verkoopt sportsupplementen en sportvoeding, zoals eiwitpoeder, creatine en pre-workouts. Ook staan er kleding en coachingpakketten in het aanbod.",
+    shipping: {
+      text: "Vanaf €75 is verzenden gratis. Een bestelling wordt bezorgd door PostNL, meestal de volgende werkdag. Onder €60 betaal je €6,95 en tussen €60 en €75 betaal je €3,95.",
+      source: "https://cnsupplements.com/pages/verzending",
+    },
+    returns: {
+      text: "Je hebt 14 dagen bedenktijd. Supplementen kun je alleen ongeopend terugsturen. De verzending van de retour betaal je zelf.",
+      source: "https://cnsupplements.com/pages/retourneren",
+    },
+    savings: [
+      {
+        text: "Met het Goudstaven-programma verdien je punten bij elke bestelling, die je kunt inwisselen voor rewards.",
+        source: "https://cnsupplements.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  clearsmile: {
+    about:
+      "Clearsmile verkoopt producten voor tanden bleken en mondverzorging, zoals whitening strips, tandpasta en een elektrische tandenborstel.",
+    checked: "2026-11-30",
+  },
+  dreaver: {
+    about:
+      "Dreaver verkoopt loopbanden voor thuis, zoals de Elevate Pro, Motion Pro en Climb One. Daarnaast zijn er accessoires en massageproducten.",
+    returns: {
+      text: "Je hebt 30 dagen om je aankoop zonder reden te annuleren, gerekend vanaf ontvangst. Het product mag niet beschadigd of zichtbaar gebruikt zijn.",
+      source: "https://dreaver.nl/pages/herroepingsrecht-retourbeleid",
+    },
+    checked: "2026-11-30",
+  },
+  "drks-online": {
+    about:
+      "DRKS verkoopt sieraden en accessoires, waaronder bruidssieraden, sieraden voor kinderen en cadeaus die je kunt graveren.",
+    shipping: {
+      text: "Verzenden kost €2,99; vanaf €49,99 is het gratis. Bestel je op een werkdag voor 17:15 uur, dan wordt je pakket de volgende dag bezorgd.",
+      source: "https://www.drksonline.com/bestellen-levering",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen retourneren. De verzendkosten van de retour krijg je niet terug. Gegraveerde of gepersonaliseerde producten kun je niet retourneren.",
+      source: "https://www.drksonline.com/bestellen-levering",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% korting op je eerste bestelling.",
+        source: "https://www.drksonline.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  earkings: {
+    about:
+      "Earkings verkoopt woon- en gebruiksartikelen, zoals kluizen, stofzuigers, elektronica en zwangerschapskussens.",
+    shipping: {
+      text: "De levertijd is meestal 1 tot 2 werkdagen.",
+      source: "https://earkings.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na aankoop een retour aanvragen.",
+      source: "https://earkings.nl/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting.",
+        source: "https://earkings.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  esn: {
+    about:
+      "ESN verkoopt supplementen voor fitness en krachtsport, zoals eiwitpoeder, creatine, vitamines en pre-workouts. Daarnaast zijn er snacks, shakers en kleding.",
+    checked: "2026-11-30",
+  },
+  finaste: {
+    about:
+      "Finaste verkoopt sieraden en accessoires, zoals oorbellen, kettingen, armbanden en ringen. Je kunt ook graveerbare sieraden en telefoonkoordjes kopen.",
+    shipping: {
+      text: "Verzenden kost €2,99; vanaf €49,99 is het gratis. Bestel je op een werkdag voor 17:15 uur, dan wordt je bestelling de volgende dag bezorgd.",
+      source: "https://www.finaste.nl/bestellen-levering",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen retourneren. De verzendkosten van de retour krijg je niet terug.",
+      source: "https://www.finaste.nl/bestellen-levering",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% korting op je eerste bestelling.",
+        source: "https://www.finaste.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  firmoo: {
+    about:
+      "Firmoo verkoopt brillen en zonnebrillen voor dames, heren en kinderen, met optionele glazen zoals blauwlichtfilter en progressief.",
+    shipping: {
+      text: "Vanaf €69 is verzenden gratis.",
+      source: "https://www.firmooeyewear.nl/",
+    },
+    returns: {
+      text: "Je kunt je bril binnen 30 dagen na ontvangst omruilen of retourneren.",
+      source: "https://www.firmooeyewear.nl/",
+    },
+    checked: "2026-11-30",
+  },
+  fitjeans: {
+    about:
+      "Fitjeans verkoopt stretch damesjeans in verschillende modellen en taillehoogtes, plus shorts, rokken en cadeaubonnen.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €4,95 met DHL Parcel. De transittijd is 1 tot 2 dagen nadat de bestelling het magazijn verlaat. Een pakket komt uit de VS, zonder invoerrechten.",
+      source: "https://www.fitjeans.com/en-us/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na levering retourneren. Voor Nederland wordt €6,95 voor het retourlabel van je terugbetaling afgetrokken.",
+      source: "https://www.fitjeans.com/en-us/policies/refund-policy",
+    },
+    checked: "2026-11-30",
+  },
+  "fitt-wear": {
+    about:
+      "FITT Wear is een Nederlandse webshop voor fitness- en yogakleding voor vrouwen, zoals leggings, shorts, sportbeha's en hoodies.",
+    returns: {
+      text: "Je moet het product binnen 30 dagen na verzending van je bestelling terugsturen. Retourneren via een DHL-punt met een FITT-retourlabel kost €5,00.",
+      source: "https://fittwear.nl/en/return/",
+    },
+    checked: "2026-11-30",
+  },
+  flowsteam: {
+    about:
+      "Flowsteam verkoopt kledingstomers, stoomreinigers en accessoires zoals microvezeldoekjes en een vloerkop.",
+    shipping: {
+      text: "Bestellingen naar Nederland, België, Duitsland en Frankrijk boven €20 verzendt Flowsteam gratis. Bestel je vóór 23:00 uur, dan is je pakket de volgende dag bij je.",
+      source: "https://flowsteam.nl/pages/bestelling-levering",
+    },
+    returns: {
+      text: "Je hebt 30 dagen om de kledingstomer te retourneren of om te ruilen. Vanuit Nederland en België retourneer je gratis.",
+      source: "https://flowsteam.nl/pages/return-exchange",
+    },
+    checked: "2026-11-30",
+  },
+  geurwolkje: {
+    about:
+      "Geurwolkje verkoopt aroma diffusers, etherische oliën, huidverzorging en huisgeuren zoals kamersprays, kaarsen en wierook.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €5,95; vanaf €30 is het gratis. Bestel je op een werkdag vóór 23.30 uur, dan komt je bestelling de volgende werkdag.",
+      source: "https://geurwolkje.nl/pages/klantenservice",
+    },
+    returns: {
+      text: "Een diffuser kun je binnen 30 dagen na ontvangst retourneren als je hem niet gebruikt hebt. De kosten van de retourzending betaal je zelf.",
+      source: "https://geurwolkje.nl/pages/klantenservice",
+    },
+    checked: "2026-11-30",
+  },
+  gimber: {
+    about:
+      "Gimber verkoopt alcoholvrije gemberdrankjes, zoals gemberconcentraat in flessen en drinkklare blikjes.",
+    shipping: {
+      text: "Verzenden naar Nederland is gratis vanaf €59.",
+      source: "https://gimber.com/nl-nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je mag je bestelling binnen 14 dagen na levering retourneren. De fles moet nog verzegeld zijn en de retourkosten zijn voor jou.",
+      source: "https://gimber.com/nl-nl/policies/refund-policy",
+    },
+    checked: "2026-11-30",
+  },
+  "google-ai": {
+    about:
+      "Google AI Pro is een betaald abonnement van Google met uitgebreidere toegang tot Gemini in de apps van Google en extra cloudopslag.",
+    checked: "2026-11-30",
+  },
+  gripgrab: {
+    about:
+      "GripGrab verkoopt fietskleding en accessoires, zoals handschoenen, overschoenen, jerseys, jassen en sokken.",
+    shipping: {
+      text: "Verzenden binnen de EU is gratis vanaf €50. Daaronder hangen de kosten af van je bezorgmethode.",
+      source: "https://www.gripgrab.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst retourneren voor terugbetaling. Retourneren vanuit EU-landen is gratis.",
+      source: "https://www.gripgrab.com/pages/returns-refunds-2023",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting op je eerste bestelling.",
+        source: "https://www.gripgrab.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "guts-gusto": {
+    about:
+      "Guts & Gusto verkoopt dameskleding, vooral jeans, en daarnaast schoenen, sieraden en accessoires.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €4,95 per bestelling; vanaf €75 is het gratis.",
+      source: "https://www.gutsgusto.com/nl/service/verzending/wat-zijn-jullie-verzendkosten",
+    },
+    returns: {
+      text: "Je hebt 14 dagen vanaf ontvangst om je pakket te retourneren.",
+      source: "https://www.gutsgusto.com/nl/service/retourneren/wat-is-de-retourtermijn",
+    },
+    checked: "2026-11-30",
+  },
+  gymshark: {
+    about:
+      "Gymshark verkoopt sportkleding voor mannen en vrouwen, zoals tops, shorts, leggings en hoodies, plus tassen en accessoires.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €5,50 (levering in 4 tot 6 werkdagen); vanaf €55 is het gratis.",
+      source: "https://support.gymshark.com/en-GB/article/delivery-information",
+    },
+    returns: {
+      text: "Je hebt 30 dagen na levering om een product te retourneren. Voor aankopen tussen 1 november 2026 en 1 januari 2027 kan dat tot 31 januari 2027.",
+      source: "https://support.gymshark.com/en-GB/article/returns-policy",
+    },
+    checked: "2026-11-30",
+  },
+  haarshop: {
+    about:
+      "Haarshop is een webshop voor haarverzorging en beautyproducten.",
+    checked: "2026-11-30",
+  },
+  heine: {
+    about:
+      "heine verkoopt damesmode, schoenen, accessoires en woonproducten.",
+    checked: "2026-11-30",
+  },
+  "holland-barret": {
+    about:
+      "Holland & Barrett verkoopt vitamines, voedingssupplementen, natuurvoeding en verzorgingsproducten.",
+    checked: "2026-11-30",
+  },
+  jardinvue: {
+    about:
+      "Jardinvue verkoopt dameskleding en accessoires, zoals jurken, tops en tassen, via een webshop.",
+    checked: "2026-11-30",
+  },
+  jeulia: {
+    about:
+      "Jeulia verkoopt sieraden, zoals ringen, kettingen, armbanden en oorbellen.",
+    checked: "2026-11-30",
+  },
+  joybuy: {
+    about:
+      "Joybuy is een webwinkel met een breed assortiment, van elektronica en huishoudelijke apparaten tot meubels, beauty, speelgoed, sport en supermarktproducten.",
+    shipping: {
+      text: "Bij in aanmerking komende bestellingen is bezorgen gratis, zonder minimumbedrag.",
+      source: "https://www.joybuy.nl/",
+    },
+    savings: [
+      {
+        text: "Als je je registreert, krijg je een extra bonus van €5.",
+        source: "https://www.joybuy.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "just-padel": {
+    about:
+      "Just Padel is een webshop voor padelspullen, zoals rackets, kleding, tassen, schoenen, ballen en accessoires van verschillende merken.",
+    returns: {
+      text: "Je meldt je retour binnen 14 dagen na ontvangst aan en hebt daarna nog 14 dagen om het product terug te sturen. De retourkosten zijn voor jou en bedragen minimaal €4,95.",
+      source: "https://justpadel.com/pages/retourbeleid",
+    },
+    checked: "2026-11-30",
+  },
+  "kings-of-indigo": {
+    about:
+      "Kings of Indigo verkoopt denimkleding, zoals jeans en jassen, plus tops, buitenkleding en accessoires voor dames en heren.",
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting.",
+        source: "https://kingsofindigo.com/pages/newsletter-subscription",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  koffievoordeel: {
+    about:
+      "Koffievoordeel is een webshop voor koffie: bonen, gemalen koffie, cups en pads, onder meer geschikt voor Nespresso, Dolce Gusto en Senseo.",
+    checked: "2026-11-30",
+  },
+  "label-by-ieza": {
+    about:
+      "Label by Ieza verkoopt dameskleding, sieraden en accessoires zoals tassen, riemen en sjaals.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €6,95; vanaf €75 is het gratis. Je krijgt je bestelling binnen 1 tot 3 werkdagen.",
+      source: "https://labelbyieza.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt 14 dagen na ontvangst om te retourneren. De retourkosten zijn voor jou.",
+      source: "https://labelbyieza.com/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding krijg je 15% korting op je eerste bestelling.",
+        source: "https://labelbyieza.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "lampen-licht": {
+    about:
+      "Lampenlicht is een webshop voor lampen en verlichting voor binnen en buiten.",
+    checked: "2026-11-30",
+  },
+  large: {
+    about:
+      "Large verkoopt merchandise rond muziek, film, series en games, zoals bandshirts, hoodies, vinyl en figuren, plus alternatieve kleding.",
+    returns: {
+      text: "Je hebt 30 dagen om artikelen te retourneren. Het terugsturen van je pakket is gratis.",
+      source: "https://www.large.nl/customer-service/frequently-asked-questions/faq-retoure.html/",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% korting op je volgende bestelling.",
+        source: "https://large.nl/",
+      },
+      {
+        text: "Large heeft een studentenkorting via ISIC.",
+        source: "https://large.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  lashbabe: {
+    about:
+      "Lashbabe verkoopt nepwimpers, zoals Fast Lashes en cluster lashes, met starterssets en wimperverzorging. Daarnaast zijn er wenkbrauw- en lipproducten.",
+    shipping: {
+      text: "Vanaf €50 is verzenden gratis. Met PostNL heb je je bestelling meestal binnen 1 tot 2 werkdagen.",
+      source: "https://bylashbabe.com/pages/verzending-verwerking",
+    },
+    returns: {
+      text: "Je kunt tot 14 dagen na levering retourneren. De verzendkosten van de retour zijn eerst voor jou.",
+      source: "https://bylashbabe.com/pages/retouren-1",
+    },
+    checked: "2026-11-30",
+  },
+  licentie2go: {
+    about:
+      "Licentie2GO verkoopt softwarelicenties, zoals antivirus, Microsoft 365, Adobe en VPN's. Je krijgt de producten digitaal.",
+    shipping: {
+      text: "Producten worden digitaal geleverd en zijn direct beschikbaar nadat je betaald hebt. Bij bankoverschrijving duurt het 1 tot 2 werkdagen.",
+      source: "https://licentie2go.com/bestellen-levering",
+    },
+    returns: {
+      text: "Je kunt retourneren tot 30 dagen na aankoop, zolang je de verzegeling niet hebt verbroken. Je krijgt de waarde van je aankoop als shoptegoed.",
+      source: "https://licentie2go.com/retourneren",
+    },
+    savings: [
+      {
+        text: "Met het vertel-een-vriendprogramma krijg je extra korting.",
+        source: "https://licentie2go.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  livin24: {
+    about:
+      "Livin24 is een webshop voor meubels en woonaccessoires, zoals stoelen, banken, tafels, kasten en poefs.",
+    shipping: {
+      text: "In Nederland en België is bezorgen gratis vanaf €30. De actuele levertijd staat op de productpagina.",
+      source: "https://www.livin24.com/service/shipping-returns/",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je €10 korting op je eerste bestelling.",
+        source: "https://www.livin24.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  lookfantastic: {
+    about:
+      "Lookfantastic is een online beautywinkel met huidverzorging, haarproducten, make-up, parfum en lichaamsverzorging.",
+    returns: {
+      text: "Je hebt 30 dagen na ontvangst van je bestelling om een retour aan te vragen.",
+      source: "https://www.lookfantastic.nl/c/info/refunds-returns/",
+    },
+    savings: [
+      {
+        text: "Studenten kunnen extra korting krijgen via de studentenpartners van de winkel.",
+        source: "https://www.lookfantastic.nl/c/student-discount/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  losyana: {
+    about:
+      "Losyana verkoopt hijabs, abaya's en andere modest wear, zoals gebedskleding en burkini's, plus tassen.",
+    shipping: {
+      text: "Vanaf €50 is verzenden naar Nederland gratis. Bestellingen naar Nederland en België zijn meestal binnen 1 tot 3 werkdagen bezorgd.",
+      source: "https://www.losyana.nl/",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst terugsturen. De kosten voor de retourzending zijn voor jou.",
+      source: "https://www.losyana.nl/",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting op je eerste bestelling.",
+        source: "https://www.losyana.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "lounge-underwear": {
+    about:
+      "Lounge verkoopt ondergoed, lingerie en loungekleding, vooral voor vrouwen.",
+    checked: "2026-11-30",
+  },
+  malelions: {
+    about:
+      "Malelions is een kledingmerk met collecties voor heren, dames, junior en baby, plus sportkleding en accessoires. Je vindt er onder meer trainingspakken, hoodies, jeans en zwemkleding.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €4,50; vanaf €75 is het gratis. Bestel je voor 21:00, dan is het pakket meestal binnen 1 tot 2 werkdagen in huis.",
+      source: "https://malelions.com/pages/verzending",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst retourneren.",
+      source: "https://malelions.com/pages/retourneren",
+    },
+    checked: "2026-11-30",
+  },
+  "marley-spoon": {
+    about:
+      "Marley Spoon bezorgt maaltijdboxen met ingrediënten en recepten aan huis. Naast de boxen is er een Markt met extra producten zoals ontbijt, snacks en drinken.",
+    checked: "2026-11-30",
+  },
+  "miss-pompadour": {
+    about:
+      "Miss Pompadour verkoopt muurverf, lak en verfbenodigdheden, onder meer onder het eigen merk Lekker verven.",
+    shipping: {
+      text: "Verzenden naar Nederland en België kost €4,90 per bestelling. Je bestelling is meestal binnen 2 tot 3 werkdagen in huis.",
+      source: "https://www.misspompadour.nl/verzendvoorwaarden/",
+    },
+    returns: {
+      text: "Je hebt na ontvangst 14 dagen om je retour te melden en daarna nog 14 dagen om het pakket terug te sturen. De kosten voor het terugsturen zijn voor jou.",
+      source: "https://www.misspompadour.nl/herroepingsrecht-voor-consumenten/",
+    },
+    checked: "2026-11-30",
+  },
+  "more-nutrition": {
+    about:
+      "More Nutrition verkoopt eiwitproducten en producten met minder suiker, zoals eiwitpoeder, eiwitrepen en -snacks, smaakpoeders en siropen. Ook zijn er supplementen en tasterboxes.",
+    savings: [
+      {
+        text: "Met het vriendenprogramma kun je €15 verdienen door vrienden uit te nodigen.",
+        source: "https://nl.morenutrition.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "my-protein-nl": {
+    about:
+      "Myprotein verkoopt sportvoeding zoals eiwitpoeders, creatine, aminozuren, eiwitrepen en vitamines. Ook zijn er sportkleding en accessoires voor dames en heren.",
+    shipping: {
+      text: "Vanaf €50 is bezorgen gratis.",
+      source: "https://nl.myprotein.com/",
+    },
+    savings: [
+      {
+        text: "In de saleafdeling voor kleding is korting tot 70% mogelijk.",
+        source: "https://nl.myprotein.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "na-kd": {
+    about:
+      "NA-KD is een online modewinkel voor dames met jurken, tops, truien, jassen, broeken en zwemkleding. Ook verkoopt de winkel accessoires en schoenen.",
+    checked: "2026-11-30",
+  },
+  "new-york-pizza": {
+    about:
+      "New York Pizza is een pizzaketen waar je online pizza kunt bestellen om te laten bezorgen of af te halen.",
+    shipping: {
+      text: "Voor bezorging geldt een minimale bestelwaarde van €9,99; in buitengebieden kan dat oplopen tot €19,99. De bezorgkosten verschillen per vestiging.",
+      source: "https://service.newyorkpizza.nl/hc/nl/articles/25467984800797-Wat-is-de-bezorgbijdrage",
+    },
+    checked: "2026-11-30",
+  },
+  "ninja-kitchen": {
+    about:
+      "Ninja verkoopt keukenapparaten, zoals airfryers, blenders en multicookers.",
+    checked: "2026-11-30",
+  },
+  nordvpn: {
+    about:
+      "NordVPN verkoopt abonnementen op een VPN-dienst voor online privacy en beveiliging.",
+    checked: "2026-11-30",
+  },
+  notino: {
+    about:
+      "Notino is een webshop voor parfum, make-up en verzorgingsproducten.",
+    checked: "2026-11-30",
+  },
+  "olivia-kate": {
+    about:
+      "Olivia & Kate is een Nederlandse webshop voor mode met kleding, schoenen, accessoires en sieraden, plus cadeaus en cadeaubonnen.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €5,49 aan huis of €4,99 naar een afhaalpunt; vanaf €100 is het gratis. Bestel je op een werkdag voor 23:59, dan wordt je bestelling dezelfde dag verzonden.",
+      source: "https://oliviakate.nl/pages/veelgestelde-vragen",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren of ruilen. Retourneren met Returnista kost vanaf €6,95; retourneren in de winkel in Haarlem is gratis. De retourkosten krijg je niet terug.",
+      source: "https://oliviakate.nl/pages/retour-aanmelden-olivia-kate",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% korting op je eerste bestelling.",
+        source: "https://www.oliviakate.nl",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "oner-active": {
+    about:
+      "Oner Active verkoopt sportkleding voor vrouwen, zoals sportbeha's, leggings, shorts, hoodies en jassen, plus accessoires.",
+    returns: {
+      text: "Je meldt je retour binnen 30 dagen aan. De retourkosten gaan van je terugbetaling af.",
+      source: "https://eu.oneractive.com/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Oner Active heeft een loyaliteitsclub waarin je punten spaart en voordelen krijgt.",
+        source: "https://eu.oneractive.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  padeldirect: {
+    about:
+      "Padeldirect is een webshop voor padelrackets, padelschoenen, kleding en tassen.",
+    checked: "2026-11-30",
+  },
+  "passa-sports": {
+    about:
+      "Passa Sports is een webshop voor racketsporten, zoals tennis en padel.",
+    checked: "2026-11-30",
+  },
+  picnic: {
+    about:
+      "Picnic is een online supermarkt in Nederland die boodschappen aan huis bezorgt en werkt met een app.",
+    shipping: {
+      text: "Bezorgen is altijd gratis. Je bestelt vanaf €45.",
+      source: "https://picnic.app/nl/veelgestelde-vragen/",
+    },
+    returns: {
+      text: "Is een product niet goed of ontbreekt het, dan meld je dat in de app en kies je voor geld terug. Dat staat binnen 3 werkdagen op je rekening.",
+      source: "https://picnic.app/nl/veelgestelde-vragen/",
+    },
+    checked: "2026-11-30",
+  },
+  plutosport: {
+    about:
+      "Plutosport is een webshop voor sportkleding, sportschoenen en sportartikelen.",
+    checked: "2026-11-30",
+  },
+  proglow: {
+    about:
+      "Proglow verkoopt professionele nagelproducten, zoals gelpolish, builder gels, nageltips, UV-LED-lampen en spullen voor nail art.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €5,95; vanaf €49 is het gratis. Levering door PostNL duurt 3 tot 5 werkdagen.",
+      source: "https://proglow.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen zonder opgave van reden annuleren. De kosten voor het terugsturen zijn voor jou.",
+      source: "https://proglow.nl/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Met het loyaliteitsprogramma spaar je Glow Points, bijvoorbeeld met productbeoordelingen. Leden met genoeg punten krijgen extra voordelen.",
+        source: "https://proglow.nl/pages/loyaliteitsprogramma",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  revitaltrax: {
+    about:
+      "RevitalTrax is een webshop voor beauty met collageensupplementen, huidverzorging, haar- en lichaamsverzorging en producten voor mannen.",
+    shipping: {
+      text: "Verzenden kost €3,95; vanaf €125 is het gratis. Bestel je op een werkdag voor 14:00, dan wordt je pakket meestal dezelfde dag verzonden.",
+      source: "https://nl.revitaltrax.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt 30 dagen bedenktijd voor ongeopende producten. De retourkosten zijn voor eigen rekening.",
+      source: "https://nl.revitaltrax.com/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Met het gratis Rewards-programma spaar je minimaal 5 punten voor elke euro die je uitgeeft. Je wisselt ze in voor gratis producten of kortingsbonnen.",
+        source: "https://nl.revitaltrax.com/pages/rewards",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "safe-court-kitchen": {
+    about:
+      "Safecourt Kitchen verkoopt keukenspullen die het merk als vrij van PFAS en Teflon omschrijft, zoals pannen, bakvormen, vershoudbakjes en keukenapparaten.",
+    shipping: {
+      text: "Standaardverzending naar Nederland is gratis, ongeacht het bedrag. De levering duurt meestal 2 tot 3 werkdagen.",
+      source: "https://safecourtkitchen.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt 60 dagen om te retourneren. Krijg je je geld terug op je betaalmethode, dan gaat €5,95 retourkosten eraf.",
+      source: "https://safecourtkitchen.com/policies/refund-policy",
+    },
+    checked: "2026-11-30",
+  },
+  "scotch-soda": {
+    about:
+      "Scotch & Soda verkoopt kleding en accessoires voor dames, heren en kinderen, zoals knitwear, denim, jassen en zwemkleding, plus tassen, schoenen en geur.",
+    shipping: {
+      text: "Verzenden naar Nederland gaat met DHL en kost €6,95; vanaf €100 is het gratis. De levertijd is 1 werkdag.",
+      source: "https://www.scotchandsoda.com/pages/delivery-and-returns",
+    },
+    returns: {
+      text: "Je kunt een ongebruikte online aankoop binnen 30 dagen na ontvangst terugsturen. De retourkosten zijn €4,95 met een DHL-retourlabel.",
+      source: "https://www.scotchandsoda.com/pages/delivery-and-returns",
+    },
+    checked: "2026-11-30",
+  },
+  "shop-at-lot": {
+    about:
+      "Shop at Lot verkoopt dameskleding, sieraden en accessoires zoals tassen, riemen en zonnebrillen.",
+    checked: "2026-11-30",
+  },
+  siroko: {
+    about:
+      "Siroko verkoopt sportkleding en sportuitrusting voor dames, heren en kinderen, zoals voor wielrennen, skiën, fitness, wandelen, padel, tennis en golf. Ook zijn er sneakers en cadeaukaarten.",
+    returns: {
+      text: "Je hebt 30 kalenderdagen om gebruik te maken van je herroepingsrecht.",
+      source: "https://www.siroko.com/nl/i/herroepingsrecht",
+    },
+    checked: "2026-11-30",
+  },
+  smeg: {
+    about:
+      "SMEG verkoopt keukenapparaten, zoals koelkasten, ovens, vaatwassers en koffiemachines, en kleine apparaten zoals waterkokers, broodroosters en blenders.",
+    shipping: {
+      text: "Vanaf €30 is verzenden gratis; daaronder kost het €5,95. SMEG mikt op een levering binnen 2 tot 4 werkdagen.",
+      source: "https://www.smeg.com/nl/veelgestelde-vragen/e-shop.html",
+    },
+    checked: "2026-11-30",
+  },
+  snuggs: {
+    about:
+      "Snuggs verkoopt menstruatieondergoed.",
+    checked: "2026-11-30",
+  },
+  squarespace: {
+    about:
+      "Squarespace verkoopt een platform om websites en webshops te bouwen, met sjablonen, domeinregistratie, zakelijke e-mail en marketingtools.",
+    savings: [
+      {
+        text: "Bij een nieuw jaarabonnement op een website krijg je 1 jaar gratis een eigen domeinnaam.",
+        source: "https://www.squarespace.com",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  stronger: {
+    about:
+      "Stronger is een sportkledingmerk met onder meer sportbeha's, leggings, tops, broeken, jassen en thermokleding.",
+    returns: {
+      text: "Je hebt 30 dagen na ontvangst om een retour aan te vragen. De retourkosten gaan van je terugbetaling af en de oorspronkelijke verzendkosten krijg je niet terug.",
+      source: "https://www.strongerlabel.com/nl/return-exchanges-policy",
+    },
+    checked: "2026-11-30",
+  },
+  subdued: {
+    about:
+      "Subdued verkoopt kleding en accessoires, zoals truien, jassen, denim, jurken, hoodies en zwemkleding. Er is ook een cadeaukaart.",
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting op je eerste bestelling.",
+        source: "https://www.subdued.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  tennisdirect: {
+    about:
+      "Tennisdirect is een webshop voor tennisrackets, tennisschoenen, kleding en tassen.",
+    checked: "2026-11-30",
+  },
+  teveo: {
+    about:
+      "TEVEO verkoopt sportkleding voor dames en heren, zoals leggings, sportbeha's, hoodies, jassen en tops, plus sneakers en accessoires.",
+    checked: "2026-11-30",
+  },
+  "to-be-dressed": {
+    about:
+      "To Be Dressed is een Nederlandse online outlet met afgeprijsde mode, schoenen, sportkleding, tassen en accessoires voor dames, heren en kinderen.",
+    checked: "2026-11-30",
+  },
+  "true-image": {
+    about:
+      "True Image verkoopt huismerk inkt- en tonercartridges voor printers van onder andere HP, Brother, Canon en Samsung.",
+    shipping: {
+      text: "Verzenden kost €3,95 onder €40; vanaf €40 is het gratis. Bestellingen binnen Nederland worden meestal binnen 0 tot 2 dagen na verzending bezorgd.",
+      source: "https://trueimagetech.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Niet-defecte cartridges kun je binnen 30 dagen retourneren in nieuwe staat en originele verpakking. De verzendkosten voor die retour zijn voor jou.",
+      source: "https://trueimagetech.nl/policies/refund-policy",
+    },
+    checked: "2026-11-30",
+  },
+  upfront: {
+    about:
+      "Upfront verkoopt sportvoeding, zoals eiwitten, oats, repen, creatine en elektrolyten.",
+    shipping: {
+      text: "Onder €59 betaal je €4,95 verzendkosten; vanaf €59 is verzenden gratis. Standaard wordt een bestelling binnen 1 tot 2 werkdagen verzonden.",
+      source: "https://www.upfront.nl/pages/support",
+    },
+    returns: {
+      text: "Je hebt 14 dagen na ontvangst om ongeopende producten te retourneren. De retourkosten zijn €5,95.",
+      source: "https://www.upfront.nl/pages/support",
+    },
+    checked: "2026-11-30",
+  },
+  "vd-nl": {
+    about:
+      "VD.nl is een Nederlands online warenhuis met kleding, schoenen, tassen, accessoires en woonartikelen.",
+    checked: "2026-11-30",
+  },
+  "vivid-green": {
+    about:
+      "Vivid Green verkoopt huishoudproducten, zoals keukenmachines, airfryers, koffieapparaten en stofzuigers.",
+    checked: "2026-11-30",
+  },
+  waterdrop: {
+    about:
+      "Waterdrop verkoopt suikervrije oplosbare drankblokjes (Microdrinks) en drinkflessen, bekers en een filterkaraf.",
+    checked: "2026-11-30",
+  },
+  "women-s-best": {
+    about:
+      "Women's Best verkoopt sportkleding voor vrouwen en sportvoeding, zoals eiwitpoeder en creatine.",
+    returns: {
+      text: "Je dient je retour binnen 30 dagen aan te melden. De retourkosten hangen af van je land en gekozen terugbetaling.",
+      source: "https://eu.womensbest.com/pages/returns",
+    },
+    savings: [
+      {
+        text: "Studenten krijgen 10% extra korting.",
+        source: "https://eu.womensbest.com/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  "yo-gaya": {
+    about:
+      "Yo-Gaya verkoopt sportkleding, zoals leggings, tops en sportbeha's, en accessoires zoals yogamatten.",
+    shipping: {
+      text: "Vanaf €80 is expressverzending gratis. Onder dat bedrag zie je de verzendkosten bij het afrekenen.",
+      source: "https://www.yo-gaya.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren. Voor een retour met terugbetaling betaal je €4,95. Artikelen moeten ongebruikt zijn, met label en in de originele verpakking.",
+      source: "https://www.yo-gaya.com/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 15% korting op je bestelling.",
+        source: "https://www.yo-gaya.com",
+      },
+    ],
+    checked: "2026-11-30",
+  },
+  youngla: {
+    about:
+      "YoungLA verkoopt sportieve kleding voor mannen en vrouwen, zoals shirts, hoodies, joggers en leggings.",
+    checked: "2026-11-30",
+  },
+  "your-suprise": {
+    about:
+      "YourSurprise verkoopt cadeaus die je kunt personaliseren met een foto, naam of tekst, zoals mokken, kleding en woondecoratie.",
+    returns: {
+      text: "Je kunt je bestelling tot 14 dagen na ontvangst annuleren. De kosten van de retourzending zijn voor jou. Gepersonaliseerde producten kun je niet retourneren.",
+      source: "https://www.yoursurprise.nl/retourneren-herroepingsrecht",
+    },
+    savings: [
+      {
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting op je eerste aankoop.",
+        source: "https://www.yoursurprise.nl/",
+      },
+    ],
+    checked: "2026-11-30",
+  },
 };

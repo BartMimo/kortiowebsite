@@ -7,6 +7,7 @@ import { imageKey } from "../lib/brand-utils";
 import { slugify } from "../lib/slug";
 import { offerText } from "../lib/brand-seo";
 import { brandImages } from "../lib/brand-images";
+import { brandLogoDomain, faviconURL } from "../lib/brand-logos";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
 // href: link naar de merkpagina (overzicht en categoriepagina's). Op de merkpagina zelf niet.
 // headingLevel: h2 op de merkpagina (direct onder de h1), anders h3 onder de h2 van het overzicht.
@@ -68,8 +69,16 @@ export function BrandCard({
   for (const character of imageKey(brand.url_image))
     fingerprint = ((fingerprint * 33) ^ character.codePointAt(0)!) >>> 0;
   const thumbnail = brandImages[brand.id];
-  const image =
+  const uploaded =
     thumbnail?.fingerprint === fingerprint ? thumbnail.file : source;
+  // Op de website liever het icoon van het merk dan een foto (zie lib/brand-logos.ts):
+  // domein = icoon van die site, null = geen bruikbaar icoon (dan de eerste twee letters).
+  const logoDomain = brandLogoDomain[slugify(brand.name)];
+  const image =
+    logoDomain === undefined ? uploaded : logoDomain ? faviconURL(logoDomain) : null;
+  // Logo's en iconen worden in hun geheel getoond; alleen geüploade foto's worden bijgesneden.
+  const isLogo =
+    !!image && !/^\/images\/brands\/|supabase\.co\/storage\//.test(image);
   useEffect(() => {
     if (!copied) return;
     const timer = setTimeout(() => setCopied(false), 3000);
@@ -145,7 +154,7 @@ export function BrandCard({
       className={`brand-card${brand.is_featured ? " is-featured" : ""}${hero ? " is-hero" : ""}`}
     >
       <div className="brand-card-top">
-        <div className="brand-image">
+        <div className={`brand-image${isLogo && !imageFailed ? " is-logo" : ""}`}>
           {image && !imageFailed ? (
             <img
               src={image}

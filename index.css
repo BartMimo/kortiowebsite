@@ -3180,3 +3180,13 @@ img {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Logo of icoon van het merk: in zijn geheel tonen op wit, niet bijsnijden of opblazen. */
+.brand-image.is-logo {
+  background: white;
+  border: 1px solid var(--line);
+}
+.brand-image.is-logo img {
+  object-fit: scale-down;
+  padding: 4px;
+}

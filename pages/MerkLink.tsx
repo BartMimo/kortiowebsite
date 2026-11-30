@@ -46,7 +46,12 @@ export default function MerkLink() {
 
   // Korte feiten onder de korting op de bon. Alleen wat letterlijk uit de merkfeiten of de
   // testdatum volgt: "Gratis verzending" alleen als verzenden zonder voorwaarde gratis is.
-  const returnDays = content?.returns?.text.match(/(\d+) dagen/)?.[1];
+  // Geen retourfeit op de bon als de regel maar voor een deel van het aanbod geldt
+  // (bijvoorbeeld alleen ongeopende producten, of niet voor gepersonaliseerde cadeaus).
+  const returnsText = content?.returns?.text ?? "";
+  const returnDays = /niet retourneren|niet terugsturen|ongeopend|alleen |diffuser/i.test(returnsText)
+    ? undefined
+    : returnsText.match(/(\d+) dagen/)?.[1];
   const cardFacts = [
     content?.shipping && /^Verzenden is gratis\./.test(content.shipping.text)
       ? "Gratis verzending"

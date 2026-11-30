@@ -15,6 +15,10 @@ export type Brand = {
   url_image: string | null;
   last_verified_at?: string | null;
   category_name: string | null;
+  // Plaats in de lijst van meest gebruikte merken (1 = populairst), uit de databasefunctie
+  // popular_brands: bezoekers die in de laatste 30 dagen een code van het merk onthulden.
+  // Leeg bij merken zonder recente onthullingen, of als de functie niet bereikbaar is.
+  popularity?: number | null;
 };
 export type Catalog = { brands: Brand[]; categories: Category[] };
 let request: Promise<Catalog> | null = null;
@@ -27,6 +31,14 @@ export function loadCatalog(reload = false): Promise<Catalog> {
   cachedAt = Date.now();
   const current = (async () => {
     try {
+      // De populariteit is een extraatje: lukt het ophalen niet, dan laden de merken gewoon en
+      // valt de volgorde terug op de vaste lijst in lib/popular.ts.
+      const popularityRequest: Promise<{ brand_id: string; rank: number }[]> = Promise.resolve(
+        supabase.rpc("popular_brands").abortSignal(controller.signal),
+      ).then(
+        (result) => (result.error ? [] : (result.data ?? [])),
+        () => [],
+      );
       const [brandsResult, categoriesResult] = await Promise.all([
         supabase
           .from("brands")
@@ -46,9 +58,11 @@ export function loadCatalog(reload = false): Promise<Catalog> {
         throw new Error("De merken konden niet worden geladen.");
       const categories: Category[] = categoriesResult.data ?? [];
       const names = new Map(categories.map((c) => [c.id, c.name]));
+      const ranks = new Map((await popularityRequest).map((r) => [r.brand_id, Number(r.rank)]));
       const brands = (brandsResult.data ?? []).map((b) => ({
         ...b,
         category_name: names.get(b.primary_category_id) ?? null,
+        popularity: ranks.get(b.id) ?? null,
       })) as Brand[];
       return { brands, categories };
     } finally {

@@ -1,0 +1,77 @@
+// Logo per merk voor de website. De afbeelding in de database (url_image) is bij veel merken een
+// foto van een model of product; die blijft in de app zo. Op de website staat in het kleine vakje
+// op de kaart liever het eigen icoon van het merk.
+//
+// - domein: het icoon van die site (via de faviconservice van Google, zoals al bij andere merken).
+// - null: de site van het merk heeft geen bruikbaar icoon; dan toont de kaart de eerste twee letters.
+// - merk staat niet in de lijst: de afbeelding uit de database blijft (dat is dan al een logo).
+//
+// Nagelopen op 30 november 2026. Key = slug van de merknaam (zie lib/slug.ts).
+export const brandLogoDomain: Record<string, string | null> = {
+  "16-08": "1608wear.com",
+  "air-up": "shop.air-up.com",
+  "alix-the-label": "alixthelabel.com",
+  appelhoes: null,
+  "athletic-bee": "athleticbees.com",
+  aybl: null,
+  bamigo: "bamigo.com",
+  "bjorn-borg": "bjornborg.com",
+  blakely: "eu.blakelyclothing.com",
+  "body-fit": "bodyandfit.com",
+  "clean-nutrition": "cleannutrition.nl",
+  doonails: "nl.doonails.com",
+  "drks-online": "drksonline.com",
+  "emma-sleep": "emma-sleep.nl",
+  esn: "nl.esn.com",
+  "fashion-musthaves": "fashionmusthaves.nl",
+  geurwolkje: "geurwolkje.nl",
+  "gina-tricot": "ginatricot.com",
+  "google-ai": null,
+  "guts-gusto": "gutsgusto.com",
+  gymshark: "gymshark.com",
+  "hang-eleven": "hang-eleven.com",
+  "hippe-geboortekaartjes": "hippegeboortekaartjes.nl",
+  "holland-barret": null,
+  "ideal-of-sweden": "idealofsweden.nl",
+  "just-padel": "justpadel.com",
+  "kapten-son": "kapten-son.com",
+  "lampen-licht": "lampenlicht.nl",
+  lashbabe: "bylashbabe.com",
+  "levi-s": "levi.com",
+  "lounge-underwear": "nl.lounge.com",
+  malelions: "malelions.com",
+  "mim-amsterdam": "mimamsterdam.com",
+  "mr-marvis": "mrmarvis.com",
+  "my-protein-nl": "nl.myprotein.com",
+  "na-kd": "na-kd.com",
+  nike: "nike.com",
+  "ninja-kitchen": "sharkninja.nl",
+  nordvpn: "nordvpn.com",
+  "olivia-kate": "oliviakate.nl",
+  "oner-active": "eu.oneractive.com",
+  padeldirect: "padeldirect.nl",
+  "passa-sports": "passasports.nl",
+  picnic: "picnic.app",
+  "pink-gellac": "pinkgellac.com",
+  "shop-at-lot": "shopatlot.com",
+  siroko: "siroko.com",
+  "smartphonehoesjes-nl": null,
+  smeg: null,
+  snuggs: "snuggs.nl",
+  squarespace: "squarespace.com",
+  subdued: null,
+  surfshark: "surfshark.com",
+  tennisdirect: "tennisdirect.nl",
+  "tess-v": "tessv.nl",
+  "to-be-dressed": "to-be-dressed.nl",
+  upfront: "upfront.nl",
+  visiondirect: "visiondirect.nl",
+  waterdrop: "waterdrop.nl",
+  "women-s-best": "eu.womensbest.com",
+  "xxl-nutrition": "xxlnutrition.com",
+  "yo-gaya": "yo-gaya.com",
+  "your-suprise": "yoursurprise.nl",
+};
+
+export const faviconURL = (domain: string) =>
+  `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;

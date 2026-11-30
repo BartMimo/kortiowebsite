@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { ArrowRight, RotateCcw, Search, X } from "lucide-react";
 import { Navbar } from "../components/Navbar";
@@ -26,6 +26,17 @@ export default function MerkenPage() {
   const availableCategories = categories.filter((c) =>
     brands.some((b) => b.primary_category_id === c.id),
   );
+  // Populariteit: de volgorde komt uit de database (zie Brand.popularity) en werkt zichzelf bij.
+  // Vastgezet op de eerste stand die de pagina kent (de momentopname uit de build), zodat de
+  // kaarten niet verspringen als de browser daarna de actuele catalogus ophaalt. Merken zonder
+  // plaats in die lijst volgen daarna, in de volgorde van de vaste lijst in lib/popular.ts.
+  const frozenRanks = useRef<Map<string, number>>(new Map());
+  if (frozenRanks.current.size === 0 && brands.some((b) => b.popularity != null))
+    frozenRanks.current = new Map(
+      brands.filter((b) => b.popularity != null).map((b) => [b.id, b.popularity as number]),
+    );
+  const rank = (b: (typeof brands)[number]) =>
+    frozenRanks.current.get(b.id) ?? 1000 + popularRank(slugify(b.name));
   const filtered = useMemo(() => {
     const term = normalize(search);
     return brands
@@ -38,10 +49,9 @@ export default function MerkenPage() {
       )
       .sort(
         (a, b) =>
-          // Standaard: uitgelicht, dan de meest gebruikte merken (lib/popular.ts), dan op naam.
+          // Standaard: uitgelicht, dan de meest gebruikte merken, dan op naam.
           (sort === "featured"
-            ? Number(b.is_featured) - Number(a.is_featured) ||
-              popularRank(slugify(a.name)) - popularRank(slugify(b.name))
+            ? Number(b.is_featured) - Number(a.is_featured) || rank(a) - rank(b)
             : 0) ||
           (sort === "za"
             ? b.name.localeCompare(a.name, "nl")
