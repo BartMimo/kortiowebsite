@@ -15,6 +15,73 @@ export type BrandContent = {
 const checked = "2026-11-27";
 
 export const brandContent: Record<string, BrandContent> = {
+  mvolo: {
+    about:
+      "Mvolo verkoopt lampen en panelen voor lichttherapie voor thuisgebruik, bedoeld voor onder meer pijn, huidproblemen, stress en vermoeidheid.",
+    shipping: {
+      text: "Verzenden is gratis. In Nederland is je bestelling meestal binnen 1 tot 5 werkdagen in huis, via DHL of PostNL.",
+      source: "https://mvolo.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt een product binnen 90 dagen na levering retourneren. Meld de retour eerst per e-mail aan bij de klantenservice.",
+      source: "https://mvolo.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  sansbeaute: {
+    about: "Sansbeauté verkoopt haarstylingtools zoals stijltangen, krultangen en föhns.",
+    shipping: {
+      text: "Bestel je in Nederland of België vóór 23:00 uur, dan wordt je bestelling de volgende dag bezorgd.",
+      source: "https://sansbeaute.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt een product 30 dagen proberen en binnen die tijd retourneren, ook als het gebruikt of uitgepakt is. Je krijgt het geld binnen 5 werkdagen terug.",
+      source: "https://sansbeaute.com/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "bb-essentials": {
+    about: "BB-Essentials verkoopt babyspullen, babykleding, speelgoed en kinderwagens.",
+    returns: {
+      text: "Je hebt 14 dagen bedenktijd vanaf de dag nadat je de bestelling hebt ontvangen.",
+      source: "https://bb-essentials.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  svensson: {
+    about: "Svensson verkoopt supplementen en functionele voeding, ingedeeld per gezondheidsdoel.",
+    shipping: {
+      text: "Verzenden binnen Nederland en België kost €6; vanaf €50 is het gratis. Meestal heb je je bestelling binnen 1 tot 2 werkdagen.",
+      source: "https://svensson.eu/policies/shipping-policy",
+    },
+    checked: "2026-12-01",
+  },
+  workliving: {
+    about:
+      "Workliving verkoopt kantoormeubilair voor thuis en op kantoor, zoals ergonomische bureaustoelen en bureaus.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €30. Producten op voorraad worden binnen 2 tot 5 werkdagen verzonden.",
+      source: "https://workliving.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst retourneren; meld de retour vooraf aan per e-mail. Artikelen uit het (thuis)kantoorassortiment stuur je gratis terug, bij de rest betaal je de verzendkosten zelf.",
+      source: "https://workliving.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  allpowers: {
+    about:
+      "ALLPOWERS verkoopt draagbare powerstations, zonnepanelen en complete zonne-energiesystemen voor stroom thuis en onderweg.",
+    shipping: {
+      text: "Verzenden is gratis. Bestellingen gaan vanuit magazijnen in Duitsland of Spanje en zijn meestal binnen 3 tot 5 werkdagen bezorgd.",
+      source: "https://iallpowers.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt 30 dagen geld-terug-garantie, mits het product compleet en in de originele verpakking terugkomt. Bij een retour zonder defect betaal je de verzendkosten zelf.",
+      source: "https://iallpowers.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
   iscooter: {
     about:
       "iScooter verkoopt elektrische steps en e-bikes via een Europese webshop.",
