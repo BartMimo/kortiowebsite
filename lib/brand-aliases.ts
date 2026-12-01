@@ -11,6 +11,9 @@ const aliases: Record<string, string> = {
   "lampen-licht": "Lampenlicht",
   "the-jeweller": "The Jeweller Shop",
   allpowers: "All Powers",
+  "de-sieraden-concurrent": "Sieradenconcurrent",
+  "no-limit": "Nolimit Hair",
+  "lakkie-gellak": "Lakkie",
 };
 
 export function brandAlias(slug: string): string | null {

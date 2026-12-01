@@ -28,6 +28,106 @@ export const brandContent: Record<string, BrandContent> = {
     },
     checked: "2026-12-01",
   },
+  "de-sieraden-concurrent": {
+    about: "De Sieraden Concurrent verkoopt roestvrijstalen sieraden tegen lage prijzen, met stapelkorting bij meer stuks.",
+    shipping: {
+      text: "Verzenden naar Nederland en België kost €4,95; vanaf 5 sieraden (€49,75) is het gratis. Op werkdagen vóór 12:00 besteld, dezelfde dag verzonden.",
+      source: "https://desieradenconcurrent.nl/policies/shipping-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "pinned-by-k": {
+    about: "PiNNED by K is een Nederlands kledingmerk voor vrouwen, bekend om oversized sweaters en T-shirts met kleurrijke prints.",
+    returns: {
+      text: "Je meldt een retour binnen 14 dagen na ontvangst aan. De retourkosten worden van je terugbetaling afgetrokken.",
+      source: "https://www.pinnedbyk.com/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "bamboo-basics": {
+    about: "Bamboo Basics verkoopt zachte basiskleding en ondergoed van bamboe.",
+    checked: "2026-12-01",
+  },
+  "cycleur-de-luxe": {
+    about: "Cycleur de Luxe is een Belgisch merk met sneakers en kleding die geïnspireerd zijn op wielrennen.",
+    shipping: {
+      text: "Verzenden naar Nederland en België is gratis vanaf €79,95, daaronder €5. In Nederland duurt de levering 2 tot 4 werkdagen.",
+      source: "https://www.cycleurdeluxe.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen retourneren, als het artikel ongebruikt is en in de originele doos zit.",
+      source: "https://www.cycleurdeluxe.com/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "big-buffalo": {
+    about: "BIG BUFFALO is een Nederlands merk voor supplementen voor fitness en sport.",
+    shipping: {
+      text: "Bestel je in Nederland vóór 23:59 (maandag tot en met zaterdag), dan wordt het de volgende dag bezorgd.",
+      source: "https://www.bigbuffalo.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt een bestelling tot 365 dagen na ontvangst herroepen; daarna heb je 14 dagen om het product terug te sturen.",
+      source: "https://www.bigbuffalo.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "lakkie-gellak": {
+    about: "LAKKIE verkoopt gellak (250+ kleuren), BIAB en gel-nagelstickers om zelf thuis je nagels te doen.",
+    shipping: {
+      text: "Verzenden in Nederland kost €4,95 en is gratis vanaf €40. Op werkdagen vóór 22:00 besteld, dezelfde avond verzonden.",
+      source: "https://lakkiegellak.nl/policies/shipping-policy",
+    },
+    checked: "2026-12-01",
+  },
+  "no-limit": {
+    about: "No Limit verkoopt wimperserum, wenkbrauwserum, hoofdhuidspray, baardserum en HÉAL-keratineverzorging.",
+    shipping: {
+      text: "Verzenden binnen Nederland is gratis en duurt meestal 1 tot 2 werkdagen.",
+      source: "https://nolimithair.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst een retour aanvragen, als het product ongebruikt en in de originele verpakking is.",
+      source: "https://nolimithair.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  bellelux: {
+    about: "BelleLux verkoopt haarconcealer in 12 kleuren om uitgroei, grijze haren en dunne plekken te camoufleren.",
+    shipping: {
+      text: "Verzenden in Nederland kost €3,95 en is gratis vanaf €45. BelleLux verstuurt met DHL.",
+      source: "https://bellelux.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt ongebruikte producten binnen 30 dagen retourneren; de retourkosten zijn voor jezelf.",
+      source: "https://bellelux.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  balzy: {
+    about: "BALZY verkoopt verzorgingsproducten voor mannen, zoals de BushBuster-bodytrimmer.",
+    shipping: {
+      text: "Je bestelling wordt uiterlijk binnen 1 werkdag verzonden.",
+      source: "https://balzy.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst zonder opgave van reden retourneren.",
+      source: "https://balzy.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
+  aurisa: {
+    about: "Aurisa verkoopt sportkleding voor vrouwen, zoals leggings en sportbeha's.",
+    shipping: {
+      text: "Op werkdagen vóór 15:00 besteld en betaald, dezelfde werkdag verzonden.",
+      source: "https://aurisa.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst herroepen via het retourportaal; daarna heb je nog 14 dagen om het terug te sturen.",
+      source: "https://aurisa.nl/policies/refund-policy",
+    },
+    checked: "2026-12-01",
+  },
   sansbeaute: {
     about: "Sansbeauté verkoopt haarstylingtools zoals stijltangen, krultangen en föhns.",
     shipping: {
