@@ -15,6 +15,122 @@ export type BrandContent = {
 const checked = "2026-11-27";
 
 export const brandContent: Record<string, BrandContent> = {
+  geurfris: {
+    about: "GeurFris verkoopt elektrische geurverspreiders voor in huis, die zonder water werken, met keuze uit meer dan 30 geuren.",
+    returns: {
+      text: "Je hebt na ontvangst 30 dagen om een retour aan te vragen. Het artikel moet ongebruikt en in de originele verpakking zijn.",
+      source: "https://geurfris.nl/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  florafy: {
+    about: "Florafy verkoopt levensechte kunstplanten en kunstbloemen die geen onderhoud nodig hebben, plus potten en vazen.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €100. Op werkdagen vóór 12:00 besteld, dezelfde dag verzonden.",
+      source: "https://florafy.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt 30 dagen gratis retourneren.",
+      source: "https://florafy.nl/policies/shipping-policy",
+    },
+    checked: "2026-12-02",
+  },
+  "little-z": {
+    about: "Little Z is een Belgisch merk met neutrale babykleding voor 0 tot 2 jaar en houten designstoeltjes voor kinderen.",
+    shipping: {
+      text: "Verzenden binnen België en Nederland is gratis vanaf €75; daaronder betaal je verzendkosten bij het afrekenen.",
+      source: "https://www.littlez.be/policies/shipping-policy",
+    },
+    checked: "2026-12-02",
+  },
+  "10fornails": {
+    about: "10ForNails is een webshop in professionele nagelproducten (onder meer TFN, Magnetic Nail Design en PNS) en geeft nagelopleidingen in Tilburg. Prijzen staan exclusief btw.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €69 exclusief btw.",
+      source: "https://www.10fornails.nl/policies/shipping-policy",
+    },
+    checked: "2026-12-02",
+  },
+  dreamydog: {
+    about: "Dreamydog verkoopt orthopedische hondenbedden en -manden die passen in je interieur.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €75; daaronder betaal je €5.",
+      source: "https://www.dreamydog.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je hebt na aankoop 30 dagen om een retour aan te vragen, ongeopend en in de originele verpakking. Het retourlabel betaal je zelf.",
+      source: "https://www.dreamydog.nl/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  "kinderkleding-nl": {
+    about: "Kinderkleding.nl verkoopt stoere en stijlvolle kleding voor kinderen.",
+    returns: {
+      text: "Je meldt een retour binnen 14 dagen na ontvangst aan via het retourportaal; daarna heb je nog 14 dagen om het pakket terug te sturen.",
+      source: "https://kinderkleding.nl/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  anodyne: {
+    about: "Anodyne maakt houdingcorrigerende kleding, zoals het Posture Shirt en de Posture Bra, voor mannen en vrouwen.",
+    returns: {
+      text: "Je hebt 30 dagen retourrecht.",
+      source: "https://anodyne.nl/",
+    },
+    checked: "2026-12-02",
+  },
+  brunotti: {
+    about: "Brunotti is een Nederlands merk met surf-, zwem- en wintersportkleding.",
+    returns: {
+      text: "Je hebt vanaf de levering 30 dagen om je bestelling te passen en terug te sturen via de online retourservice.",
+      source: "https://www.brunotti.com/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  lundholm: {
+    about: "Lundholm verkoopt goud- en zilverkleurige sieraden (oorbellen, kettingen, armbanden, ringen), tassen en leren portemonnees.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €50.",
+      source: "https://www.lundholm.nl/",
+    },
+    checked: "2026-12-02",
+  },
+  nukus: {
+    about: "Nukus is een Nederlands kledingmerk voor vrouwen, met onder meer blouses, tops en broeken in zachte kleuren.",
+    shipping: {
+      text: "Verzenden is gratis vanaf €75. Op werkdagen vóór 16:00 besteld, meestal dezelfde dag verzonden.",
+      source: "https://www.nukus.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je meldt een retour binnen 14 dagen na ontvangst aan. De retourkosten zijn voor jou: vanuit Nederland meestal €7,50 tot €8,75.",
+      source: "https://www.nukus.nl/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  "by-nouck": {
+    about: "By Nouck verkoopt handgemaakte sieraden: kettingen, oorbellen en armbanden.",
+    returns: {
+      text: "Niet-gepersonaliseerde sieraden kun je binnen 14 dagen na levering retourneren.",
+      source: "https://www.bynouck.com/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  kicksshop: {
+    about: "Kicksshop.nl verkoopt sneakers van onder meer Nike, Adidas, Asics en New Balance, van nieuwe releases tot limited editions.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €5,95 en is gratis vanaf €200. Op werkdagen vóór 16:00 besteld, dezelfde dag verzonden.",
+      source: "https://www.kicksshop.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je meldt een retour binnen 14 dagen na ontvangst online aan. Omruilen voor een andere maat is gratis.",
+      source: "https://www.kicksshop.nl/policies/refund-policy",
+    },
+    checked: "2026-12-02",
+  },
+  "armed-angels": {
+    about: "Armedangels is een Duits merk met tijdloze, duurzaam gemaakte kleding voor vrouwen en mannen.",
+    checked: "2026-12-02",
+  },
   mvolo: {
     about:
       "Mvolo verkoopt lampen en panelen voor lichttherapie voor thuisgebruik, bedoeld voor onder meer pijn, huidproblemen, stress en vermoeidheid.",

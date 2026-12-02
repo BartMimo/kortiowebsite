@@ -14,6 +14,11 @@ const aliases: Record<string, string> = {
   "de-sieraden-concurrent": "Sieradenconcurrent",
   "no-limit": "Nolimit Hair",
   "lakkie-gellak": "Lakkie",
+  "kinderkleding-nl": "Kinderkleding",
+  "by-nouck": "ByNouck",
+  "armed-angels": "Armedangels",
+  "10fornails": "10 For Nails",
+  "little-z": "Littlez",
 };
 
 export function brandAlias(slug: string): string | null {
