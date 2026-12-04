@@ -1977,4 +1977,84 @@ export const brandContent: Record<string, BrandContent> = {
     ],
     checked: "2026-11-30",
   },
+  humanoid: {
+    about: "Humanoid is een Nederlands modemerk uit Utrecht met dameskleding zoals blazers, jurken, knitwear en tops, plus accessoires en basics.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €6,95 en is gratis vanaf €300.",
+      source: "https://shophumanoid.com/pages/delivery",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen retourneren; de retourkosten zijn voor jou. Een andere maat ruilen is gratis.",
+      source: "https://shophumanoid.com/pages/returns",
+    },
+    checked: "2026-12-04",
+  },
+  greve: {
+    about: "Greve verkoopt herenschoenen en accessoires: laarzen, loafers, sneakers en veterschoenen.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €5,50 en is gratis vanaf €45.",
+      source: "https://greve.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je meldt een retour binnen 14 dagen aan. Ruilen is gratis; bij terugbetaling betaal je de retour zelf (UPS-label €4,95).",
+      source: "https://greve.nl/policies/refund-policy",
+    },
+    checked: "2026-12-04",
+  },
+  "gisser-jewels": {
+    about: "Gisser Jewels verkoopt sieraden van sterling zilver, goudverguld zilver en 14k goud.",
+    shipping: {
+      text: "Verzenden is gratis boven €30, daaronder kost het €5. Levering duurt 5-7 werkdagen.",
+      source: "https://gisserjewels.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen retourneren; de retourkosten zijn voor jou.",
+      source: "https://gisserjewels.com/policies/refund-policy",
+    },
+    checked: "2026-12-04",
+  },
+  moodstreet: {
+    about: "Moodstreet verkoopt kinderkleding voor jongens en meisjes, zoals jassen, broeken, truien en jurken.",
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; de retourkosten zijn voor jou.",
+      source: "https://moodstreet.nl/pages/veelgestelde-vragen",
+    },
+    checked: "2026-12-04",
+  },
+  ao76: {
+    about: "AO76 is een Belgisch merk met kinderkleding voor meisjes en jongens, van basics tot zwemkleding.",
+    shipping: {
+      text: "Verzenden naar Nederland en België is in het seizoen gratis vanaf €150.",
+      source: "https://www.ao76.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Retourneren binnen de EU is 30 dagen gratis. Voor sale-bestellingen geldt 14 dagen en betaal je de retour zelf.",
+      source: "https://www.ao76.com/policies/refund-policy",
+    },
+    checked: "2026-12-04",
+  },
+  "copenhagen-shoes": {
+    about: "Copenhagen Shoes verkoopt Deense designschoenen, vooral voor vrouwen: laarzen, loafers, sandalen en sneakers.",
+    shipping: {
+      text: "Thuisbezorgen kost €10. Naar een afhaalpunt kost €5 en is gratis vanaf €99.",
+      source: "https://www.copenhagenshoes.nl/pages/verzending-retour",
+    },
+    returns: {
+      text: "Een retour kost €5 per pakket plus €5 per artikel; dat gaat van je terugbetaling af.",
+      source: "https://www.copenhagenshoes.nl/pages/verzending-retour",
+    },
+    checked: "2026-12-04",
+  },
+  hellochair: {
+    about: "HelloChair verkoopt stoelen, eettafels, banken, verlichting en tuinmeubels, ook van merken als Vitra, HAY, Fermob en Zuiver. Er zijn winkels in Breda, Bussum, Culemborg en Delft.",
+    shipping: {
+      text: "Standaardverzending is gratis vanaf €50 en kost daaronder €3,95. Bezorgen op afspraak kost €34,95 (gratis bij een eettafel).",
+      source: "https://hellochair.nl/pages/bestellen-bezorgen",
+    },
+    returns: {
+      text: "Je vraagt een retour binnen 30 dagen aan. De retourkosten zijn meestal voor jou, van €7,50 voor een brievenbuspakket tot €75 voor tafels en banken.",
+      source: "https://hellochair.nl/pages/retourneren-garantie",
+    },
+    checked: "2026-12-04",
+  },
 };

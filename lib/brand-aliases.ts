@@ -19,6 +19,8 @@ const aliases: Record<string, string> = {
   "armed-angels": "Armedangels",
   "10fornails": "10 For Nails",
   "little-z": "Littlez",
+  "gisser-jewels": "Gisser",
+  humanoid: "Shop Humanoid",
 };
 
 export function brandAlias(slug: string): string | null {
