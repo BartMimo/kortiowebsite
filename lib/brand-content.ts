@@ -2057,4 +2057,131 @@ export const brandContent: Record<string, BrandContent> = {
     },
     checked: "2026-12-04",
   },
+  "blush-fashionstore": {
+    about: "Webshop voor dameskleding en accessoires: jurken, tops, broeken, schoenen, sieraden en parfum.",
+    shipping: {
+      text: "Gratis verzending vanaf €60; de verzendkosten onder dat bedrag staan niet vermeld. Bezorging in Nederland, België en Frankrijk.",
+      source: "https://blushfashionstore.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; de retourkosten zijn voor jou.",
+      source: "https://blushfashionstore.nl/policies/refund-policy",
+    },
+    checked: "2026-12-06",
+  },
+  "jhp-fashion": {
+    about: "Nederlandse familiezaak (sinds 2006) met merkkleding, schoenen en accessoires voor heren, dames en kinderen, onder meer Calvin Klein, Hugo Boss en Parajumpers.",
+    shipping: {
+      text: "Gratis verzending vanaf €60; de verzendkosten onder dat bedrag staan niet vermeld.",
+      source: "https://www.jhpfashion.nl",
+    },
+    savings: [{ text: "Nieuwsbriefinschrijving geeft 10% korting; daarnaast is er het spaarprogramma JHP Loyalty.", source: "https://www.jhpfashion.nl" }],
+    checked: "2026-12-06",
+  },
+  "wonderjeans": {
+    about: "Nederlands jeansmerk voor vrouwen met onder meer relaxed, flared en high waist modellen in maat 34 tot 46, verkrijgbaar in winkels in Nederland en online.",
+    shipping: {
+      text: "Verzenden naar Nederland en België is gratis.",
+      source: "https://wonderjeans.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst zonder opgave van reden retourneren; je betaalt €3,95 bijdrage in de verzendkosten voor een retour binnen Nederland.",
+      source: "https://wonderjeans.nl/policies/refund-policy",
+    },
+    checked: "2026-12-06",
+  },
+  "keep-it-sneaker": {
+    about: "Sneakerwinkel uit Weert met onder meer Nike, Air Jordan, New Balance en Adidas, plus Fear of God Essentials-kleding en sneakeraccessoires.",
+    shipping: {
+      text: "Verzenden van sneakers naar Nederland kost €3,95; Fear of God Essentials verzenden ze gratis.",
+      source: "https://www.keepitsneaker.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; de retourkosten zijn voor jou, behalve bij een defect of verkeerd artikel.",
+      source: "https://www.keepitsneaker.com/policies/refund-policy",
+    },
+    savings: [{ text: "Wie zijn e-mailadres achterlaat krijgt €5 korting.", source: "https://www.keepitsneaker.com" }],
+    checked: "2026-12-06",
+  },
+  "shangrila-fashion": {
+    about: "Modewinkel uit Geel (België) met damesmode in alle maten, zoals jurken, broeken, jassen, schoenen en accessoires.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €6 en is gratis vanaf €75 (niet voor afgeprijsde artikelen).",
+      source: "https://www.shangrila-fashion.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; het retourlabel kost €8 en is voor jou.",
+      source: "https://www.shangrila-fashion.com/policies/refund-policy",
+    },
+    savings: [{ text: "Nieuwsbriefinschrijving geeft 10% korting op de eerste bestelling.", source: "https://www.shangrila-fashion.com" }],
+    checked: "2026-12-06",
+  },
+  "may-cosmetics": {
+    about: "Nederlands make-upmerk uit Alkmaar met onder meer foundation, lipstick, mascara en bruiningsdruppels, ook verkrijgbaar bij geselecteerde winkels.",
+    checked: "2026-12-06",
+  },
+  "a-bloom-skincare": {
+    about: "Webshop met biologische huidverzorging (Slow Skincare): reinigers, serums, crèmes en SPF, gesorteerd op huidtype en huidprobleem.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €6,50 en is gratis vanaf €60.",
+      source: "https://abloomskincare.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 werkdagen na ontvangst retourneren; de retourkosten zijn voor jou.",
+      source: "https://abloomskincare.com/policies/refund-policy",
+    },
+    savings: [{ text: "Nieuwsbriefinschrijving geeft €5 tegoed op de eerste bestelling (vanaf €50 bestelwaarde).", source: "https://abloomskincare.com" }],
+    checked: "2026-12-06",
+  },
+  "food-for-skin": {
+    about: "Webshop met natuurlijke huidverzorging met bioactives: reinigers, serums, crèmes en SPF30, met een huidtest om te kiezen.",
+    shipping: {
+      text: "Verzenden kost €4,95 en is gratis vanaf €70.",
+      source: "https://www.foodforskin.care/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt ongeopende artikelen binnen 14 dagen na ontvangst retourneren; de retourkosten zijn voor jou.",
+      source: "https://www.foodforskin.care/policies/refund-policy",
+    },
+    savings: [{ text: "Nieuwsbriefinschrijving geeft eenmalig 10% korting; een abonnement geeft 10% korting en gratis verzending.", source: "https://www.foodforskin.care/" }],
+    checked: "2026-12-06",
+  },
+  "vitafit": {
+    about: "Nederlands merk uit Delft met voedingsproducten (crème, shake, smoothie bowl) en thuissport-abonnementen voor mensen die vitaal en fit ouder willen worden.",
+    shipping: {
+      text: "Verzenden kost €3,95 en is gratis vanaf €40.",
+      source: "https://www.vitafit.nl",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; de verzendkosten voor het retour zijn voor jou.",
+      source: "https://vitafit.nl/pages/retourneren",
+    },
+    checked: "2026-12-06",
+  },
+  "liewood": {
+    about: "Deens merk voor baby- en kinderproducten: kleding, speelgoed, eetspullen en babyspullen.",
+    shipping: {
+      text: "Verzenden naar Nederland kost €4,95 en is gratis vanaf €100.",
+      source: "https://www.liewood.com/pages/shipping-and-delivery",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst retourneren; de retourkosten zijn voor jou.",
+      source: "https://www.liewood.com/pages/returns",
+    },
+    savings: [{ text: "Nieuwsbriefinschrijving geeft 10% korting op de eerste bestelling.", source: "https://www.liewood.com" }],
+    checked: "2026-12-06",
+  },
+  "dutch-d": {
+    about: "Nederlands merk van handgemaakte schoenen (sneakers, loafers, laarzen) met ook kleding en accessoires, ontworpen in Nederland.",
+    shipping: {
+      text: "Verzenden binnen Nederland is gratis, zonder minimumbedrag.",
+      source: "https://www.dutchdstore.com/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren; bij een gewone retour betaal je een retourbijdrage (€6,95 in Nederland) die van je terugbetaling wordt afgetrokken.",
+      source: "https://www.dutchdstore.com/policies/refund-policy",
+    },
+    savings: [{ text: "Wie zich inschrijft voor de nieuwsbrief krijgt 10% korting op de eerste bestelling.", source: "https://www.dutchdstore.com" }],
+    checked: "2026-12-06",
+  },
 };
