@@ -3,6 +3,10 @@
 // de slug en dus de URL blijven gelijk.
 const aliases: Record<string, string> = {
   "16-08": "1608",
+  "nae-vegan-shoes": "NAE Vegan",
+  sodastream: "Soda Stream",
+  "hans-breuker-art": "Hans Breuker",
+  powercure: "Power Cure",
   "holland-barret": "Holland & Barrett",
   "your-suprise": "YourSurprise",
   "my-protein-nl": "Myprotein",

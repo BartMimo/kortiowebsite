@@ -15,6 +15,66 @@ export type BrandContent = {
 const checked = "2026-11-27";
 
 export const brandContent: Record<string, BrandContent> = {
+  "colorful-standard": {
+    about: "Colorful Standard is een Deens B Corp-merk met basiskleding in veel kleuren, gemaakt in Portugal van onder meer biologisch katoen en gerecyclede merinowol.",
+    returns: {
+      text: "Je kunt artikelen binnen 90 dagen na ontvangst retourneren via het retourportaal. Je kiest zelf een retourlabel of verstuurt het pakket zelf.",
+      source: "https://colorfulstandard.com/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  skiny: {
+    about: "Skiny is een Oostenrijks merk voor ondergoed, nachtkleding en loungewear voor dames en heren.",
+    returns: {
+      text: "Je kunt producten binnen 14 dagen na ontvangst terugsturen.",
+      source: "https://skiny.com/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  "nae-vegan-shoes": {
+    about: "NAE is een Portugees merk voor veganistische en duurzame schoenen en tassen.",
+    returns: {
+      text: "Binnen Europa is retourneren of ruilen 30 dagen lang gratis, met het retourlabel dat bij je bestelling zit. Sokken en verzorgingsproducten kun je niet retourneren.",
+      source: "https://nae-vegan.com/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  "sophie-stone": {
+    about: "Sophie Stone is een fair-fashionwinkel uit Utrecht met kleding, accessoires en beauty van meer dan 35 duurzame merken.",
+    returns: {
+      text: "Je kunt ongedragen artikelen binnen 14 dagen terugsturen; per post betaal je €3,95 mee aan de retourkosten. In de winkel in Utrecht retourneren of ruilen is gratis.",
+      source: "https://sophiestone.nl/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  ninepine: {
+    about: "Ninepine is een Zweeds merk uit Stockholm voor veelzijdige kleding voor sport en dagelijks gebruik.",
+    returns: {
+      text: "Je kunt binnen 14 dagen na ontvangst retourneren voor je geld terug. Binnen de EU kun je 30 dagen gratis ruilen voor een andere maat of ander model.",
+      source: "https://ninepine.com/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  powercure: {
+    about: "PowerCure Europe verkoopt apparaten voor roodlichttherapie voor thuisgebruik, met behandelprotocollen en uitleg over de werking.",
+    returns: {
+      text: "Je kunt de bestelling binnen 14 dagen na ontvangst herroepen. De kosten van de retourzending betaal je zelf.",
+      source: "https://powercure.shop/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
+  "hans-breuker-art": {
+    about: "Hans Breuker maakt kleurrijke pop art op canvas en plexiglas, met thema's als champagne, dineren en muziek.",
+    shipping: {
+      text: "Verzenden is gratis binnen Europa. Art prints worden op bestelling gedrukt en binnen 5 werkdagen geleverd (plexiglas duurt langer).",
+      source: "https://www.hansbreuker.com/policies/refund-policy",
+    },
+    returns: {
+      text: "Omdat elk werk op bestelling wordt gedrukt, krijg je alleen je geld terug of een nieuw canvas bij een drukfout of transportschade. Meld dat uiterlijk 2 dagen na levering.",
+      source: "https://www.hansbreuker.com/policies/refund-policy",
+    },
+    checked: "2026-12-08",
+  },
   geurfris: {
     about: "GeurFris verkoopt elektrische geurverspreiders voor in huis, die zonder water werken, met keuze uit meer dan 30 geuren.",
     returns: {
