@@ -2244,4 +2244,28 @@ export const brandContent: Record<string, BrandContent> = {
     savings: [{ text: "Wie zich inschrijft voor de nieuwsbrief krijgt 10% korting op de eerste bestelling.", source: "https://www.dutchdstore.com" }],
     checked: "2026-12-06",
   },
+  "catwalk-junkie": {
+    about: "Catwalk Junkie is een Nederlands modemerk voor vrouwen, met onder meer jeans, broeken, truien en jassen.",
+    shipping: { text: "Verzenden binnen Nederland kost €4,95 en is gratis vanaf €75.", source: "https://catwalkjunkie.com/policies/shipping-policy" },
+    returns: { text: "Retourneren kan binnen 30 dagen na de verzenddatum. Ruilen kan niet, je bestelt zelf een andere maat.", source: "https://catwalkjunkie.com/policies/refund-policy" },
+    checked: "2026-12-20",
+  },
+  rosaodor: {
+    about: "Rosaodor verkoopt Italiaanse wasparfums en andere geurproducten voor de was en in huis.",
+    shipping: { text: "Een pakket via PostNL kost €4,95 binnen Nederland, een brievenbuspakket €2,99. Vanaf €50 is verzenden gratis.", source: "https://rosaodor.com/faq/" },
+    returns: { text: "Meld je retour binnen 14 dagen na ontvangst. De retourkosten zijn voor jou.", source: "https://rosaodor.com/faq/" },
+    checked: "2026-12-20",
+  },
+  narwal: {
+    about: "Narwal maakt robotstofzuigers die ook dweilen, met bijbehorende stations, onderdelen en accessoires.",
+    shipping: { text: "Boven €30 is verzenden gratis. Bij €30 of minder kost het €8.", source: "https://eu.narwal.com/policies/shipping-policy" },
+    returns: { text: "Je hebt 30 dagen om te retourneren. Bij spijt van je aankoop betaal je de retourkosten zelf.", source: "https://eu.narwal.com/policies/refund-policy" },
+    checked: "2026-12-20",
+  },
+  moyu: {
+    about: "MOYU maakt uitwisbare notitieboeken en agenda's van steenpapier, die je na het schrijven weer schoonveegt.",
+    shipping: { text: "Verzenden kost €4,95 en is gratis boven €50.", source: "https://www.moyu-notebooks.com/support/deliveries-and-returns" },
+    returns: { text: "Niet tevreden? Je kunt binnen 30 dagen na aankoop retourneren, de verzendkosten zijn voor jou.", source: "https://www.moyu-notebooks.com/support/deliveries-and-returns" },
+    checked: "2026-12-20",
+  },
 };

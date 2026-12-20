@@ -124,7 +124,7 @@ export const categoryPages: CategoryPage[] = [
   },
   {
     slug: "sportsupplementen",
-    popular: ["body-fit", "kosso-nutrition", "upfront", "more-nutrition"],
+    popular: ["body-fit", "kosso-nutrition", "upfront", "clean-nutrition"],
     dbName: "Sportsupplementen",
     label: "Sportvoeding",
     heading: "Kortingscodes voor sportvoeding en supplementen",
