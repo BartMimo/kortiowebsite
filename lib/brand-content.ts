@@ -2268,4 +2268,36 @@ export const brandContent: Record<string, BrandContent> = {
     returns: { text: "Niet tevreden? Je kunt binnen 30 dagen na aankoop retourneren, de verzendkosten zijn voor jou.", source: "https://www.moyu-notebooks.com/support/deliveries-and-returns" },
     checked: "2026-12-20",
   },
+  "care-for-hair": {
+    about: "Care For Hair is een Nederlandse salonketen met meer dan 20 salons en een webshop voor shampoo, conditioner, haarmaskers en andere haarverzorging.",
+    shipping: { text: "Verzenden binnen Nederland kost €4,95 en is gratis vanaf €49.", source: "https://careforhair.nl/pages/faq" },
+    returns: { text: "Vraag je retour aan binnen 14 dagen na bezorging. Je regelt de retourzending zelf.", source: "https://careforhair.nl/policies/refund-policy" },
+    checked: "2026-12-20",
+  },
+  "hairgivers": {
+    about: "Hairgivers verkoopt producten voor haargroei en haarverzorging, van shampoos en lotions tot haarvezels en lasermutsen.",
+    shipping: { text: "Onder €20 kost verzenden €4,95, daarboven is het gratis.", source: "https://www.hairgivers.nl/pages/verzenden-bezorgen" },
+    returns: { text: "Je hebt 14 dagen bedenktijd na ontvangst. De retourkosten zijn voor jou.", source: "https://www.hairgivers.nl/pages/voorwaarden-retourneren" },
+    checked: "2026-12-20",
+  },
+  "dogsuppy": {
+    about: "DogSuppy verkoopt supplementen voor honden, bijvoorbeeld voor het gebit, jeuk, stress en de darmen.",
+    shipping: { text: "Verzenden kost €4,95 en is gratis vanaf €49.", source: "https://www.dogsuppy.com/policies/shipping-policy" },
+    checked: "2026-12-20",
+  },
+  "missoma": {
+    about: "Missoma is een Brits sieradenmerk met kettingen, oorbellen, ringen en armbanden.",
+    returns: { text: "Retourneren kan binnen 90 dagen. Buiten het Verenigd Koninkrijk betaal je retourkosten, het bedrag zie je in het retourportaal.", source: "https://www.missoma.com/pages/returns" },
+    checked: "2026-12-20",
+  },
+  "pantofola-d-oro": {
+    about: "Pantofola d'Oro is een Italiaans merk, sinds 1886, met voetbalschoenen, sneakers en kleding.",
+    shipping: { text: "Verzenden binnen Europa is gratis bij bestellingen boven €100.", source: "https://www.pantofoladoro.com/policies/shipping-policy" },
+    checked: "2026-12-20",
+  },
+  "huub": {
+    about: "HUUB is een Brits sportmerk met wetsuits, triatlonpakken, fietskleding en zwemspullen.",
+    shipping: { text: "Standaardverzending naar Nederland is gratis.", source: "https://www.huubdesign.com/pages/delivery" },
+    checked: "2026-12-20",
+  },
 };
