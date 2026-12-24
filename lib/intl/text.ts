@@ -84,12 +84,12 @@ export type IntlText = {
 
 export const intlText: Record<IntlLocale, IntlText> = {
   en: {
-    country: { NL: "the Netherlands", BE: "Belgium", DE: "Germany", AT: "Austria", FR: "France", ES: "Spain", IE: "Ireland", GB: "the UK" },
+    country: { NL: "the Netherlands", BE: "Belgium", DE: "Germany", AT: "Austria", FR: "France", ES: "Spain", IE: "Ireland", GB: "the UK", US: "the US" },
     and: "and",
     categoryNames: { Mode: "Fashion", Beauty: "Beauty", Sport: "Sport", Wonen: "Home", Elektronica: "Electronics", "Eten & drinken": "Food & drink", Sportsupplementen: "Sports nutrition", Kinderen: "Kids", Reizen: "Travel" },
     home: {
       title: (n, y) => `Discount codes ${y}: ${n} shops, tested | Kortio`,
-      description: (n) => `Discount codes for ${n} European shops, tested in a real basket. See the date, the amount and where each code works. Free, no account needed.`,
+      description: (n) => `Discount and promo codes for ${n} shops, tested in a real basket for the US, UK and Europe. See the date and what you save. Free, no account needed.`,
       h1: ["Discount codes,", "tested before you shop."],
       copy: "We put each code in a real basket and note what it saves. Tap a code: we copy it and open the shop.",
       listTitle: "Find your brand and discount code",
@@ -105,14 +105,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "Read how to use a discount code.",
       whyTitle: "How we choose the codes on this page",
       why: [
-        "Kortio started in the Netherlands, so you will find many Dutch and other European brands here. A shop only makes this English list if it has an English website and its code gave a real discount in a basket for the UK, Ireland or the Netherlands.",
+        "Kortio started in the Netherlands, so you will find many Dutch and other European brands here. A shop only makes this English list if it has an English website and its code gave a real discount in a basket for the US, the UK, Ireland or the Netherlands.",
         "On each brand page you can see when we tested the code, for which country, and what the basket cost before and after. Shops can change a code at any time, so check the total before you pay.",
       ],
       byCategory: "Discount codes by category",
       faqTitle: "Frequently asked questions",
       faq: [
         { q: "Is Kortio free?", a: "Yes. You don't pay anything and you don't need an account. With some shops we earn a commission when you order through our link; your price stays the same." },
-        { q: "Do these codes work outside the Netherlands?", a: "The codes on this page gave a discount in a basket for the UK, Ireland or the Netherlands. The brand page lists every country where the code passed our test." },
+        { q: "Do these codes work outside the Netherlands?", a: "The codes on this page gave a discount in a basket for the US, the UK, Ireland or the Netherlands. Not every code works everywhere: pick your country above the list to see only the codes that passed our test there. The brand page lists every country where the code passed our test." },
         { q: "Is a promo code the same as a discount code?", a: "Yes. Shops call it a discount code, promo code, voucher code or coupon. You enter all of them in the same box at the checkout." },
       ],
     },
@@ -236,7 +236,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
     },
   },
   de: {
-    country: { NL: "die Niederlande", BE: "Belgien", DE: "Deutschland", AT: "Österreich", FR: "Frankreich", ES: "Spanien", IE: "Irland", GB: "Großbritannien" },
+    country: { NL: "die Niederlande", BE: "Belgien", DE: "Deutschland", AT: "Österreich", FR: "Frankreich", ES: "Spanien", IE: "Irland", GB: "Großbritannien", US: "die USA" },
     and: "und",
     categoryNames: { Mode: "Mode", Beauty: "Beauty", Sport: "Sport", Wonen: "Wohnen", Elektronica: "Elektronik", "Eten & drinken": "Essen & Trinken", Sportsupplementen: "Sportnahrung", Kinderen: "Kinder", Reizen: "Reisen" },
     home: {
@@ -379,7 +379,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
     },
   },
   fr: {
-    country: { NL: "les Pays-Bas", BE: "la Belgique", DE: "l'Allemagne", AT: "l'Autriche", FR: "la France", ES: "l'Espagne", IE: "l'Irlande", GB: "le Royaume-Uni" },
+    country: { NL: "les Pays-Bas", BE: "la Belgique", DE: "l'Allemagne", AT: "l'Autriche", FR: "la France", ES: "l'Espagne", IE: "l'Irlande", GB: "le Royaume-Uni", US: "les États-Unis" },
     and: "et",
     categoryNames: { Mode: "Mode", Beauty: "Beauté", Sport: "Sport", Wonen: "Maison", Elektronica: "High-tech", "Eten & drinken": "Alimentation", Sportsupplementen: "Nutrition sportive", Kinderen: "Enfants", Reizen: "Voyages" },
     home: {
@@ -504,7 +504,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
     },
   },
   es: {
-    country: { NL: "los Países Bajos", BE: "Bélgica", DE: "Alemania", AT: "Austria", FR: "Francia", ES: "España", IE: "Irlanda", GB: "el Reino Unido" },
+    country: { NL: "los Países Bajos", BE: "Bélgica", DE: "Alemania", AT: "Austria", FR: "Francia", ES: "España", IE: "Irlanda", GB: "el Reino Unido", US: "Estados Unidos" },
     and: "y",
     categoryNames: { Mode: "Moda", Beauty: "Belleza", Sport: "Deporte", Wonen: "Hogar", Elektronica: "Electrónica", "Eten & drinken": "Comida y bebida", Sportsupplementen: "Nutrición deportiva", Kinderen: "Niños", Reizen: "Viajes" },
     home: {

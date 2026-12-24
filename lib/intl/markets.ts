@@ -15,6 +15,7 @@ export type Test = {
   before: number;
   after: number;
   works: string[];
+  urls?: Record<string, string>; // eigen webshop per land, alleen als die afwijkt van url
   tested: string;
 };
 const markets = marketsJson as unknown as Record<string, { code: string; locales: Partial<Record<IntlLocale, Test>> }>;
@@ -42,12 +43,33 @@ export function marketURL(original: string | null, local: string | undefined): s
   return local;
 }
 
+// Landkeuze op de Engelse pagina. Een code geldt vaak maar in een deel van de landen, vooral buiten de EU.
+export const shopCountries = ["US", "GB", "IE", "NL"] as const;
+export type ShopCountry = (typeof shopCountries)[number];
+export const worksIn = (brand: Brand, locale: IntlLocale, country: string) =>
+  !!marketTest(brand, locale)?.works.includes(country);
+// Korte regel op de kaart, zodat ook zonder landkeuze te zien is voor wie de code is.
+export function regionLabel(brand: Brand): string | null {
+  const works = marketTest(brand, "en")?.works;
+  if (!works) return null;
+  const eu = ["NL", "BE", "DE", "AT", "FR", "ES", "IE"].every((l) => works.includes(l)) ? "EU" : works.some((l) => l !== "US" && l !== "GB") && "parts of the EU";
+  const names = [works.includes("US") && "US", works.includes("GB") && "UK", eu].filter(Boolean);
+  return names.length === 1 && names[0] !== "parts of the EU" ? `${names[0]} only` : `Works in ${names.join(", ")}`;
+}
+// Land raden op basis van de tijdzone; de taal van de browser zegt te weinig (veel Nederlanders gebruiken en-US).
+export function guessCountry(zone: string): ShopCountry | "" {
+  if (zone === "Europe/London") return "GB";
+  if (zone === "Europe/Dublin") return "IE";
+  return /^(US\/|Pacific\/Honolulu|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana|Kentucky|Juneau))/.test(zone) ? "US" : "";
+}
+
 // Hetzelfde merk, met link en korting voor deze taal. category_name blijft de naam uit de database.
-export function localizeBrand(brand: Brand, locale: IntlLocale): Brand {
+export function localizeBrand(brand: Brand, locale: IntlLocale, country = ""): Brand {
+  const local = markets[slugify(brand.name)]?.locales[locale];
   return {
     ...brand,
     discount_text: intlOffer(brand.discount_text, locale),
-    website_url: marketURL(brand.website_url, markets[slugify(brand.name)]?.locales[locale]?.url),
+    website_url: marketURL(brand.website_url, local?.urls?.[country] ?? local?.url),
   };
 }
 // Verwante merken met een pagina in deze taal. Pagina en build gebruiken dezelfde lijst (zie prerender.mjs).

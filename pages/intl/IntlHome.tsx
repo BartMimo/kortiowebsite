@@ -10,7 +10,8 @@ import { useCatalog } from "../../hooks/useCatalog";
 import { slugify } from "../../lib/slug";
 import { categoryPath, intlCategorySlugs, pageAlternates, paths } from "../../lib/intl/locales";
 import type { IntlLocale } from "../../lib/intl/locales";
-import { inMarket, localizeBrand } from "../../lib/intl/markets";
+import { guessCountry, inMarket, localizeBrand, regionLabel, shopCountries, worksIn } from "../../lib/intl/markets";
+import type { ShopCountry } from "../../lib/intl/markets";
 import { intlText } from "../../lib/intl/text";
 import { intlYear } from "../../lib/intl/brand-page";
 
@@ -22,6 +23,10 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
   const [search, setSearch] = useState("");
   useEffect(() => setSearch(params.get("q") ?? ""), [params]);
   const [category, setCategory] = useState("");
+  const [country, setCountry] = useState<ShopCountry | "">("");
+  useEffect(() => {
+    if (locale === "en") setCountry(guessCountry(Intl.DateTimeFormat().resolvedOptions().timeZone));
+  }, [locale]);
   const { brands, loading, error, retry } = useCatalog();
   const text = intlText[locale];
   const t = text.home;
@@ -33,9 +38,9 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
     () =>
       brands
         .filter((b) => inMarket(b, locale))
-        .map((b) => localizeBrand(b, locale))
+        .map((b) => localizeBrand(b, locale, country))
         .sort((a, b) => a.name.localeCompare(b.name, "en")),
-    [brands, locale],
+    [brands, locale, country],
   );
   const label = (name: string | null) => (name ? (text.categoryNames[name] ?? name) : "");
   const categories = [...new Set(list.map((b) => b.category_name).filter((n): n is string => !!n))].sort(
@@ -45,11 +50,13 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
   const filtered = list.filter(
     (b) =>
       (!category || b.category_name === category) &&
+      (!country || worksIn(b, locale, country)) &&
       normalize(`${b.name} ${b.discount_text ?? ""} ${label(b.category_name)}`).includes(term),
   );
   const reset = () => {
     setSearch("");
     setCategory("");
+    setCountry("");
   };
   const schema = {
     "@type": "FAQPage",
@@ -101,6 +108,16 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
         <section className="catalog-body" aria-label={t.listTitle}>
           <div className="site-container">
             <h2 className="sr-only">{t.listTitle}</h2>
+            {locale === "en" && (
+              <div className="filter-chips country-chips" role="group" aria-label="Where do you shop?">
+                <span aria-hidden="true">Where do you shop?</span>
+                {(["", ...shopCountries] as const).map((l) => (
+                  <button className="filter-chip" aria-pressed={country === l} key={l} onClick={() => setCountry(l)}>
+                    {{ "": "Anywhere", US: "United States", GB: "United Kingdom", IE: "Ireland", NL: "Netherlands" }[l]}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="filter-chips" role="group" aria-label={t.filter}>
               <button className="filter-chip" aria-pressed={!category} onClick={() => setCategory("")}>
                 {c.allBrands}
@@ -118,7 +135,7 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
             </div>
             <div className="catalog-result-count">
               <p role="status">{loading ? c.loading : error ? t.errorTitle : t.count(filtered.length)}</p>
-              {(search || category) && <button onClick={reset}>{t.showAll}</button>}
+              {(search || category || country) && <button onClick={reset}>{t.showAll}</button>}
             </div>
             {error ? (
               <div className="empty-state">
@@ -139,6 +156,7 @@ export default function IntlHome({ locale }: { locale: IntlLocale }) {
                         key={b.id}
                         href={`${p.brand}/${slugify(b.name)}`}
                         categoryLabel={label(b.category_name)}
+                        facts={locale === "en" ? [regionLabel(b)].filter((f): f is string => !!f) : []}
                       />
                     ))}
                 {!loading && filtered.length === 0 && (

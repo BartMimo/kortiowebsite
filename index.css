@@ -1445,6 +1445,16 @@ img {
   gap: 8px;
   margin-bottom: 30px;
 }
+.country-chips {
+  align-items: center;
+  margin-bottom: 12px;
+}
+.country-chips > span {
+  flex-shrink: 0;
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
 .filter-chip {
   padding: 9px 15px;
   min-height: 40px;

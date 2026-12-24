@@ -43,10 +43,10 @@
   "locales": {
    "en": {
     "url": "https://abloomskincare.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 54.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 68.4,
     "works": [
      "NL",
      "BE",
@@ -54,7 +54,8 @@
      "AT",
      "FR",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -142,10 +143,10 @@
   "locales": {
    "en": {
     "url": "https://www.armedangels.com/en-nl",
-    "country": "GB",
-    "currency": "EUR",
-    "before": 67.14,
-    "after": 62.14,
+    "country": "US",
+    "currency": "USD",
+    "before": 98.0,
+    "after": 92.55,
     "works": [
      "NL",
      "BE",
@@ -154,7 +155,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -404,10 +406,10 @@
   "locales": {
    "en": {
     "url": "https://blushfashionstore.nl/en",
-    "country": "GB",
-    "currency": "EUR",
-    "before": 109.9,
-    "after": 98.91,
+    "country": "US",
+    "currency": "USD",
+    "before": 120.0,
+    "after": 108.0,
     "works": [
      "NL",
      "BE",
@@ -416,7 +418,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -507,10 +510,10 @@
   "locales": {
    "en": {
     "url": "https://bynouck.com/en-uk",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 72.0,
-    "after": 64.8,
+    "country": "US",
+    "currency": "USD",
+    "before": 92.0,
+    "after": 82.8,
     "works": [
      "NL",
      "BE",
@@ -519,7 +522,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -552,10 +556,10 @@
   "locales": {
    "en": {
     "url": "https://clayandglow.nl/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 86.0,
-    "after": 73.1,
+    "country": "US",
+    "currency": "EUR",
+    "before": 99.9,
+    "after": 84.92,
     "works": [
      "NL",
      "BE",
@@ -564,7 +568,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -597,10 +602,10 @@
   "locales": {
    "en": {
     "url": "https://colorfulstandard.com/en-gb",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 70.0,
-    "after": 63.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
     "works": [
      "NL",
      "BE",
@@ -609,7 +614,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -656,10 +662,10 @@
   "locales": {
    "en": {
     "url": "https://www.cycleurdeluxe.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 68.0,
-    "after": 61.2,
+    "country": "US",
+    "currency": "USD",
+    "before": 87.0,
+    "after": 78.3,
     "works": [
      "NL",
      "BE",
@@ -668,7 +674,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -754,10 +761,10 @@
   "locales": {
    "en": {
     "url": "https://www.dutchdstore.com/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 68.0,
-    "after": 61.2,
+    "country": "US",
+    "currency": "USD",
+    "before": 86.0,
+    "after": 77.4,
     "works": [
      "NL",
      "BE",
@@ -766,7 +773,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -923,10 +931,10 @@
   "locales": {
    "en": {
     "url": "https://www.fitjeans.com/en-gb",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 129.99,
-    "after": 117.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 159.99,
+    "after": 144.0,
     "works": [
      "NL",
      "BE",
@@ -935,7 +943,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -1088,10 +1097,10 @@
   "locales": {
    "en": {
     "url": "https://www.foodforskin.care/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 54.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 77.0,
+    "after": 69.3,
     "works": [
      "NL",
      "BE",
@@ -1100,7 +1109,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1237,10 +1247,10 @@
   "locales": {
    "en": {
     "url": "https://gisserjewels.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 79.0,
-    "after": 71.1,
+    "country": "US",
+    "currency": "USD",
+    "before": 99.0,
+    "after": 89.1,
     "works": [
      "NL",
      "BE",
@@ -1249,7 +1259,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -1260,10 +1271,10 @@
   "locales": {
    "en": {
     "url": "https://www.gripgrab.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 75.0,
-    "after": 67.5,
+    "country": "US",
+    "currency": "USD",
+    "before": 92.0,
+    "after": 82.8,
     "works": [
      "NL",
      "BE",
@@ -1272,7 +1283,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -1283,10 +1295,10 @@
   "locales": {
    "en": {
     "url": "https://hang-eleven.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 80.0,
-    "after": 72.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
     "works": [
      "NL",
      "BE",
@@ -1295,7 +1307,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1324,10 +1337,10 @@
   "locales": {
    "en": {
     "url": "https://www.hansbreuker.com/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 77.0,
-    "after": 73.15,
+    "country": "US",
+    "currency": "USD",
+    "before": 148.0,
+    "after": 140.6,
     "works": [
      "NL",
      "BE",
@@ -1336,7 +1349,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1365,10 +1379,10 @@
   "locales": {
    "en": {
     "url": "https://shophumanoid.com",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 128.0,
-    "after": 115.2,
+    "country": "US",
+    "currency": "USD",
+    "before": 164.0,
+    "after": 147.6,
     "works": [
      "NL",
      "BE",
@@ -1377,7 +1391,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1442,10 +1457,10 @@
   "locales": {
    "en": {
     "url": "https://huubdesign.com",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 69.99,
-    "after": 63.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 92.0,
+    "after": 82.8,
     "works": [
      "NL",
      "BE",
@@ -1454,7 +1469,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1596,10 +1612,10 @@
   "locales": {
    "en": {
     "url": "https://www.keepitsneaker.com/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 146.0,
-    "after": 141.73,
+    "country": "US",
+    "currency": "EUR",
+    "before": 169.95,
+    "after": 164.95,
     "works": [
      "NL",
      "BE",
@@ -1608,7 +1624,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1820,10 +1837,10 @@
   "locales": {
    "en": {
     "url": "https://bylashbabe.com/en-int",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 54.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 77.0,
+    "after": 69.3,
     "works": [
      "NL",
      "BE",
@@ -1832,7 +1849,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -1940,10 +1958,10 @@
   "locales": {
    "en": {
     "url": "https://malelions.com/en",
-    "country": "GB",
-    "currency": "EUR",
-    "before": 79.99,
-    "after": 72.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
     "works": [
      "NL",
      "BE",
@@ -1952,7 +1970,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -1963,10 +1982,10 @@
   "locales": {
    "en": {
     "url": "https://www.missoma.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 195.0,
-    "after": 175.5,
+    "country": "US",
+    "currency": "USD",
+    "before": 255.0,
+    "after": 229.5,
     "works": [
      "NL",
      "BE",
@@ -1975,7 +1994,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -1986,10 +2006,10 @@
   "locales": {
    "en": {
     "url": "https://moodstreet.nl/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 54.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 77.0,
+    "after": 69.3,
     "works": [
      "NL",
      "BE",
@@ -1998,7 +2018,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2045,10 +2066,10 @@
   "locales": {
    "en": {
     "url": "https://mvolo.nl/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 57.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 77.0,
+    "after": 73.15,
     "works": [
      "NL",
      "BE",
@@ -2057,7 +2078,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2104,10 +2126,10 @@
   "locales": {
    "en": {
     "url": "https://nae-vegan.com/en-uk",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 80.0,
-    "after": 72.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 102.0,
+    "after": 91.8,
     "works": [
      "NL",
      "BE",
@@ -2116,7 +2138,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2176,15 +2199,34 @@
    }
   }
  },
+ "narwal": {
+  "code": "WELCOME5",
+  "locales": {
+   "en": {
+    "url": "https://eu.narwal.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 99.0,
+    "after": 94.05,
+    "works": [
+     "NL",
+     "BE",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "ninepine": {
   "code": "NINEPINE10",
   "locales": {
    "en": {
     "url": "https://www.ninepine.nl/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 69.0,
-    "after": 62.1,
+    "country": "US",
+    "currency": "USD",
+    "before": 99.0,
+    "after": 89.1,
     "works": [
      "NL",
      "BE",
@@ -2193,7 +2235,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2222,10 +2265,10 @@
   "locales": {
    "en": {
     "url": "https://nolimithair.nl/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 69.0,
-    "after": 62.1,
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
     "works": [
      "NL",
      "BE",
@@ -2234,7 +2277,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2348,6 +2392,30 @@
    }
   }
  },
+ "pantofola-d-oro": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.pantofoladoro.com/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 120.0,
+    "after": 108.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "pink-gellac": {
   "code": "ROSALIE10",
   "locales": {
@@ -2375,7 +2443,7 @@
   "locales": {
    "en": {
     "url": "https://pinnedbyk.com/en",
-    "country": "IE",
+    "country": "US",
     "currency": "EUR",
     "before": 79.99,
     "after": 68.0,
@@ -2386,7 +2454,8 @@
      "AT",
      "FR",
      "ES",
-     "IE"
+     "IE",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2414,10 +2483,10 @@
   "locales": {
    "en": {
     "url": "https://powercure.shop/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 102.0,
-    "after": 96.9,
+    "country": "US",
+    "currency": "USD",
+    "before": 130.0,
+    "after": 123.5,
     "works": [
      "NL",
      "BE",
@@ -2426,7 +2495,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2551,6 +2621,30 @@
    }
   }
  },
+ "scotch-soda": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.scotchandsoda.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "shop-at-lot": {
   "code": "marlon15",
   "locales": {
@@ -2651,7 +2745,7 @@
   "locales": {
    "en": {
     "url": "https://snuggs.com/",
-    "country": "GB",
+    "country": "US",
     "currency": "EUR",
     "before": 44.0,
     "after": 34.0,
@@ -2663,7 +2757,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -2712,11 +2807,11 @@
   "code": "SOULLAND10",
   "locales": {
    "en": {
-    "url": "https://soulland.com/en-gb",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 71.0,
-    "after": 63.9,
+    "url": "https://soulland.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 96.0,
+    "after": 86.4,
     "works": [
      "NL",
      "BE",
@@ -2725,7 +2820,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -2818,10 +2914,10 @@
   "locales": {
    "en": {
     "url": "https://undiemeister.com/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 209.99,
-    "after": 189.0,
+    "country": "US",
+    "currency": "USD",
+    "before": 264.0,
+    "after": 237.6,
     "works": [
      "NL",
      "BE",
@@ -2830,7 +2926,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -2927,16 +3024,29 @@
   "code": "GAINSBYBRAINS",
   "locales": {
    "en": {
-    "url": "https://uk.womensbest.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 64.9,
-    "after": 58.41,
+    "url": "https://us.womensbest.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 74.9,
+    "after": 67.41,
     "works": [
+     "NL",
+     "BE",
+     "AT",
+     "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://uk.womensbest.com/",
+     "GB": "https://uk.womensbest.com/",
+     "NL": "https://eu.womensbest.com/",
+     "BE": "https://eu.womensbest.com/",
+     "AT": "https://eu.womensbest.com/",
+     "ES": "https://eu.womensbest.com/"
+    }
    },
    "de": {
     "url": "https://de.womensbest.com/",
@@ -3000,10 +3110,10 @@
   "locales": {
    "en": {
     "url": "https://www.yo-gaya.com/",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 68.0,
-    "after": 61.2,
+    "country": "US",
+    "currency": "USD",
+    "before": 87.0,
+    "after": 78.3,
     "works": [
      "NL",
      "BE",
@@ -3012,7 +3122,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
@@ -3077,7 +3188,7 @@
   "locales": {
    "en": {
     "url": "https://www.youngla.com/",
-    "country": "GB",
+    "country": "US",
     "currency": "USD",
     "before": 76.0,
     "after": 64.6,
@@ -3089,7 +3200,8 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    },
