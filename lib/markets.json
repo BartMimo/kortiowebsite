@@ -2214,6 +2214,83 @@
    }
   }
  },
+ "licentie2go": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://2gosoftware.eu/en-us/home",
+    "country": "US",
+    "currency": "EUR",
+    "before": 59.95,
+    "after": 53.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "urls": {
+     "GB": "https://2gosoftware.co.uk/en-gb/home",
+     "IE": "https://2gosoftware.eu/en-ie/home"
+    },
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://2gosoftware.eu/de-de/home",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 59.95,
+    "after": 53.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://2gosoftware.eu/fr-fr/home",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 59.95,
+    "after": 53.95,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://2gosoftware.eu/es-es/home",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 59.95,
+    "after": 53.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "liewood": {
   "code": "HELLO10",
   "locales": {
