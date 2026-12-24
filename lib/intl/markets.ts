@@ -52,7 +52,7 @@ export const worksIn = (brand: Brand, locale: IntlLocale, country: string) =>
 export function regionLabel(brand: Brand): string | null {
   const works = marketTest(brand, "en")?.works;
   if (!works) return null;
-  const eu = ["NL", "BE", "DE", "AT", "FR", "ES", "IE"].every((l) => works.includes(l)) ? "EU" : works.some((l) => l !== "US" && l !== "GB") && "parts of the EU";
+  const eu = ["NL", "DE", "FR", "ES", "IE"].every((l) => works.includes(l)) ? "EU" : works.some((l) => l !== "US" && l !== "GB") && "parts of the EU";
   const names = [works.includes("US") && "US", works.includes("GB") && "UK", eu].filter(Boolean);
   return names.length === 1 && names[0] !== "parts of the EU" ? `${names[0]} only` : `Works in ${names.join(", ")}`;
 }

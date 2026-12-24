@@ -97,6 +97,62 @@
    }
   }
  },
+ "air-up": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://shop.air-up.com/gb/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.9,
+    "after": 59.5,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://shop.air-up.com/ie/en"
+    }
+   },
+   "de": {
+    "url": "https://shop.air-up.com/de/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 35.96,
+    "after": 30.6,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://shop.air-up.com/fr/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 71.92,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "ao76": {
   "code": "WELCOME10",
   "locales": {
@@ -340,6 +396,83 @@
      "BE",
      "DE",
      "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "bjorn-borg": {
+  "code": "MY20",
+  "locales": {
+   "en": {
+    "url": "https://www.bjornborg.com/us/",
+    "country": "US",
+    "currency": "USD",
+    "before": 74.95,
+    "after": 59.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "GB": "https://www.bjornborg.com/uk/",
+     "IE": "https://www.bjornborg.com/en/"
+    }
+   },
+   "de": {
+    "url": "https://www.bjornborg.com/de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 55.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.bjornborg.com/fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 55.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.bjornborg.com/es/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 55.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -849,6 +982,62 @@
    }
   }
  },
+ "esn": {
+  "code": "ATOLLS",
+  "locales": {
+   "en": {
+    "url": "https://uk.esn.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 71.97,
+    "after": 57.57,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://ie.esn.com/"
+    }
+   },
+   "de": {
+    "url": "https://www.esn.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 83.7,
+    "after": 66.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://fr.esn.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 83.7,
+    "after": 66.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "finbike": {
   "code": "Finbike6%",
   "locales": {
@@ -1242,6 +1431,62 @@
    }
   }
  },
+ "gina-tricot": {
+  "code": "FLOOR15",
+  "locales": {
+   "en": {
+    "url": "https://www.ginatricot.com/uk",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 39.99,
+    "after": 34.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://www.ginatricot.com/eu"
+    }
+   },
+   "de": {
+    "url": "https://www.ginatricot.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 39.99,
+    "after": 34.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.ginatricot.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 39.99,
+    "after": 34.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "gisser-jewels": {
   "code": "GISSER10",
   "locales": {
@@ -1280,6 +1525,83 @@
      "BE",
      "DE",
      "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "gymshark": {
+  "code": "JOEP",
+  "locales": {
+   "en": {
+    "url": "https://www.gymshark.com",
+    "country": "US",
+    "currency": "USD",
+    "before": 18.4,
+    "after": 16.56,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "GB": "https://uk.gymshark.com",
+     "IE": "https://eu.gymshark.com"
+    }
+   },
+   "de": {
+    "url": "https://de.gymshark.com",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 25.0,
+    "after": 22.5,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://fr.gymshark.com",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 50.0,
+    "after": 45.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://eu.gymshark.com/es-ES",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 50.0,
+    "after": 45.0,
+    "works": [
+     "NL",
+     "DE",
      "FR",
      "ES",
      "IE",
@@ -2061,6 +2383,27 @@
    }
   }
  },
+ "moyu": {
+  "code": "ENJOYMOYU",
+  "locales": {
+   "en": {
+    "url": "https://www.moyu-notebooks.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 50.0,
+    "after": 45.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "mvolo": {
   "code": "KORTIO5",
   "locales": {
@@ -2328,6 +2671,49 @@
      "NL",
      "BE",
      "DE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "oner-active": {
+  "code": "MANNYP",
+  "locales": {
+   "en": {
+    "url": "https://us.oneractive.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 74.0,
+    "after": 70.3,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "GB": "https://uk.oneractive.com/",
+     "IE": "https://eu.oneractive.com/"
+    }
+   },
+   "de": {
+    "url": "https://de.oneractive.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 74.0,
+    "after": 70.3,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }
@@ -2701,6 +3087,83 @@
    }
   }
  },
+ "siroko": {
+  "code": "pcm9299",
+  "locales": {
+   "en": {
+    "url": "https://www.siroko.com/?country=US",
+    "country": "US",
+    "currency": "USD",
+    "before": 74.95,
+    "after": 67.46,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "GB": "https://www.siroko.com/?country=GB",
+     "IE": "https://www.siroko.com/?country=IE"
+    }
+   },
+   "de": {
+    "url": "https://www.siroko.com/de/?country=DE",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 62.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.siroko.com/fr/?country=FR",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 62.96,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.siroko.com/es/?country=ES",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 62.95,
+    "after": 56.66,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "skiny": {
   "code": "WELCOME10",
   "locales": {
@@ -2821,6 +3284,158 @@
      "ES",
      "IE",
      "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "space-nk": {
+  "code": "FIRST15",
+  "locales": {
+   "en": {
+    "url": "https://www.spacenk.com/uk/home",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 30.0,
+    "after": 25.5,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://www.spacenk.com/ie/home"
+    }
+   }
+  }
+ },
+ "stronger": {
+  "code": "OFF15",
+  "locales": {
+   "en": {
+    "url": "https://www.strongerlabel.com/gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.0,
+    "after": 58.65,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://www.strongerlabel.com/eu"
+    }
+   },
+   "de": {
+    "url": "https://www.strongerlabel.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 67.15,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.strongerlabel.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 67.15,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "superdry": {
+  "code": "EXTRA10",
+  "locales": {
+   "en": {
+    "url": "https://www.superdry.com/us/",
+    "country": "US",
+    "currency": "USD",
+    "before": 115.46,
+    "after": 103.91,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "IE": "https://www.superdry.ie/"
+    }
+   },
+   "de": {
+    "url": "https://www.superdry.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 139.99,
+    "after": 125.99,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.superdry.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 139.99,
+    "after": 125.99,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.superdry.es/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 139.99,
+    "after": 125.99,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
      "US"
     ],
     "tested": "2026-12-24"
@@ -2982,6 +3597,45 @@
      "ES",
      "IE",
      "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "vedder-vedder": {
+  "code": "VEDDER15",
+  "locales": {
+   "en": {
+    "url": "https://www.vedder-vedder.com/en/",
+    "country": "US",
+    "currency": "USD",
+    "before": 90.84,
+    "after": 77.21,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.vedder-vedder.com/de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 85,
+    "after": 72.25,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
     ],
     "tested": "2026-12-24"
    }

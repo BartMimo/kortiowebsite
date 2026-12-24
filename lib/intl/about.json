@@ -10,6 +10,11 @@
  "aaiko": {
   "en": "Aaiko is a fashion label for women and girls, with blouses, coats, trousers, dresses and knitwear, plus accessories."
  },
+ "air-up": {
+  "en": "air up makes drinking bottles with scented pods, so plain water seems to taste of something. In our test the code worked on pods, not on bottles or starter sets.",
+  "de": "air up verkauft Trinkflaschen mit Duft-Pods, durch die Wasser nach etwas zu schmecken scheint. In unserem Test galt der Code für Pods, nicht für Flaschen oder Starter-Sets.",
+  "fr": "air up vend des gourdes à pods parfumés qui donnent l'impression que l'eau a du goût. Dans notre test, le code valait pour les pods, pas pour les gourdes ni les kits de démarrage."
+ },
  "ao76": {
   "en": "AO76 is a Belgian children's clothing label for girls and boys, from everyday basics to swimwear.",
   "fr": "AO76 est une marque belge de vêtements pour filles et garçons, des basiques du quotidien aux maillots de bain."
@@ -36,6 +41,12 @@
  "bellelux": {
   "en": "BelleLux sells hair concealer in 12 shades to cover roots, grey hairs and thinning spots.",
   "de": "BelleLux verkauft Haar-Concealer in 12 Farbtönen, mit dem sich Ansätze, graue Haare und lichte Stellen kaschieren lassen."
+ },
+ "bjorn-borg": {
+  "en": "Björn Borg is a Swedish brand named after the tennis player, with underwear, sportswear, swimwear and socks.",
+  "de": "Björn Borg ist eine schwedische Marke, benannt nach dem Tennisspieler, mit Unterwäsche, Sportbekleidung, Bademode und Socken.",
+  "fr": "Björn Borg est une marque suédoise qui porte le nom du joueur de tennis : sous-vêtements, vêtements de sport, maillots de bain et chaussettes.",
+  "es": "Björn Borg es una marca sueca que lleva el nombre del tenista, con ropa interior, ropa deportiva, bañadores y calcetines."
  },
  "blakely": {
   "en": "Blakely sells men's and women's clothing through its own European store: hoodies, sweatshirts, jackets, jeans and activewear. The children's line is called Mini Blakely.",
@@ -95,6 +106,11 @@
   "en": "Earkings sells home and everyday products, from safes and vacuum cleaners to electronics and pregnancy pillows.",
   "de": "Earkings verkauft Produkte für Haushalt und Alltag, von Tresoren und Staubsaugern bis zu Elektronik und Schwangerschaftskissen."
  },
+ "esn": {
+  "en": "ESN is a German sports nutrition brand with protein powder, creatine, bars and other supplements.",
+  "de": "ESN ist eine deutsche Marke für Sporternährung mit Proteinpulver, Kreatin, Riegeln und weiteren Supplements.",
+  "fr": "ESN est une marque allemande de nutrition sportive : protéines en poudre, créatine, barres et autres compléments."
+ },
  "finbike": {
   "en": "Finbike sells electric bikes and ships them from warehouses in the UK and the EU.",
   "de": "Finbike verkauft E-Bikes und verschickt sie aus Lagern in Großbritannien und der EU.",
@@ -132,11 +148,22 @@
   "fr": "Gimber propose des boissons au gingembre sans alcool : du concentré en bouteille et des canettes prêtes à boire.",
   "es": "Gimber elabora bebidas de jengibre sin alcohol: concentrado en botella y latas listas para beber."
  },
+ "gina-tricot": {
+  "en": "Gina Tricot is a Swedish fashion chain for women, with dresses, tops, knitwear, jeans and jackets.",
+  "de": "Gina Tricot ist eine schwedische Modekette für Damen mit Kleidern, Tops, Strick, Jeans und Jacken.",
+  "fr": "Gina Tricot est une chaîne de mode suédoise pour femme : robes, hauts, mailles, jeans et vestes."
+ },
  "gisser-jewels": {
   "en": "Gisser Jewels sells jewellery in sterling silver, gold-plated silver and 14k gold."
  },
  "gripgrab": {
   "en": "GripGrab makes cycling clothing and accessories, including gloves, shoe covers, jerseys, jackets and socks."
+ },
+ "gymshark": {
+  "en": "Gymshark is a British brand for gym clothes: leggings, shorts, sports bras, T-shirts, hoodies and accessories for women and men.",
+  "de": "Gymshark ist eine britische Marke für Trainingskleidung: Leggings, Shorts, Sport-BHs, T-Shirts, Hoodies und Zubehör für Damen und Herren.",
+  "fr": "Gymshark est une marque britannique de vêtements de sport : leggings, shorts, brassières, t-shirts, sweats et accessoires pour femme et homme.",
+  "es": "Gymshark es una marca británica de ropa de entrenamiento: leggings, pantalones cortos, sujetadores deportivos, camisetas, sudaderas y accesorios para mujer y hombre."
  },
  "hang-eleven": {
   "en": "Hang Eleven is a menswear label with its own shop on Haarlemmerdijk in Amsterdam. It sells sweaters, hoodies, jackets, shirts, jeans and swimwear, plus bags and socks.",
@@ -213,10 +240,18 @@
   "de": "Moodstreet verkauft Kleidung für Jungen und Mädchen, zum Beispiel Jacken, Hosen, Pullover und Kleider.",
   "fr": "Moodstreet vend des vêtements pour garçons et filles : manteaux, pantalons, pulls et robes."
  },
+ "moyu": {
+  "en": "MOYU makes erasable notebooks with stone paper: you wipe the pages clean and use them again."
+ },
  "mvolo": {
   "en": "Mvolo sells lamps and panels for light therapy at home.",
   "de": "Mvolo verkauft Lampen und Panels für die Lichttherapie zu Hause.",
   "fr": "Mvolo vend des lampes et des panneaux de luminothérapie pour la maison."
+ },
+ "my-protein-nl": {
+  "de": "Myprotein ist eine britische Marke für Sporternährung mit Proteinpulver, Kreatin, Riegeln, Vitaminen und Sportkleidung.",
+  "fr": "Myprotein est une marque britannique de nutrition sportive : protéines en poudre, créatine, barres, vitamines et vêtements de sport.",
+  "es": "Myprotein es una marca británica de nutrición deportiva con proteína en polvo, creatina, barritas, vitaminas y ropa deportiva."
  },
  "nae-vegan-shoes": {
   "en": "NAE is a Portuguese brand for vegan shoes and bags.",
@@ -238,6 +273,10 @@
  "nukus": {
   "en": "Nukus is a Dutch womenswear label with blouses, tops and trousers in soft colours.",
   "de": "Nukus ist ein niederländisches Damenmodelabel mit Blusen, Tops und Hosen in sanften Farben."
+ },
+ "oner-active": {
+  "en": "Oner Active is a British activewear label for women, with leggings, shorts, sports bras and loungewear.",
+  "de": "Oner Active ist ein britisches Label für Damen-Sportbekleidung mit Leggings, Shorts, Sport-BHs und Loungewear."
  },
  "otterbox": {
   "en": "OtterBox makes protective cases and screen protectors for phones and tablets.",
@@ -280,6 +319,12 @@
   "de": "Shop at Lot. verkauft Damenmode, Schmuck und Accessoires wie Taschen, Gürtel und Sonnenbrillen.",
   "fr": "Shop at Lot. vend des vêtements pour femmes, des bijoux et des accessoires comme des sacs, des ceintures et des lunettes de soleil."
  },
+ "siroko": {
+  "en": "Siroko is a Spanish sports brand with cycling clothing, sunglasses, ski and snowboard gear and gym wear.",
+  "de": "Siroko ist eine spanische Sportmarke mit Radbekleidung, Sonnenbrillen, Ski- und Snowboardausrüstung und Trainingskleidung.",
+  "fr": "Siroko est une marque de sport espagnole : vêtements de vélo, lunettes de soleil, équipement de ski et de snowboard et tenues de sport.",
+  "es": "Siroko es una marca deportiva española con ropa de ciclismo, gafas de sol, equipación de esquí y snowboard y ropa de gimnasio."
+ },
  "skiny": {
   "en": "Skiny is an Austrian brand for underwear, nightwear and loungewear for women and men.",
   "de": "Skiny ist eine österreichische Marke für Unterwäsche, Nachtwäsche und Loungewear für Damen und Herren."
@@ -293,6 +338,20 @@
  },
  "soulland": {
   "en": "Soulland is a fashion label from Copenhagen, with shirts, knitwear, jackets, trousers and accessories."
+ },
+ "space-nk": {
+  "en": "Space NK is a British beauty retailer with skincare, make-up, hair care and fragrance from many different brands."
+ },
+ "stronger": {
+  "en": "Stronger is a Swedish activewear label for women, with leggings, sports bras, tops and jackets.",
+  "de": "Stronger ist ein schwedisches Label für Damen-Sportbekleidung mit Leggings, Sport-BHs, Tops und Jacken.",
+  "fr": "Stronger est une marque suédoise de vêtements de sport pour femme : leggings, brassières, hauts et vestes."
+ },
+ "superdry": {
+  "en": "Superdry is a British fashion brand for women and men, known for its jackets, hoodies and T-shirts.",
+  "de": "Superdry ist eine britische Modemarke für Damen und Herren, bekannt für Jacken, Hoodies und T-Shirts.",
+  "fr": "Superdry est une marque de mode britannique pour femme et homme, connue pour ses vestes, sweats et t-shirts.",
+  "es": "Superdry es una marca de moda británica para mujer y hombre, conocida por sus chaquetas, sudaderas y camisetas."
  },
  "svensson": {
   "en": "Svensson sells supplements and functional foods, organised by health goal.",
@@ -310,6 +369,10 @@
   "de": "Undiemeister verkauft Herrenunterwäsche wie Boxershorts und Boxer Briefs, einzeln und im Multipack.",
   "fr": "Undiemeister vend des sous-vêtements pour hommes, comme des boxers et des boxers longs, à l'unité ou en lot.",
   "es": "Undiemeister vende ropa interior para hombre, como bóxers y bóxers largos, por unidades o en packs."
+ },
+ "vedder-vedder": {
+  "en": "Vedder & Vedder is a Dutch jewellery brand with necklaces, rings, bracelets and earrings, many of which can be personalised.",
+  "de": "Vedder & Vedder ist eine niederländische Schmuckmarke mit Ketten, Ringen, Armbändern und Ohrringen, von denen sich viele personalisieren lassen."
  },
  "vivid-green": {
   "de": "Vivid Green verkauft Haushaltsgeräte wie Küchenmaschinen, Airfryer, Kaffeemaschinen und Staubsauger.",
