@@ -257,7 +257,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "So löst du einen Gutscheincode ein.",
       whyTitle: "So kommen Shops auf diese Seite",
       why: [
-        "Kortio kommt aus den Niederlanden. Deshalb findest du hier viele niederländische und andere europäische Marken. Ein Shop steht nur auf dieser Liste, wenn es ihn auf Deutsch gibt und der Code in einem Warenkorb für Deutschland wirklich Rabatt gebracht hat.",
+        "Kortio kommt aus den Niederlanden. Deshalb findest du hier viele niederländische und andere europäische Marken. Ein Shop steht nur auf dieser Liste, wenn es ihn auf Deutsch oder Englisch gibt und der Code in einem Warenkorb für Deutschland wirklich Rabatt gebracht hat.",
         "Auf jeder Markenseite siehst du, wann wir den Code getestet haben und was der Warenkorb vorher und nachher gekostet hat. Shops können Codes jederzeit ändern. Prüfe deshalb die Summe, bevor du bezahlst.",
       ],
       byCategory: "Gutscheine nach Kategorie",
@@ -400,7 +400,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "Voir comment utiliser un code promo.",
       whyTitle: "Comment nous choisissons ces codes",
       why: [
-        "Kortio vient des Pays-Bas : vous trouverez donc ici beaucoup de marques néerlandaises et européennes. Une boutique figure dans cette liste seulement si elle existe en français et si son code a vraiment donné une réduction dans un panier livré en France.",
+        "Kortio vient des Pays-Bas : vous trouverez donc ici beaucoup de marques néerlandaises et européennes. Une boutique figure dans cette liste seulement si elle existe en français ou en anglais et si son code a vraiment donné une réduction dans un panier livré en France.",
         "Chaque page de marque indique la date du test et le prix du panier avant et après. Une boutique peut modifier son code à tout moment : vérifiez le total avant de payer.",
       ],
       byCategory: "Codes promo par catégorie",
@@ -525,7 +525,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "Mira cómo usar un código descuento.",
       whyTitle: "Cómo elegimos estos códigos",
       why: [
-        "Kortio nació en los Países Bajos, así que aquí verás muchas marcas neerlandesas y de otros países europeos. Una tienda solo entra en esta lista si tiene versión en español y si su código dio un descuento real en una cesta con envío a España.",
+        "Kortio nació en los Países Bajos, así que aquí verás muchas marcas neerlandesas y de otros países europeos. Una tienda solo entra en esta lista si tiene versión en español o en inglés y si su código dio un descuento real en una cesta con envío a España.",
         "En la página de cada marca ves cuándo probamos el código y cuánto costaba la cesta antes y después. Las tiendas pueden cambiar un código en cualquier momento: revisa el total antes de pagar.",
       ],
       byCategory: "Códigos descuento por categoría",
