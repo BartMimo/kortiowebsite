@@ -15,6 +15,12 @@
   "de": "air up verkauft Trinkflaschen mit Duft-Pods, durch die Wasser nach etwas zu schmecken scheint. In unserem Test galt der Code für Pods, nicht für Flaschen oder Starter-Sets.",
   "fr": "air up vend des gourdes à pods parfumés qui donnent l'impression que l'eau a du goût. Dans notre test, le code valait pour les pods, pas pour les gourdes ni les kits de démarrage."
  },
+ "ania-haie": {
+  "en": "Ania Haie is a London jewellery brand. Its earrings, necklaces and bracelets are made of gold-plated silver, rhodium-plated silver or solid 14kt gold.",
+  "de": "Ania Haie ist eine Schmuckmarke aus London. Ohrringe, Ketten und Armbänder bestehen aus vergoldetem oder rhodiniertem Silber oder aus 14 Karat Gold. Der Shop ist auf Englisch.",
+  "fr": "Ania Haie est une marque de bijoux londonienne : boucles d'oreilles, colliers et bracelets en argent doré ou rhodié, ou en or 14 carats. La boutique est en anglais.",
+  "es": "Ania Haie es una marca de joyas de Londres, con pendientes, collares y pulseras de plata chapada en oro o rodio, o de oro de 14 quilates. La tienda está en inglés."
+ },
  "ao76": {
   "en": "AO76 is a Belgian children's clothing label for girls and boys, from everyday basics to swimwear.",
   "fr": "AO76 est une marque belge de vêtements pour filles et garçons, des basiques du quotidien aux maillots de bain."
@@ -25,6 +31,11 @@
  "athletic-bee": {
   "en": "Athletic Bee sells activewear, mainly for women: leggings, shorts, sports bras and tops, plus bags and socks.",
   "fr": "Athletic Bee vend des vêtements de sport, surtout pour femmes : leggings, shorts, brassières et hauts, ainsi que des sacs et des chaussettes."
+ },
+ "axis-y": {
+  "en": "AXIS-Y is a Korean brand of vegan skincare for sensitive, dry, oily and blemish-prone skin. Orders ship from South Korea.",
+  "de": "AXIS-Y ist eine koreanische Marke für vegane Hautpflege bei empfindlicher, trockener und fettiger Haut. Der Versand erfolgt aus Südkorea. Der Shop ist auf Englisch.",
+  "fr": "AXIS-Y est une marque coréenne de soins véganes pour peaux sensibles, sèches ou grasses. Les commandes partent de Corée du Sud. La boutique est en anglais."
  },
  "balzy": {
   "de": "BALZY verkauft Pflegeprodukte für Männer. Bekannt ist vor allem der Körpertrimmer BushBuster."
@@ -90,12 +101,24 @@
  "de-sieraden-concurrent": {
   "en": "De Sieraden Concurrent is a Dutch jewellery shop selling stainless steel pieces at low prices, with a stacking discount when you buy several."
  },
+ "dog-is-good": {
+  "en": "Dog Is Good is an American brand founded in 2008. It sells T-shirts, hoodies and gifts for people who love dogs.",
+  "de": "Dog Is Good ist eine amerikanische Marke, gegründet 2008, mit T-Shirts, Hoodies und Geschenken für Hundefans. Der Shop ist auf Englisch.",
+  "fr": "Dog Is Good est une marque américaine née en 2008 : T-shirts, sweats à capuche et cadeaux pour les amoureux des chiens. La boutique est en anglais.",
+  "es": "Dog Is Good es una marca estadounidense creada en 2008, con camisetas, sudaderas y regalos para amantes de los perros. La tienda está en inglés."
+ },
  "dreamydog": {
   "en": "Dreamydog sells orthopaedic dog beds and baskets designed to fit in with your interior."
  },
  "dreaver": {
   "en": "Dreaver sells walking pads and treadmills for home use, such as the Elevate Pro, Motion Pro and Climb One, plus accessories and massage products.",
   "de": "Dreaver verkauft Laufbänder für zu Hause, zum Beispiel Elevate Pro, Motion Pro und Climb One, dazu Zubehör und Massageprodukte."
+ },
+ "dresscode-co": {
+  "en": "Dresscode & Co is a fashion boutique from Limburg in the Netherlands, started in 2005. It sells designer clothing, shoes, perfume and candles.",
+  "de": "Dresscode & Co ist eine Modeboutique aus dem niederländischen Limburg, gegründet 2005, mit Designerkleidung, Schuhen, Parfum und Kerzen. Der Shop ist auf Englisch.",
+  "fr": "Dresscode & Co est une boutique de mode du Limbourg néerlandais, ouverte en 2005 : vêtements de créateurs, chaussures, parfums et bougies. La boutique est en anglais.",
+  "es": "Dresscode & Co es una boutique de moda de Limburgo (Países Bajos), abierta en 2005, con ropa de diseño, zapatos, perfumes y velas. La tienda está en inglés."
  },
  "dutch-d": {
   "en": "Dutch'D is a Dutch brand for handmade shoes: trainers, loafers and boots designed in the Netherlands, along with clothing and accessories.",
@@ -138,6 +161,12 @@
   "en": "Food for Skin sells natural skincare with bioactives: cleansers, serums, creams and SPF30. A skin test on the site helps you choose.",
   "de": "Food for Skin verkauft natürliche Hautpflege mit bioaktiven Stoffen: Reiniger, Seren, Cremes und LSF 30. Ein Hauttest auf der Website hilft bei der Auswahl."
  },
+ "gentle-coloring": {
+  "en": "Gentle Coloring sells cozy coloring books with bold outlines, as a printed paperback or a PDF you print yourself.",
+  "de": "Gentle Coloring verkauft gemütliche Malbücher mit kräftigen Linien, gedruckt oder als PDF zum Selbstausdrucken. Der Shop ist auf Englisch.",
+  "fr": "Gentle Coloring vend des livres de coloriage apaisants aux contours épais, imprimés ou en PDF à imprimer soi-même. La boutique est en anglais.",
+  "es": "Gentle Coloring vende libros para colorear de trazo grueso y escenas tranquilas, impresos o en PDF para imprimir en casa. La tienda está en inglés."
+ },
  "geurfris": {
   "en": "Geurfris sells electric scent diffusers for the home that work without water, with more than 30 fragrances to choose from.",
   "de": "Geurfris verkauft elektrische Duftdiffuser für zu Hause, die ohne Wasser arbeiten. Zur Wahl stehen mehr als 30 Düfte."
@@ -156,6 +185,12 @@
  "gisser-jewels": {
   "en": "Gisser Jewels sells jewellery in sterling silver, gold-plated silver and 14k gold."
  },
+ "good-american": {
+  "en": "Good American is an American fashion brand known for jeans, tops, trousers and swimwear in a wide range of sizes.",
+  "de": "Good American ist eine amerikanische Modemarke mit Jeans, Tops, Hosen und Bademode in vielen Größen. Der Shop ist auf Englisch.",
+  "fr": "Good American est une marque de mode américaine : jeans, hauts, pantalons et maillots de bain dans un large choix de tailles. La boutique est en anglais.",
+  "es": "Good American es una marca de moda estadounidense con vaqueros, tops, pantalones y bañadores en muchas tallas. La tienda está en inglés."
+ },
  "gripgrab": {
   "en": "GripGrab makes cycling clothing and accessories, including gloves, shoe covers, jerseys, jackets and socks."
  },
@@ -172,6 +207,12 @@
  "hans-breuker-art": {
   "en": "Hans Breuker makes colourful pop art on canvas and plexiglass, with themes such as champagne, dining and music.",
   "de": "Hans Breuker macht farbenfrohe Pop-Art auf Leinwand und Plexiglas, mit Motiven rund um Champagner, Essen und Musik."
+ },
+ "hexlox": {
+  "en": "Hexlox is a Berlin company, founded in 2016. Its small locks protect the bolts on your bike, so wheels, saddle and handlebars are harder to steal.",
+  "de": "Hexlox kommt aus Berlin und wurde 2016 gegründet. Die kleinen Schlösser sichern Schrauben am Fahrrad, damit Räder, Sattel und Lenker schwerer zu stehlen sind.",
+  "fr": "Hexlox est une entreprise berlinoise créée en 2016. Ses petits antivols protègent les vis du vélo pour compliquer le vol des roues, de la selle et du guidon. La boutique est en anglais.",
+  "es": "Hexlox es una empresa de Berlín fundada en 2016. Sus pequeños candados protegen los tornillos de la bici, para que sea más difícil robar ruedas, sillín y manillar. La tienda está en inglés."
  },
  "humanoid": {
   "en": "Humanoid is a Dutch womenswear label from Utrecht, with blazers, dresses, knitwear, tops, basics and accessories.",
@@ -238,8 +279,20 @@
  "malelions": {
   "en": "Malelions is a clothing brand with collections for men, women, juniors and babies. The range includes tracksuits, hoodies, jeans, swimwear and activewear."
  },
+ "manucurist": {
+  "en": "Manucurist is a French nail polish brand. Its polish contains up to 84% plant-based ingredients, and Green Flash is its alternative to gel polish.",
+  "de": "Manucurist ist eine französische Nagellackmarke. Der Lack besteht aus bis zu 84 % pflanzlichen Inhaltsstoffen, Green Flash ist die Alternative zu Gellack.",
+  "fr": "Manucurist est une marque française de vernis composés jusqu'à 84 % d'ingrédients biosourcés. Green Flash est son alternative au semi-permanent.",
+  "es": "Manucurist es una marca francesa de esmaltes con hasta un 84 % de ingredientes de origen vegetal. Green Flash es su alternativa al esmalte semipermanente."
+ },
  "missoma": {
   "en": "Missoma is a British jewellery brand with necklaces, earrings, rings and bracelets."
+ },
+ "moft": {
+  "en": "MOFT makes slim stands, cases and holders for phones, tablets and laptops.",
+  "de": "MOFT macht flache Ständer, Hüllen und Halterungen für Handy, Tablet und Laptop. Der Shop ist auf Englisch.",
+  "fr": "MOFT fabrique des supports, coques et étuis ultrafins pour téléphone, tablette et ordinateur portable. La boutique est en anglais.",
+  "es": "MOFT fabrica soportes, fundas y accesorios finos para móvil, tableta y portátil. La tienda está en inglés."
  },
  "moodstreet": {
   "en": "Moodstreet sells clothing for boys and girls, including coats, trousers, sweaters and dresses.",
@@ -308,6 +361,12 @@
  "proglow": {
   "de": "Proglow verkauft professionelle Nagelprodukte: Gellack, Builder Gel, Nageltips, UV-LED-Lampen und Zubehör für Nail Art."
  },
+ "ryderwear": {
+  "en": "Ryderwear is an Australian gym wear brand founded in 2009, with training clothes for women and men.",
+  "de": "Ryderwear ist eine australische Marke für Trainingskleidung, gegründet 2009, für Damen und Herren. Der Shop ist auf Englisch.",
+  "fr": "Ryderwear est une marque australienne de vêtements de musculation créée en 2009, pour femmes et hommes. La boutique est en anglais.",
+  "es": "Ryderwear es una marca australiana de ropa de gimnasio creada en 2009, para mujer y hombre. La tienda está en inglés."
+ },
  "safe-court-kitchen": {
   "en": "Safecourt Kitchen sells pans, baking tins, food containers and kitchen appliances that the brand describes as free of PFAS and Teflon.",
   "de": "Safecourt Kitchen verkauft Pfannen, Backformen, Vorratsdosen und Küchengeräte, die laut Marke frei von PFAS und Teflon sind."
@@ -369,6 +428,12 @@
   "de": "TEVEO verkauft Sportkleidung für Damen und Herren: Leggings, Sport-BHs, Hoodies, Jacken und Tops, dazu Sneaker und Accessoires.",
   "fr": "TEVEO vend des vêtements de sport pour femmes et hommes : leggings, brassières, sweats à capuche, vestes et hauts, ainsi que des baskets et des accessoires.",
   "es": "TEVEO vende ropa deportiva para mujer y hombre: leggings, sujetadores deportivos, sudaderas, chaquetas y tops, además de zapatillas y accesorios."
+ },
+ "the-candle-and-flame": {
+  "en": "The Candle and Flame makes scented candles, wax melts and reed diffusers by hand in Gloucestershire, England.",
+  "de": "The Candle and Flame fertigt Duftkerzen, Wax Melts und Raumdüfte von Hand im englischen Gloucestershire. Der Shop ist auf Englisch.",
+  "fr": "The Candle and Flame fabrique à la main des bougies parfumées, fondants et diffuseurs dans le Gloucestershire, en Angleterre. La boutique est en anglais.",
+  "es": "The Candle and Flame hace a mano velas aromáticas, ceras y difusores en Gloucestershire, Inglaterra. La tienda está en inglés."
  },
  "undiemeister": {
   "en": "Undiemeister sells men's underwear, such as trunks and boxer briefs, individually and in multipacks.",

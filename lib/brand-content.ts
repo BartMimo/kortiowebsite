@@ -2319,4 +2319,86 @@ export const brandContent: Record<string, BrandContent> = {
     shipping: { text: "Standaardverzending naar Nederland is gratis.", source: "https://www.huubdesign.com/pages/delivery" },
     checked: "2026-12-20",
   },
+  "dog-is-good": {
+    about: "Dog Is Good is een Amerikaans merk, sinds 2008, met T-shirts, hoodies en cadeaus voor hondenliefhebbers. De webshop is alleen in het Engels.",
+    returns: { text: "Terugsturen kan binnen 30 dagen na verzending, je krijgt dan winkeltegoed. In landen met een wettelijk herroepingsrecht kun je binnen 14 dagen na ontvangst annuleren.", source: "https://dogisgood.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "moft": {
+    about: "MOFT maakt dunne standaards, hoesjes en houders voor telefoon, tablet en laptop. De webshop is alleen in het Engels.",
+    shipping: { text: "Internationale verzending duurt 2 tot 3 weken.", source: "https://www.moft.com/policies/shipping-policy" },
+    returns: { text: "Niet tevreden? Neem binnen 30 dagen na bezorging contact op met de winkel.", source: "https://www.moft.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "gentle-coloring": {
+    about: "Gentle Coloring verkoopt rustige kleurboeken met dikke lijnen, als gedrukt boek of als pdf om zelf te printen. De webshop is alleen in het Engels.",
+    shipping: { text: "Een gedrukt boek wordt na je bestelling gemaakt. Drukken en binden duurt meestal 3 tot 5 werkdagen, daarna volgt de verzending.", source: "https://gentlecoloring.com/policies/shipping-policy" },
+    returns: { text: "Een gedrukt boek kun je binnen 14 dagen na ontvangst terugsturen. De retourkosten zijn voor jou.", source: "https://gentlecoloring.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "ania-haie": {
+    about: "Ania Haie is een sieradenmerk uit Londen met oorbellen, kettingen en armbanden van verguld zilver, zilver en 14-karaats goud. De webshop is alleen in het Engels.",
+    returns: { text: "Binnen de EU kun je je bestelling binnen 14 dagen annuleren of terugsturen, zonder reden.", source: "https://www.aniahaie.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "ryderwear": {
+    about: "Ryderwear is een Australisch merk, sinds 2009, met kleding voor de sportschool voor dames en heren. De webshop is alleen in het Engels.",
+    shipping: { text: "Verzenden naar de meeste Europese landen kost €10 en is gratis vanaf €100. De levertijd is meestal 3 tot 6 werkdagen.", source: "https://uk.ryderwear.com/policies/shipping-policy" },
+    returns: { text: "Retourneren kan binnen 30 dagen na bezorging. Klanten in de EU krijgen winkeltegoed.", source: "https://uk.ryderwear.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "hexlox": {
+    about: "Hexlox komt uit Berlijn en maakt sinds 2016 kleine sloten voor bouten op je fiets, zodat dieven je wielen, zadel en stuur niet zomaar meenemen. De webshop is in het Duits en Engels.",
+    checked: "2026-12-24",
+  },
+  "manucurist": {
+    about: "Manucurist is een Frans merk met nagellak die voor maximaal 84% uit plantaardige grondstoffen bestaat, en Green Flash als alternatief voor gellak.",
+    shipping: { text: "Verzenden naar Nederland kost €5,90 en is gratis vanaf €49. De levertijd is 4 tot 6 werkdagen.", source: "https://www.manucurist.com/policies/shipping-policy" },
+    checked: "2026-12-24",
+  },
+  "axis-y": {
+    about: "AXIS-Y is een Koreaans merk met vegan huidverzorging voor onder meer de gevoelige, droge en vette huid. De webshop is alleen in het Engels.",
+    shipping: { text: "Bestellingen komen uit Zuid-Korea. Met DHL Express duurt het ongeveer 4 tot 8 werkdagen.", source: "https://www.axis-y.com/policies/shipping-policy" },
+    returns: { text: "Ongeopende producten kun je binnen 30 dagen na bezorging terugsturen. De retourkosten zijn voor jou.", source: "https://www.axis-y.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "good-american": {
+    about: "Good American is een Amerikaans modemerk met jeans, tops, broeken en badkleding in een ruime maatreeks. De webshop is alleen in het Engels.",
+    returns: { text: "Vraag je retour aan binnen 14 dagen na de verzenddatum.", source: "https://www.goodamerican.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "the-candle-and-flame": {
+    about: "The Candle and Flame maakt geurkaarsen, wax melts en geurstokjes met de hand in het Engelse Gloucestershire. De webshop is alleen in het Engels.",
+    shipping: { text: "Zendingen naar het buitenland kunnen langs de douane gaan. Heffingen die de winkel int, zie je vóór het betalen.", source: "https://thecandleandflame.com/policies/shipping-policy" },
+    returns: { text: "Buiten het Verenigd Koninkrijk meld je een retour binnen 14 dagen na ontvangst. De retourkosten zijn voor jou.", source: "https://thecandleandflame.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "xtorm": {
+    about: "Xtorm is een Nederlands merk met powerbanks, snelladers, kabels en powerstations. Op xtorm.nl krijg je 3 jaar garantie.",
+    returns: { text: "Retourneren kan binnen 30 dagen na ontvangst, ongebruikt en in de originele verpakking. De retourkosten zijn voor jou.", source: "https://www.xtorm.nl/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "luvinara": {
+    about: "Luvinara is een Nederlandse webshop met waterproof sieraden van roestvrij staal, zoals ringen, kettingen en oorbellen.",
+    shipping: { text: "Verzenden kost €2,99 en is gratis vanaf €40. Luvinara levert alleen in Nederland.", source: "https://luvinara.nl/policies/shipping-policy" },
+    returns: { text: "Je hebt 30 dagen om je sieraden terug te sturen.", source: "https://luvinara.nl/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "mijn-snoepgoed": {
+    about: "Mijn Snoepgoed verkoopt schepsnoep, chocolade, koekjes, chips en drinken, ook in grootverpakking en halal.",
+    shipping: { text: "Verzenden is gratis vanaf €40.", source: "https://mijnsnoepgoed.nl/" },
+    returns: { text: "Je kunt je retour melden tot 14 dagen na ontvangst.", source: "https://mijnsnoepgoed.nl/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
+  "vitaminstore": {
+    about: "Vitaminstore verkoopt vitamines, supplementen en persoonlijke verzorging, online en in meer dan 20 winkels.",
+    shipping: { text: "Verzenden is gratis vanaf €25.", source: "https://www.vitaminstore.nl/" },
+    returns: { text: "Retourneren kan binnen 14 dagen na ontvangst. In de winkel is dat gratis, per post betaal je de verzendkosten zelf.", source: "https://www.vitaminstore.nl/klantenservice" },
+    checked: "2026-12-24",
+  },
+  "dresscode-co": {
+    about: "Dresscode & Co is een modezaak uit Limburg, begonnen in 2005 in Heerlen, met designerkleding, schoenen, parfum en kaarsen.",
+    returns: { text: "Ruilen of retourneren kan binnen 14 dagen. Terugbrengen in de winkel is gratis, per post betaal je zelf.", source: "https://dresscodeandco.com/policies/refund-policy" },
+    checked: "2026-12-24",
+  },
 };

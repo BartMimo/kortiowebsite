@@ -153,6 +153,90 @@
    }
   }
  },
+ "ania-haie": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.aniahaie.com/",
+    "country": "US",
+    "currency": "GBP",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.aniahaie.com/",
+    "country": "DE",
+    "currency": "GBP",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.aniahaie.com/",
+    "country": "FR",
+    "currency": "GBP",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.aniahaie.com/",
+    "country": "ES",
+    "currency": "GBP",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "ao76": {
   "code": "WELCOME10",
   "locales": {
@@ -253,6 +337,64 @@
      "ES",
      "IE"
     ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "axis-y": {
+  "code": "WELCOME20",
+  "locales": {
+   "en": {
+    "url": "https://www.axis-y.com/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.98,
+    "after": 64.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.axis-y.com/en",
+    "country": "DE",
+    "currency": "USD",
+    "before": 79.98,
+    "after": 64.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.axis-y.com/en",
+    "country": "FR",
+    "currency": "USD",
+    "before": 79.98,
+    "after": 64.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
     "tested": "2026-12-24"
    }
   }
@@ -831,6 +973,90 @@
    }
   }
  },
+ "dog-is-good": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://dogisgood.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 89.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://dogisgood.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 85.95,
+    "after": 73.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://dogisgood.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 85.95,
+    "after": 73.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://dogisgood.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 85.95,
+    "after": 73.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "dreamydog": {
   "code": "WELCOME10",
   "locales": {
@@ -885,6 +1111,82 @@
      "AT",
      "FR"
     ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "dresscode-co": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://dresscodeandco.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://dresscodeandco.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://dresscodeandco.com/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://dresscodeandco.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
     "tested": "2026-12-24"
    }
   }
@@ -1323,6 +1625,90 @@
    }
   }
  },
+ "gentle-coloring": {
+  "code": "COZY10",
+  "locales": {
+   "en": {
+    "url": "https://gentlecoloring.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 72.0,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://gentlecoloring.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 71.8,
+    "after": 64.62,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://gentlecoloring.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 71.8,
+    "after": 64.62,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://gentlecoloring.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 71.8,
+    "after": 64.62,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "geurfris": {
   "code": "WELCOME10",
   "locales": {
@@ -1511,6 +1897,90 @@
    }
   }
  },
+ "good-american": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://www.goodamerican.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 78.0,
+    "after": 66.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.goodamerican.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 95.0,
+    "after": 80.75,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.goodamerican.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 94.0,
+    "after": 79.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.goodamerican.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 96.0,
+    "after": 81.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "gripgrab": {
   "code": "WELCOME10",
   "locales": {
@@ -1692,6 +2162,90 @@
      "IE",
      "GB"
     ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "hexlox": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://hexlox.com/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 118.0,
+    "after": 106.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://hexlox.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 84.0,
+    "after": 75.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://hexlox.com/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 84.0,
+    "after": 75.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://hexlox.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 84.0,
+    "after": 75.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
     "tested": "2026-12-24"
    }
   }
@@ -2352,6 +2906,22 @@
    }
   }
  },
+ "luvinara": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://www.luvinara.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 84.0,
+    "after": 75.6,
+    "works": [
+     "NL"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "malelions": {
   "code": "ACTIESNL10",
   "locales": {
@@ -2371,6 +2941,79 @@
      "IE",
      "GB",
      "US"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "manucurist": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://www.manucurist.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 98.0,
+    "after": 83.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.manucurist.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 98.0,
+    "after": 83.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.manucurist.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 98.0,
+    "after": 83.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.manucurist.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 98.0,
+    "after": 83.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
     ],
     "tested": "2026-12-24"
    }
@@ -2396,6 +3039,90 @@
      "GB",
      "US"
     ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "moft": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.moft.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.moft.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.moft.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.moft.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
     "tested": "2026-12-24"
    }
   }
@@ -3002,6 +3729,100 @@
    }
   }
  },
+ "ryderwear": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.ryderwear.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 68.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24",
+    "urls": {
+     "NL": "https://uk.ryderwear.com/",
+     "BE": "https://uk.ryderwear.com/",
+     "DE": "https://uk.ryderwear.com/",
+     "AT": "https://uk.ryderwear.com/",
+     "FR": "https://uk.ryderwear.com/",
+     "ES": "https://uk.ryderwear.com/",
+     "IE": "https://uk.ryderwear.com/",
+     "GB": "https://uk.ryderwear.com/"
+    }
+   },
+   "de": {
+    "url": "https://uk.ryderwear.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 92.0,
+    "after": 82.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://uk.ryderwear.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 93.0,
+    "after": 83.7,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://uk.ryderwear.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 93.0,
+    "after": 83.7,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   }
+  }
+ },
  "safe-court-kitchen": {
   "code": "ELISA15",
   "locales": {
@@ -3597,6 +4418,90 @@
      "IE",
      "GB"
     ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "the-candle-and-flame": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://thecandleandflame.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 68.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://thecandleandflame.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 71.9,
+    "after": 64.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://thecandleandflame.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 71.9,
+    "after": 64.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://thecandleandflame.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 71.9,
+    "after": 64.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
     "tested": "2026-12-24"
    }
   }
