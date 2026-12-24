@@ -646,6 +646,25 @@ export const brandContent: Record<string, BrandContent> = {
     ],
     checked,
   },
+  radero: {
+    about:
+      "Radero maakt gordijnen op maat in een eigen atelier. Je vindt er ook raamdecoratie zoals vouwgordijnen, en sierkussens.",
+    shipping: {
+      text: "Verzenden is gratis. Dat geldt voor Nederland en België; gordijnen op maat worden binnen 4 tot 7 werkdagen verstuurd.",
+      source: "https://www.radero.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Producten op maat worden speciaal voor jou gemaakt en kun je niet retourneren.",
+      source: "https://www.radero.nl/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Je krijgt gratis kleurstalen en bij elke bestelling een gratis inmeetverzekering.",
+        source: "https://www.radero.nl/",
+      },
+    ],
+    checked: "2026-12-24",
+  },
   "tess-v": {
     about:
       "Tess V is een Nederlandse modewebshop met eigen winkels in onder meer Nijmegen, Utrecht, Breda, Groningen, Den Bosch en Eindhoven. Het verkoopt dameskleding, schoenen, accessoires en sieraden, en een eigen jeanslijn: Friday Denim.",
