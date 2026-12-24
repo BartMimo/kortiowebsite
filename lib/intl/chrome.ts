@@ -1,0 +1,358 @@
+// Teksten van de onderdelen die elke pagina deelt: menu, voettekst, bon en downloadblok.
+import type { OfferKind } from "../brand-seo.ts";
+import type { Locale } from "./locales.ts";
+
+type Kinds = Record<OfferKind, string>;
+export type Chrome = {
+  skip: string;
+  homeAria: string;
+  mainNav: string;
+  mobileNav: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  openMenu: string;
+  closeMenu: string;
+  language: string;
+  allBrands: string;
+  loading: string;
+  footerTagline: [string, string];
+  disclosure: string;
+  categories: string;
+  discover: string;
+  goodToKnow: string;
+  guide: string;
+  about: string;
+  privacy: string;
+  contact: string;
+  rights: string;
+  signature: string;
+  card: {
+    noOffer: string;
+    featured: string;
+    until: (date: string) => string;
+    showShort: Kinds;
+    show: Kinds;
+    showAndOpen: (kind: OfferKind, shop: string | null) => string;
+    coverAria: (kind: OfferKind, name: string) => string;
+    copyAria: (code: string, name: string) => string;
+    copiedAria: (name: string) => string;
+    newsletter: string;
+    student: string;
+    noCode: string;
+    explainer: Kinds;
+    hint: Kinds;
+    toShop: string;
+    toShopAria: (name: string) => string;
+    copied: string;
+    tapToCopy: string;
+    worked: Kinds;
+    yes: string;
+    no: string;
+    thanksWorks: string;
+    thanksFails: string;
+    copyFailed: string;
+  };
+};
+const same = (code: string, other: string): Kinds => ({ code, newsletter: other, student: other });
+
+export const chrome: Record<Locale, Chrome> = {
+  nl: {
+    skip: "Ga naar de inhoud",
+    homeAria: "Kortio — naar de startpagina",
+    mainNav: "Hoofdnavigatie",
+    mobileNav: "Mobiele hoofdnavigatie",
+    searchLabel: "Zoek een merk",
+    searchPlaceholder: "Zoek een merk",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
+    language: "Taal",
+    allBrands: "Alle merken",
+    loading: "Een momentje…",
+    footerTagline: [
+      "Een beetje slimmer shoppen.",
+      "Vind, bewaar en gebruik kortingscodes van je favoriete merken.",
+    ],
+    disclosure:
+      "Kortio ontvangt mogelijk een vergoeding als je via onze link bij een webshop bestelt. Dat kost jou niets extra.",
+    categories: "Categorieën",
+    discover: "Ontdekken",
+    goodToKnow: "Goed om te weten",
+    guide: "Kortingscode gebruiken",
+    about: "Over Kortio",
+    privacy: "Privacybeleid",
+    contact: "Contact",
+    rights: "Alle rechten voorbehouden.",
+    signature: "Gemaakt voor een fijn voordeel.",
+    card: {
+      noOffer: "Bekijk het aanbod bij dit merk.",
+      featured: "Uitgelicht",
+      until: (d) => `Geldig t/m ${d}`,
+      showShort: same("Toon code", "Toon korting"),
+      show: same("Toon de code", "Toon de korting"),
+      showAndOpen: (k, shop) =>
+        `Toon ${k === "code" ? "code" : "korting"} en open ${shop ?? "de webshop"}`,
+      coverAria: (k, n) => `Toon ${k === "code" ? "kortingscode" : "korting"} voor ${n}`,
+      copyAria: (c, n) => `Kopieer kortingscode ${c} voor ${n}`,
+      copiedAria: (n) => `Code voor ${n} gekopieerd; kopieer opnieuw`,
+      newsletter: "Schrijf je in bij de nieuwsbrief",
+      student: "Via UNiDAYS",
+      noCode: "Voor dit aanbod is geen code beschikbaar.",
+      explainer: {
+        code: "De code wordt gekopieerd. De webshop opent in een nieuw tabblad.",
+        newsletter: "Je krijgt de korting na inschrijving. De webshop opent in een nieuw tabblad.",
+        student: "Alleen voor studenten. De webshop opent in een nieuw tabblad.",
+      },
+      hint: {
+        code: "Plak de code bij het afrekenen in de webshop.",
+        newsletter: "Schrijf je in op de site van de webshop. Je krijgt de korting per mail.",
+        student: "Meld je aan bij UNiDAYS en haal daar je persoonlijke code op.",
+      },
+      toShop: "Naar de webshop",
+      toShopAria: (n) => `Open de webshop van ${n} in een nieuw tabblad`,
+      copied: "Code gekopieerd",
+      tapToCopy: "Tik om te kopiëren",
+      worked: same("Werkte de code?", "Kreeg je de korting?"),
+      yes: "Ja",
+      no: "Nee",
+      thanksWorks: "Fijn, bedankt voor het melden.",
+      thanksFails: "Bedankt voor het melden. We kijken het na.",
+      copyFailed: "Kopiëren lukt niet. Selecteer de code hierboven en kopieer deze handmatig.",
+    },
+  },
+  en: {
+    skip: "Skip to content",
+    homeAria: "Kortio, go to the home page",
+    mainNav: "Main navigation",
+    mobileNav: "Mobile navigation",
+    searchLabel: "Search for a brand",
+    searchPlaceholder: "Search brands",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    language: "Language",
+    allBrands: "All brands",
+    loading: "One moment…",
+    footerTagline: ["Shop a little smarter.", "Discount codes, tested in a real shopping basket."],
+    disclosure:
+      "Kortio may earn a commission when you order through our links. It never costs you anything extra.",
+    categories: "Categories",
+    discover: "Explore",
+    goodToKnow: "Good to know",
+    guide: "How to use a discount code",
+    about: "About Kortio",
+    privacy: "Privacy",
+    contact: "Contact",
+    rights: "All rights reserved.",
+    signature: "Made for people who like a good deal.",
+    card: {
+      noOffer: "See the current offer in the shop.",
+      featured: "Featured",
+      until: (d) => `Valid until ${d}`,
+      showShort: same("Show code", "Show offer"),
+      show: same("Show the code", "Show the offer"),
+      showAndOpen: (k, shop) => `Show ${k === "code" ? "code" : "offer"} and open ${shop ?? "the shop"}`,
+      coverAria: (k, n) => `Show ${k === "code" ? "discount code" : "offer"} for ${n}`,
+      copyAria: (c, n) => `Copy discount code ${c} for ${n}`,
+      copiedAria: (n) => `Code for ${n} copied; copy again`,
+      newsletter: "Sign up for the newsletter",
+      student: "Through UNiDAYS",
+      noCode: "There is no code for this offer.",
+      explainer: {
+        code: "We copy the code for you. The shop opens in a new tab.",
+        newsletter: "You get the discount after signing up. The shop opens in a new tab.",
+        student: "For students only. The shop opens in a new tab.",
+      },
+      hint: {
+        code: "Paste the code at the checkout.",
+        newsletter: "Sign up on the shop's website. The discount arrives by email.",
+        student: "Sign in to UNiDAYS to get your personal code.",
+      },
+      toShop: "Go to the shop",
+      toShopAria: (n) => `Open the ${n} shop in a new tab`,
+      copied: "Code copied",
+      tapToCopy: "Tap to copy",
+      worked: same("Did the code work?", "Did you get the discount?"),
+      yes: "Yes",
+      no: "No",
+      thanksWorks: "Great, thanks for letting us know.",
+      thanksFails: "Thanks for letting us know. We'll look into it.",
+      copyFailed: "Copying didn't work. Select the code above and copy it yourself.",
+    },
+  },
+  de: {
+    skip: "Zum Inhalt springen",
+    homeAria: "Kortio, zur Startseite",
+    mainNav: "Hauptnavigation",
+    mobileNav: "Mobile Navigation",
+    searchLabel: "Marke suchen",
+    searchPlaceholder: "Marke suchen",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+    language: "Sprache",
+    allBrands: "Alle Marken",
+    loading: "Einen Moment…",
+    footerTagline: ["Ein bisschen cleverer shoppen.", "Gutscheincodes, im echten Warenkorb getestet."],
+    disclosure:
+      "Unsere Shoplinks sind teilweise Werbelinks: Bestellst du darüber, erhält Kortio eventuell eine Provision. Für dich ändert sich der Preis nicht.",
+    categories: "Kategorien",
+    discover: "Entdecken",
+    goodToKnow: "Gut zu wissen",
+    guide: "Gutscheincode einlösen",
+    about: "Über Kortio",
+    privacy: "Datenschutz",
+    contact: "Kontakt",
+    rights: "Alle Rechte vorbehalten.",
+    signature: "Für alle, die gern sparen.",
+    card: {
+      noOffer: "Aktuelles Angebot im Shop ansehen.",
+      featured: "Empfohlen",
+      until: (d) => `Gültig bis ${d}`,
+      showShort: same("Code anzeigen", "Rabatt anzeigen"),
+      show: same("Code anzeigen", "Rabatt anzeigen"),
+      showAndOpen: (k, shop) => `${k === "code" ? "Code" : "Rabatt"} zeigen & ${shop ?? "Shop"} öffnen`,
+      coverAria: (k, n) => `${k === "code" ? "Gutscheincode" : "Rabatt"} für ${n} anzeigen`,
+      copyAria: (c, n) => `Gutscheincode ${c} für ${n} kopieren`,
+      copiedAria: (n) => `Code für ${n} kopiert; erneut kopieren`,
+      newsletter: "Zum Newsletter anmelden",
+      student: "Über UNiDAYS",
+      noCode: "Für dieses Angebot gibt es keinen Code.",
+      explainer: {
+        code: "Der Code wird kopiert. Der Shop öffnet sich in einem neuen Tab.",
+        newsletter: "Den Rabatt gibt es nach der Anmeldung. Der Shop öffnet sich in einem neuen Tab.",
+        student: "Nur für Studierende. Der Shop öffnet sich in einem neuen Tab.",
+      },
+      hint: {
+        code: "Füge den Code an der Kasse des Shops ein.",
+        newsletter: "Melde dich auf der Website des Shops an. Der Rabatt kommt per E-Mail.",
+        student: "Melde dich bei UNiDAYS an und hol dir dort deinen persönlichen Code.",
+      },
+      toShop: "Zum Shop",
+      toShopAria: (n) => `Shop von ${n} in einem neuen Tab öffnen`,
+      copied: "Code kopiert",
+      tapToCopy: "Zum Kopieren tippen",
+      worked: same("Hat der Code funktioniert?", "Hast du den Rabatt bekommen?"),
+      yes: "Ja",
+      no: "Nein",
+      thanksWorks: "Super, danke für die Rückmeldung.",
+      thanksFails: "Danke für die Rückmeldung. Wir prüfen das.",
+      copyFailed: "Kopieren hat nicht geklappt. Markiere den Code oben und kopiere ihn von Hand.",
+    },
+  },
+  fr: {
+    skip: "Aller au contenu",
+    homeAria: "Kortio, retour à l'accueil",
+    mainNav: "Navigation principale",
+    mobileNav: "Navigation mobile",
+    searchLabel: "Rechercher une marque",
+    searchPlaceholder: "Une marque ?",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+    language: "Langue",
+    allBrands: "Toutes les marques",
+    loading: "Un instant…",
+    footerTagline: ["Acheter un peu plus malin.", "Des codes promo testés dans un vrai panier."],
+    disclosure:
+      "Kortio peut toucher une commission si vous commandez via nos liens. Vous ne payez rien de plus.",
+    categories: "Catégories",
+    discover: "Découvrir",
+    goodToKnow: "Bon à savoir",
+    guide: "Utiliser un code promo",
+    about: "À propos de Kortio",
+    privacy: "Confidentialité",
+    contact: "Contact",
+    rights: "Tous droits réservés.",
+    signature: "Pour celles et ceux qui aiment les bonnes affaires.",
+    card: {
+      noOffer: "Voir l'offre du moment sur la boutique.",
+      featured: "À la une",
+      until: (d) => `Valable jusqu'au ${d}`,
+      showShort: same("Voir le code", "Voir l'offre"),
+      show: same("Voir le code", "Voir l'offre"),
+      showAndOpen: (k, shop) => `Voir ${k === "code" ? "le code" : "l'offre"} et ouvrir ${shop ?? "la boutique"}`,
+      coverAria: (k, n) => `Voir ${k === "code" ? "le code promo" : "l'offre"} ${n}`,
+      copyAria: (c, n) => `Copier le code promo ${c} pour ${n}`,
+      copiedAria: (n) => `Code ${n} copié ; copier à nouveau`,
+      newsletter: "Inscrivez-vous à la newsletter",
+      student: "Via UNiDAYS",
+      noCode: "Il n'y a pas de code pour cette offre.",
+      explainer: {
+        code: "Le code est copié. La boutique s'ouvre dans un nouvel onglet.",
+        newsletter: "La réduction arrive après l'inscription. La boutique s'ouvre dans un nouvel onglet.",
+        student: "Réservé aux étudiants. La boutique s'ouvre dans un nouvel onglet.",
+      },
+      hint: {
+        code: "Collez le code au moment de payer.",
+        newsletter: "Inscrivez-vous sur le site de la boutique. La réduction arrive par e-mail.",
+        student: "Connectez-vous à UNiDAYS pour obtenir votre code personnel.",
+      },
+      toShop: "Voir la boutique",
+      toShopAria: (n) => `Ouvrir la boutique ${n} dans un nouvel onglet`,
+      copied: "Code copié",
+      tapToCopy: "Toucher pour copier",
+      worked: same("Le code a-t-il fonctionné ?", "Avez-vous obtenu la réduction ?"),
+      yes: "Oui",
+      no: "Non",
+      thanksWorks: "Parfait, merci pour votre retour.",
+      thanksFails: "Merci pour votre retour. Nous allons vérifier.",
+      copyFailed: "La copie a échoué. Sélectionnez le code ci-dessus et copiez-le à la main.",
+    },
+  },
+  es: {
+    skip: "Ir al contenido",
+    homeAria: "Kortio, ir a la página de inicio",
+    mainNav: "Navegación principal",
+    mobileNav: "Navegación móvil",
+    searchLabel: "Buscar una marca",
+    searchPlaceholder: "Buscar marca",
+    openMenu: "Abrir el menú",
+    closeMenu: "Cerrar el menú",
+    language: "Idioma",
+    allBrands: "Todas las marcas",
+    loading: "Un momento…",
+    footerTagline: ["Compra con un poco más de cabeza.", "Códigos descuento probados en una cesta real."],
+    disclosure:
+      "Kortio puede recibir una comisión si compras a través de nuestros enlaces. A ti no te cuesta nada más.",
+    categories: "Categorías",
+    discover: "Descubrir",
+    goodToKnow: "Información útil",
+    guide: "Cómo usar un código descuento",
+    about: "Sobre Kortio",
+    privacy: "Privacidad",
+    contact: "Contacto",
+    rights: "Todos los derechos reservados.",
+    signature: "Para quienes disfrutan ahorrando.",
+    card: {
+      noOffer: "Mira la oferta actual en la tienda.",
+      featured: "Destacado",
+      until: (d) => `Válido hasta el ${d}`,
+      showShort: same("Ver código", "Ver oferta"),
+      show: same("Ver el código", "Ver la oferta"),
+      showAndOpen: (k, shop) => `Ver ${k === "code" ? "código" : "oferta"} y abrir ${shop ?? "la tienda"}`,
+      coverAria: (k, n) => `Ver ${k === "code" ? "el código descuento" : "la oferta"} de ${n}`,
+      copyAria: (c, n) => `Copiar el código descuento ${c} de ${n}`,
+      copiedAria: (n) => `Código de ${n} copiado; copiar de nuevo`,
+      newsletter: "Suscríbete al boletín",
+      student: "Con UNiDAYS",
+      noCode: "Esta oferta no tiene código.",
+      explainer: {
+        code: "Copiamos el código por ti. La tienda se abre en una pestaña nueva.",
+        newsletter: "Recibes el descuento al suscribirte. La tienda se abre en una pestaña nueva.",
+        student: "Solo para estudiantes. La tienda se abre en una pestaña nueva.",
+      },
+      hint: {
+        code: "Pega el código al pagar.",
+        newsletter: "Suscríbete en la web de la tienda. El descuento llega por correo.",
+        student: "Entra en UNiDAYS para conseguir tu código personal.",
+      },
+      toShop: "Ir a la tienda",
+      toShopAria: (n) => `Abrir la tienda de ${n} en una pestaña nueva`,
+      copied: "Código copiado",
+      tapToCopy: "Toca para copiar",
+      worked: same("¿Ha funcionado el código?", "¿Has conseguido el descuento?"),
+      yes: "Sí",
+      no: "No",
+      thanksWorks: "Genial, gracias por avisarnos.",
+      thanksFails: "Gracias por avisarnos. Lo revisaremos.",
+      copyFailed: "No se ha podido copiar. Selecciona el código de arriba y cópialo a mano.",
+    },
+  },
+};

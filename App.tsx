@@ -1,8 +1,13 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import type { ReactNode } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import MerkenPage from "./pages/merken";
 import { ScrollManager } from "./components/ScrollManager";
 import { RequireAuth } from "./components/RequireAuth";
+import { LocaleContext } from "./components/LocaleContext";
+import { chrome } from "./lib/intl/chrome";
+import { intlLocales, locales, paths } from "./lib/intl/locales";
+import type { IntlLocale } from "./lib/intl/locales";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Login = lazy(() =>
@@ -18,16 +23,42 @@ const CodeGuide = lazy(() => import("./pages/CodeGuide"));
 const MerkLink = lazy(() => import("./pages/MerkLink"));
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
 const OverKortio = lazy(() => import("./pages/OverKortio"));
+const IntlHome = lazy(() => import("./pages/intl/IntlHome"));
+const IntlBrand = lazy(() => import("./pages/intl/IntlBrand"));
+const IntlCategory = lazy(() => import("./pages/intl/IntlCategory"));
+const IntlArticle = lazy(() => import("./pages/intl/IntlArticle"));
 const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
 
+// Alle pagina's in één andere taal, met de vaste adressen uit lib/intl/locales.ts.
+const intlRoutes = (locale: IntlLocale) => {
+  const p = paths[locale];
+  const page = (path: string, element: ReactNode) => (
+    <Route
+      key={path}
+      path={path}
+      element={<LocaleContext.Provider value={locale}>{element}</LocaleContext.Provider>}
+    />
+  );
+  return [
+    page(p.home, <IntlHome locale={locale} />),
+    page(`${p.brand}/:slug`, <IntlBrand locale={locale} />),
+    page(`${p.category}/:slug`, <IntlCategory locale={locale} />),
+    page(p.guide, <IntlArticle locale={locale} page="guide" key="guide" />),
+    page(p.about, <IntlArticle locale={locale} page="about" key="about" />),
+    page(p.privacy, <IntlArticle locale={locale} page="privacy" key="privacy" />),
+  ];
+};
+
 function App() {
+  const { pathname } = useLocation();
+  const language = locales.find((l) => pathname.split("/")[1] === l) ?? "nl";
   return (
     <>
       <ScrollManager />
       <Suspense
         fallback={
           <div className="route-loading" role="status">
-            Een momentje…
+            {chrome[language].loading}
           </div>
         }
       >
@@ -43,6 +74,7 @@ function App() {
           <Route path="/m/:slug" element={<MerkLink />} />
           <Route path="/kortingscodes/:slug" element={<CategoryPage />} />
           <Route path="/over-kortio" element={<OverKortio />} />
+          {intlLocales.flatMap(intlRoutes)}
           <Route
             path="/admin"
             element={

@@ -44,6 +44,118 @@
     {
       "source": "/m/:slug",
       "destination": "/m-fallback.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en.html"
+    },
+    {
+      "source": "/en/how-to-use-a-discount-code",
+      "destination": "/en/how-to-use-a-discount-code.html"
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/about.html"
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/en/privacy.html"
+    },
+    {
+      "source": "/en/discount-codes/:slug",
+      "destination": "/en/discount-codes/:slug.html"
+    },
+    {
+      "source": "/en/discount-code/:slug",
+      "destination": "/en/discount-code/:slug.html"
+    },
+    {
+      "source": "/en/discount-code/:slug",
+      "destination": "/en/brand-fallback.html"
+    },
+    {
+      "source": "/de",
+      "destination": "/de.html"
+    },
+    {
+      "source": "/de/gutscheincode-einloesen",
+      "destination": "/de/gutscheincode-einloesen.html"
+    },
+    {
+      "source": "/de/ueber-uns",
+      "destination": "/de/ueber-uns.html"
+    },
+    {
+      "source": "/de/datenschutz",
+      "destination": "/de/datenschutz.html"
+    },
+    {
+      "source": "/de/gutscheine/:slug",
+      "destination": "/de/gutscheine/:slug.html"
+    },
+    {
+      "source": "/de/gutscheincode/:slug",
+      "destination": "/de/gutscheincode/:slug.html"
+    },
+    {
+      "source": "/de/gutscheincode/:slug",
+      "destination": "/de/brand-fallback.html"
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr.html"
+    },
+    {
+      "source": "/fr/utiliser-un-code-promo",
+      "destination": "/fr/utiliser-un-code-promo.html"
+    },
+    {
+      "source": "/fr/a-propos",
+      "destination": "/fr/a-propos.html"
+    },
+    {
+      "source": "/fr/confidentialite",
+      "destination": "/fr/confidentialite.html"
+    },
+    {
+      "source": "/fr/codes-promo/:slug",
+      "destination": "/fr/codes-promo/:slug.html"
+    },
+    {
+      "source": "/fr/code-promo/:slug",
+      "destination": "/fr/code-promo/:slug.html"
+    },
+    {
+      "source": "/fr/code-promo/:slug",
+      "destination": "/fr/brand-fallback.html"
+    },
+    {
+      "source": "/es",
+      "destination": "/es.html"
+    },
+    {
+      "source": "/es/como-usar-un-codigo-descuento",
+      "destination": "/es/como-usar-un-codigo-descuento.html"
+    },
+    {
+      "source": "/es/sobre-kortio",
+      "destination": "/es/sobre-kortio.html"
+    },
+    {
+      "source": "/es/privacidad",
+      "destination": "/es/privacidad.html"
+    },
+    {
+      "source": "/es/codigos-descuento/:slug",
+      "destination": "/es/codigos-descuento/:slug.html"
+    },
+    {
+      "source": "/es/codigo-descuento/:slug",
+      "destination": "/es/codigo-descuento/:slug.html"
+    },
+    {
+      "source": "/es/codigo-descuento/:slug",
+      "destination": "/es/brand-fallback.html"
     }
   ],
   "redirects": [
@@ -65,6 +177,46 @@
     {
       "source": "/kortingscodes",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-codes",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/de/gutscheincode",
+      "destination": "/de",
+      "permanent": true
+    },
+    {
+      "source": "/de/gutscheine",
+      "destination": "/de",
+      "permanent": true
+    },
+    {
+      "source": "/fr/code-promo",
+      "destination": "/fr",
+      "permanent": true
+    },
+    {
+      "source": "/fr/codes-promo",
+      "destination": "/fr",
+      "permanent": true
+    },
+    {
+      "source": "/es/codigo-descuento",
+      "destination": "/es",
+      "permanent": true
+    },
+    {
+      "source": "/es/codigos-descuento",
+      "destination": "/es",
       "permanent": true
     }
   ],
@@ -154,6 +306,15 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(en/privacy|de/datenschutz|fr/confidentialite|es/privacidad)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

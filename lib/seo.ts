@@ -24,7 +24,7 @@ export const website = {
   name: "Kortio",
   alternateName: "kortio.app",
   url: `${SITE_URL}/`,
-  inLanguage: "nl-NL",
+  inLanguage: ["nl", "en", "de", "fr", "es"],
   publisher: { "@id": organization["@id"] },
 };
 export function serializeJSON(value: unknown): string {

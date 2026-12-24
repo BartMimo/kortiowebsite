@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { CTA } from "../components/CTA";
 
@@ -21,11 +22,12 @@ export default function OverKortio() {
       <SEO
         title="Over Kortio: zo vinden en testen we kortingscodes"
         description="Kortio is een Nederlandse app en website met gratis kortingscodes. Lees waar de codes vandaan komen, hoe we ze testen en hoe Kortio geld verdient."
+        alternates={pageAlternates("about")}
         canonical="/over-kortio"
         pageType="AboutPage"
         breadcrumbs={[{ name: "Over Kortio" }]}
       />
-      <Navbar />
+      <Navbar alternates={pageAlternates("about")} />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro">
           <div className="site-container">
@@ -114,7 +116,7 @@ export default function OverKortio() {
         </section>
         <CTA />
       </main>
-      <Footer />
+      <Footer alternates={pageAlternates("about")} />
     </>
   );
 }

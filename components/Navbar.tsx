@@ -2,17 +2,27 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowDownToLine, Menu, Search, X } from "lucide-react";
 import { Logo } from "./ui/Logo";
+import { LanguageMenu, LanguageRow } from "./LanguageLinks";
+import { useChrome, useLocale } from "./LocaleContext";
+import { categoryPath, paths } from "../lib/intl/locales";
+import type { Alternates, Locale } from "../lib/intl/locales";
+import { categoryLabels } from "../lib/intl/category-labels";
 
 // Bezoekers komen voor een merk of een categorie, niet voor de app: het menu wijst daarom naar
 // de codes. De app houdt één link rechts en de links in de footer ("Hoe het werkt", "Bekijk de app").
-const links = [
-  { label: "Alle merken", to: "/" },
-  { label: "Mode", to: "/kortingscodes/mode" },
-  { label: "Sport", to: "/kortingscodes/sport" },
-  { label: "Beauty", to: "/kortingscodes/beauty" },
-  { label: "Wonen", to: "/kortingscodes/wonen" },
+const menuCategories = ["Mode", "Sport", "Beauty", "Wonen"];
+const menuLinks = (locale: Locale, allBrands: string) => [
+  { label: allBrands, to: paths[locale].home },
+  ...menuCategories.flatMap((name) => {
+    const to = categoryPath(name, locale);
+    return to ? [{ label: categoryLabels[locale][name], to }] : [];
+  }),
 ];
-export function Navbar() {
+export function Navbar({ alternates }: { alternates?: Alternates }) {
+  const locale = useLocale();
+  const t = useChrome();
+  const home = paths[locale].home;
+  const links = menuLinks(locale, t.allBrands);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const location = useLocation();
@@ -46,27 +56,27 @@ export function Navbar() {
   function onSearch(e: FormEvent) {
     e.preventDefault();
     const term = query.trim();
-    navigate(term ? `/?q=${encodeURIComponent(term)}` : "/");
+    navigate(term ? `${home}?q=${encodeURIComponent(term)}` : home);
     setQuery("");
   }
   // Het overzicht zelf heeft al een groot zoekveld; daar geen tweede in de balk.
-  const showSearch = location.pathname !== "/";
+  const showSearch = location.pathname !== home;
   return (
     <>
       <a href="#main-content" className="skip-link">
-        Ga naar de inhoud
+        {t.skip}
       </a>
       <header className="site-header">
         <div className="site-container header-inner">
           <Link
             className="wordmark"
-            to="/"
-            aria-label="Kortio — naar de startpagina"
+            to={home}
+            aria-label={t.homeAria}
           >
             <Logo />
             kortio
           </Link>
-          <nav className="desktop-nav" aria-label="Hoofdnavigatie">
+          <nav className="desktop-nav" aria-label={t.mainNav}>
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -84,26 +94,29 @@ export function Navbar() {
             <form className="header-search" role="search" onSubmit={onSearch}>
               <Search aria-hidden="true" />
               <label className="sr-only" htmlFor="header-search-input">
-                Zoek een merk
+                {t.searchLabel}
               </label>
               <input
                 id="header-search-input"
                 type="search"
                 autoComplete="off"
-                placeholder="Zoek een merk"
+                placeholder={t.searchPlaceholder}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
             </form>
           )}
-          <Link to="/home#download" className="nav-link header-app-link">
-            De app
-          </Link>
+          {locale === "nl" && (
+            <Link to="/home#download" className="nav-link header-app-link">
+              De app
+            </Link>
+          )}
+          <LanguageMenu alternates={alternates} />
           <button
             ref={toggleRef}
             className="menu-toggle"
             onClick={() => setOpen(!open)}
-            aria-label={open ? "Menu sluiten" : "Menu openen"}
+            aria-label={open ? t.closeMenu : t.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
@@ -116,7 +129,7 @@ export function Navbar() {
             className="site-container mobile-nav"
             id="mobile-menu"
           >
-            <nav aria-label="Mobiele hoofdnavigatie" className="mobile-nav">
+            <nav aria-label={t.mobileNav} className="mobile-nav">
               {links.map((link) => (
                 <Link
                   key={link.to}
@@ -129,14 +142,19 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link to="/merk-toevoegen" className="nav-link">
-                Merk aanmelden
-              </Link>
-              <Link to="/home#download" className="button button-primary">
-                Download de app
-                <ArrowDownToLine size={16} aria-hidden="true" />
-              </Link>
+              {locale === "nl" && (
+                <>
+                  <Link to="/merk-toevoegen" className="nav-link">
+                    Merk aanmelden
+                  </Link>
+                  <Link to="/home#download" className="button button-primary">
+                    Download de app
+                    <ArrowDownToLine size={16} aria-hidden="true" />
+                  </Link>
+                </>
+              )}
             </nav>
+            <LanguageRow alternates={alternates} />
           </div>
         )}
       </header>

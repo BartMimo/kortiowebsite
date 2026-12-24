@@ -2,7 +2,22 @@ import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Logo } from "./ui/Logo";
 import { categoryPages } from "../lib/categories";
-export function Footer() {
+import { LanguageRow } from "./LanguageLinks";
+import { useChrome, useLocale } from "./LocaleContext";
+import { categoryLabels } from "../lib/intl/category-labels";
+import { categoryPath, intlCategorySlugs, paths } from "../lib/intl/locales";
+import type { Alternates } from "../lib/intl/locales";
+export function Footer({ alternates }: { alternates?: Alternates }) {
+  const locale = useLocale();
+  const t = useChrome();
+  const p = paths[locale];
+  const nl = locale === "nl";
+  const categories = nl
+    ? categoryPages.map((c) => ({ to: `/kortingscodes/${c.slug}`, label: c.label }))
+    : Object.keys(intlCategorySlugs).flatMap((name) => {
+        const to = categoryPath(name, locale);
+        return to ? [{ to, label: categoryLabels[locale][name] }] : [];
+      });
   return (
     <footer className="footer">
       <div className="site-container">
@@ -10,22 +25,22 @@ export function Footer() {
           <div className="footer-brand">
             <Link
               className="wordmark"
-              to="/"
-              aria-label="Kortio — naar de startpagina"
+              to={p.home}
+              aria-label={t.homeAria}
             >
               <Logo />
               kortio
             </Link>
             <p>
-              Een beetje slimmer shoppen.
+              {t.footerTagline[0]}
               <br />
-              Vind, bewaar en gebruik kortingscodes van je favoriete merken.
+              {t.footerTagline[1]}
             </p>
             <p className="footer-disclosure">
-              Kortio ontvangt mogelijk een vergoeding als je via onze link bij
-              een webshop bestelt. Dat kost jou niets extra.
+              {t.disclosure}
             </p>
           </div>
+          {nl && (
           <nav aria-label="De app">
             <h2>De app</h2>
             <ul>
@@ -40,57 +55,65 @@ export function Footer() {
               </li>
             </ul>
           </nav>
-          <nav aria-label="Categorieën">
-            <h2>Categorieën</h2>
+          )}
+          <nav aria-label={t.categories}>
+            <h2>{t.categories}</h2>
             <ul>
-              {categoryPages.map((c) => (
-                <li key={c.slug}>
-                  <Link to={`/kortingscodes/${c.slug}`}>{c.label}</Link>
+              {categories.map((c) => (
+                <li key={c.to}>
+                  <Link to={c.to}>{c.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <nav aria-label="Ontdekken">
-            <h2>Ontdekken</h2>
+          <nav aria-label={t.discover}>
+            <h2>{t.discover}</h2>
             <ul>
               <li>
-                <Link to="/">Alle merken</Link>
+                <Link to={p.home}>{t.allBrands}</Link>
               </li>
+              {nl && (
+                <>
+                  <li>
+                    <Link to="/merk-toevoegen">Merk aanmelden</Link>
+                  </li>
+                  <li>
+                    <Link to="/home#faq">Veelgestelde vragen</Link>
+                  </li>
+                </>
+              )}
               <li>
-                <Link to="/merk-toevoegen">Merk aanmelden</Link>
-              </li>
-              <li>
-                <Link to="/home#faq">Veelgestelde vragen</Link>
-              </li>
-              <li>
-                <Link to="/kortingscode-gebruiken">Kortingscode gebruiken</Link>
+                <Link to={p.guide}>{t.guide}</Link>
               </li>
             </ul>
           </nav>
-          <nav aria-label="Contact en informatie">
-            <h2>Goed om te weten</h2>
+          <nav aria-label={t.goodToKnow}>
+            <h2>{t.goodToKnow}</h2>
             <ul>
               <li>
-                <Link to="/over-kortio">Over Kortio</Link>
+                <Link to={p.about}>{t.about}</Link>
               </li>
               <li>
-                <Link to="/privacy">Privacybeleid</Link>
+                <Link to={p.privacy}>{t.privacy}</Link>
               </li>
+              {nl && (
+                <li>
+                  <Link to="/voorwaarden">Servicevoorwaarden</Link>
+                </li>
+              )}
               <li>
-                <Link to="/voorwaarden">Servicevoorwaarden</Link>
-              </li>
-              <li>
-                <a href="mailto:info@kortio.app">Contact</a>
+                <a href="mailto:info@kortio.app">{t.contact}</a>
               </li>
             </ul>
           </nav>
         </div>
+        <LanguageRow alternates={alternates} />
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} Kortio. Alle rechten voorbehouden.
+            © {new Date().getFullYear()} Kortio. {t.rights}
           </p>
           <p className="footer-signature">
-            Gemaakt voor een fijn voordeel.
+            {t.signature}
             <Heart aria-hidden="true" />
           </p>
         </div>

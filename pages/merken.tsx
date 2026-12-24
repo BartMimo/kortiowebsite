@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import { ArrowRight, RotateCcw, Search, X } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { BrandCard } from "../components/BrandCard";
 import { CTA } from "../components/CTA";
@@ -76,10 +77,11 @@ export default function MerkenPage() {
             : `Kortingscodes ${year} voor merken & webshops | Kortio`
         }
         description={`Actuele kortingscodes voor ${count ? `${count} ` : ""}merken in mode, sport, beauty, wonen en meer. Tik op een code, kopieer hem en plak hem bij het afrekenen. Gratis, zonder account.`}
+        alternates={pageAlternates("home")}
         canonical="/"
         pageType="CollectionPage"
       />
-      <Navbar />
+      <Navbar alternates={pageAlternates("home")} />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro catalog-intro">
           {/* Herontwerp december 2026: het zoekveld is het middelpunt, direct onder de kop. */}
@@ -226,7 +228,7 @@ export default function MerkenPage() {
         <CategoryLinks />
         <CTA />
       </main>
-      <Footer />
+      <Footer alternates={pageAlternates("home")} />
     </>
   );
 }

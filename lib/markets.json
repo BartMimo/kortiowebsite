@@ -1,0 +1,3116 @@
+{
+ "16-08": {
+  "code": "FLORIS15",
+  "locales": {
+   "en": {
+    "url": "https://1608wear.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 67.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://1608wear.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 67.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "a-bloom-skincare": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://abloomskincare.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 54.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://abloomskincare.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 82.61,
+    "after": 74.35,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "aaiko": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://aaiko.com/",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 129.95,
+    "after": 119.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "ao76": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.ao76.com/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.ao76.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "armed-angels": {
+  "code": "WELCOME5",
+  "locales": {
+   "en": {
+    "url": "https://www.armedangels.com/en-nl",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 67.14,
+    "after": 62.14,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "athletic-bee": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://athleticbees.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 78.0,
+    "after": 70.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://athleticbees.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 78.0,
+    "after": 70.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "balzy": {
+  "code": "BALZY10",
+  "locales": {
+   "de": {
+    "url": "https://balzy.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 99.98,
+    "after": 89.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "bamboo-basics": {
+  "code": "WELKOM15",
+  "locales": {
+   "en": {
+    "url": "https://bamboobasics.com/en/",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 72.21,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://bamboobasics.com/de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 72.21,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "be-golden": {
+  "code": "ANOUK20",
+  "locales": {
+   "en": {
+    "url": "https://begoldenlabel.com/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 63.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://begoldenlabel.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 63.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://begoldenlabel.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 63.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "bellelux": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://bellelux.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 86.0,
+    "after": 77.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://bellelux.nl/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 99.9,
+    "after": 89.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "blakely": {
+  "code": "BLACK15",
+  "locales": {
+   "en": {
+    "url": "https://eu.blakelyclothing.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 69.0,
+    "after": 65.55,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://eu.blakelyclothing.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.0,
+    "after": 65.55,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://eu.blakelyclothing.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.0,
+    "after": 65.55,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "blush-fashionstore": {
+  "code": "EERST10",
+  "locales": {
+   "en": {
+    "url": "https://blushfashionstore.nl/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 109.9,
+    "after": 98.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://blushfashionstore.nl/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 109.9,
+    "after": 98.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "body-fit": {
+  "code": "MARIJN",
+  "locales": {
+   "en": {
+    "url": "https://www.bodyandfit.com/en-gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 72.5,
+    "after": 65.25,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "brunotti": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://www.brunotti.com/en-nl",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.brunotti.com/de-nl",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "by-nouck": {
+  "code": "BYNOUCK10",
+  "locales": {
+   "en": {
+    "url": "https://bynouck.com/en-uk",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 72.0,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "catwalk-junkie": {
+  "code": "kortio5%",
+  "locales": {
+   "en": {
+    "url": "https://catwalkjunkie.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 66.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "clay-and-glow": {
+  "code": "VERAXGLOW",
+  "locales": {
+   "en": {
+    "url": "https://clayandglow.nl/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 86.0,
+    "after": 73.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "clean-nutrition": {
+  "code": "MARLEEN",
+  "locales": {
+   "de": {
+    "url": "https://cnsupplements.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 77.7,
+    "after": 73.82,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "colorful-standard": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://colorfulstandard.com/en-gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 70.0,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://colorfulstandard.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://colorfulstandard.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "cycleur-de-luxe": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.cycleurdeluxe.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "de-sieraden-concurrent": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://desieradenconcurrent.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 74.85,
+    "after": 67.38,
+    "works": [
+     "NL",
+     "BE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "dreamydog": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://dreamydog.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 65.0,
+    "after": 58.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "dreaver": {
+  "code": "YENTL10",
+  "locales": {
+   "en": {
+    "url": "https://dreaver.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://dreaver.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "dutch-d": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.dutchdstore.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.dutchdstore.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.2,
+    "after": 71.28,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.dutchdstore.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.2,
+    "after": 71.28,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "earkings": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://earkings.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://earkings.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "finbike": {
+  "code": "Finbike6%",
+  "locales": {
+   "en": {
+    "url": "https://www.finbike.com/",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 79.9,
+    "after": 75.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.finbike.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.9,
+    "after": 75.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.finbike.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.9,
+    "after": 75.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.finbike.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.9,
+    "after": 75.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "fitjeans": {
+  "code": "KONING",
+  "locales": {
+   "en": {
+    "url": "https://www.fitjeans.com/en-gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 129.99,
+    "after": 117.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "florafy": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://florafy.eu/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 77.95,
+    "after": 70.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://florafy.eu/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 77.95,
+    "after": 70.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://florafy.eu/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 86.95,
+    "after": 78.26,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://florafy.eu/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 86.95,
+    "after": 78.26,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "flowsteam": {
+  "code": "STEAM",
+  "locales": {
+   "en": {
+    "url": "https://flowsteam.nl/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://flowsteam.nl/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://flowsteam.nl/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://flowsteam.nl/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "food-for-skin": {
+  "code": "KORTING10",
+  "locales": {
+   "en": {
+    "url": "https://www.foodforskin.care/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 54.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.foodforskin.care/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 70.0,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "geurfris": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://geurfris.eu/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 104.0,
+    "after": 93.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://geurfris.eu/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 119.9,
+    "after": 107.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "gimber": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://gimber.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 78.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://gimber.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 78.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://gimber.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 78.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://gimber.com/es-int",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 78.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "gisser-jewels": {
+  "code": "GISSER10",
+  "locales": {
+   "en": {
+    "url": "https://gisserjewels.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "gripgrab": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.gripgrab.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "hang-eleven": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://hang-eleven.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://hang-eleven.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "hans-breuker-art": {
+  "code": "KORTIO",
+  "locales": {
+   "en": {
+    "url": "https://www.hansbreuker.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 77.0,
+    "after": 73.15,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.hansbreuker.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 85.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "humanoid": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://shophumanoid.com",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 128.0,
+    "after": 115.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://shophumanoid.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 150.0,
+    "after": 135.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://shophumanoid.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 150.0,
+    "after": 135.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://shophumanoid.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 150.0,
+    "after": 135.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "huub": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://huubdesign.com",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://huubdesign.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 81.95,
+    "after": 73.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://huubdesign.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 81.95,
+    "after": 73.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://huubdesign.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 81.95,
+    "after": 73.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "iscooter": {
+  "code": "ISC5%",
+  "locales": {
+   "en": {
+    "url": "https://www.iscooterglobal.eu/en-uk",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 67.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.iscooterglobal.eu/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 67.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.iscooterglobal.eu/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 67.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.iscooterglobal.eu/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 67.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "keep-it-sneaker": {
+  "code": "KISWELCOME",
+  "locales": {
+   "en": {
+    "url": "https://www.keepitsneaker.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 146.0,
+    "after": 141.73,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.keepitsneaker.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 169.95,
+    "after": 164.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.keepitsneaker.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 169.95,
+    "after": 164.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.keepitsneaker.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 169.95,
+    "after": 164.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "kinderkleding-nl": {
+  "code": "KORTING10",
+  "locales": {
+   "en": {
+    "url": "https://kinderkleding.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 54.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://kinderkleding.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://kinderkleding.nl/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "kings-of-indigo": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://kingsofindigo.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 82.0,
+    "after": 73.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://kingsofindigo.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 95.0,
+    "after": 85.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "lakkie-gellak": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://lakkiegellak.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 80.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://lakkiegellak.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 80.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://lakkiegellak.nl/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 80.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "lashbabe": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://bylashbabe.com/en-int",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 54.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://bylashbabe.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 62.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://bylashbabe.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.95,
+    "after": 62.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "liewood": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://www.liewood.com/",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "little-z": {
+  "code": "WELKOM10",
+  "locales": {
+   "fr": {
+    "url": "https://www.littlez.be/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 64.0,
+    "after": 57.6,
+    "works": [
+     "NL",
+     "BE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "lundholm": {
+  "code": "WELCOME10",
+  "locales": {
+   "fr": {
+    "url": "https://lundholmstore.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "malelions": {
+  "code": "ACTIESNL10",
+  "locales": {
+   "en": {
+    "url": "https://malelions.com/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "missoma": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.missoma.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 195.0,
+    "after": 175.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "moodstreet": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://moodstreet.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 54.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://moodstreet.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://moodstreet.nl/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "mvolo": {
+  "code": "KORTIO5",
+  "locales": {
+   "en": {
+    "url": "https://mvolo.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 60.0,
+    "after": 57.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://mvolo.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 66.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://mvolo.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.99,
+    "after": 66.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "nae-vegan-shoes": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://nae-vegan.com/en-uk",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://nae-vegan.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 95.0,
+    "after": 85.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://nae-vegan.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 95.0,
+    "after": 85.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://nae-vegan.com/es-es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 95.0,
+    "after": 85.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "ninepine": {
+  "code": "NINEPINE10",
+  "locales": {
+   "en": {
+    "url": "https://www.ninepine.nl/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.0,
+    "after": 62.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.ninepine.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "no-limit": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://nolimithair.nl/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.0,
+    "after": 62.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://nolimithair.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 66.12,
+    "after": 59.51,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "nukus": {
+  "code": "KORTING10",
+  "locales": {
+   "en": {
+    "url": "https://nukus.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 99.9,
+    "after": 89.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://nukus.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 99.9,
+    "after": 89.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "otterbox": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://www.otterbox.eu/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 71.99,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.otterbox.eu/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.otterbox.eu/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "pink-gellac": {
+  "code": "ROSALIE10",
+  "locales": {
+   "en": {
+    "url": "https://pinkgellac.com/en-int",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 80.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "pinned-by-k": {
+  "code": "WELKOM15",
+  "locales": {
+   "en": {
+    "url": "https://pinnedbyk.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 68.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://pinnedbyk.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 68.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "powercure": {
+  "code": "KORTIO5",
+  "locales": {
+   "en": {
+    "url": "https://powercure.shop/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 102.0,
+    "after": 96.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://powercure.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 118.0,
+    "after": 112.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "proglow": {
+  "code": "PROGLOW10",
+  "locales": {
+   "de": {
+    "url": "https://proglow.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.97,
+    "after": 80.98,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "safe-court-kitchen": {
+  "code": "ELISA15",
+  "locales": {
+   "en": {
+    "url": "https://safecourtkitchen.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 66.95,
+    "after": 56.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "sansbeaute": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://sansbeaute.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 67.0,
+    "after": 60.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://sansbeaute.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 77.99,
+    "after": 70.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://sansbeaute.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 77.99,
+    "after": 70.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "shop-at-lot": {
+  "code": "marlon15",
+  "locales": {
+   "en": {
+    "url": "https://runwaytakeover.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 76.19,
+    "after": 64.77,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://runwaytakeover.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 73.71,
+    "after": 62.66,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://runwaytakeover.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 74.95,
+    "after": 63.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "skiny": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.skiny.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 44.99,
+    "after": 40.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.skiny.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 44.99,
+    "after": 40.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "snuggs": {
+  "code": "SNUGGS10",
+  "locales": {
+   "en": {
+    "url": "https://snuggs.com/",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 44.0,
+    "after": 34.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "sophie-stone": {
+  "code": "KORTING10",
+  "locales": {
+   "en": {
+    "url": "https://sophiestone.nl/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 69.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://sophiestone.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 69.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "soulland": {
+  "code": "SOULLAND10",
+  "locales": {
+   "en": {
+    "url": "https://soulland.com/en-gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 71.0,
+    "after": 63.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "svensson": {
+  "code": "WELKOM20",
+  "locales": {
+   "en": {
+    "url": "https://svensson.eu/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 79.8,
+    "after": 63.84,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://svensson.eu/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.8,
+    "after": 63.84,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://svensson.eu/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.8,
+    "after": 63.84,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "teveo": {
+  "code": "TEVEO10",
+  "locales": {
+   "en": {
+    "url": "https://teveo.com/en-nl",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 69.99,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "undiemeister": {
+  "code": "UMBF10P",
+  "locales": {
+   "en": {
+    "url": "https://undiemeister.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 209.99,
+    "after": 189.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://undiemeister.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 209.99,
+    "after": 189.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://undiemeister.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 209.99,
+    "after": 189.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://undiemeister.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 209.99,
+    "after": 189.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "vivid-green": {
+  "code": "KORTIO20",
+  "locales": {
+   "de": {
+    "url": "https://www.vividgreen.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 64.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.vividgreen.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 64.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "women-s-best": {
+  "code": "GAINSBYBRAINS",
+  "locales": {
+   "en": {
+    "url": "https://uk.womensbest.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 64.9,
+    "after": 58.41,
+    "works": [
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://de.womensbest.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 69.9,
+    "after": 62.91,
+    "works": [
+     "DE"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://fr.womensbest.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 69.9,
+    "after": 62.91,
+    "works": [
+     "NL",
+     "BE",
+     "FR"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://eu.womensbest.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 69.9,
+    "after": 62.91,
+    "works": [
+     "NL",
+     "BE",
+     "AT",
+     "ES"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "wonderjeans": {
+  "code": "WELKOM10PU",
+  "locales": {
+   "en": {
+    "url": "https://wonderjeans.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "yo-gaya": {
+  "code": "stayactive10",
+  "locales": {
+   "en": {
+    "url": "https://www.yo-gaya.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "de": {
+    "url": "https://www.yo-gaya.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "fr": {
+    "url": "https://www.yo-gaya.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.yo-gaya.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ },
+ "youngla": {
+  "code": "NOLAN",
+  "locales": {
+   "en": {
+    "url": "https://www.youngla.com/",
+    "country": "GB",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 64.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   },
+   "es": {
+    "url": "https://www.youngla.com/es",
+    "country": "ES",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 64.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-24"
+   }
+  }
+ }
+}

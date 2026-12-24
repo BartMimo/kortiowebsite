@@ -11,6 +11,8 @@ export { serializeJSON } from "./lib/seo";
 export { slugify } from "./lib/slug";
 export { relatedBrands } from "./lib/brand-seo";
 export { categoryPages } from "./lib/categories";
+export { intlCategorySlugs, intlLocales, paths } from "./lib/intl/locales";
+export { inMarket, relatedInMarket } from "./lib/intl/markets";
 
 export async function getPublicCatalog(): Promise<Catalog> {
   const catalog = await loadCatalog();
@@ -35,8 +37,11 @@ export function render(url: string, catalog: Catalog | null) {
       stream.abort();
       reject(new Error("Prerender timed out."));
     }, 15000);
-    output.on("data", (chunk) => {
-      html += chunk.toString();
+    // Tekens als é en € mogen niet halverwege worden geknipt, en React 18 vult zijn buffer rond zulke tekens
+    // soms met nultekens. Die horen niet in HTML.
+    output.setEncoding("utf8");
+    output.on("data", (chunk: string) => {
+      html += chunk.replaceAll("\0", "");
     });
     output.on("error", reject);
     output.on("end", () => {

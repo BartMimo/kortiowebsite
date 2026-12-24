@@ -1,6 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { brandAlternates } from "../lib/intl/locales";
+import marketLocales from "../lib/market-locales.json";
 import { SEO } from "../components/SEO";
 import { BrandCard } from "../components/BrandCard";
 import { AppStoreButton, PlayStoreButton } from "../components/ui/AppStoreButton";
@@ -31,6 +33,11 @@ export default function MerkLink() {
   // Merk staat nog in Kortio, maar de tijdelijke code is verlopen: pagina blijft, zonder code.
   const expired = brand ? !isCurrentBrand(brand) : false;
   const key = brand ? slugify(brand.name) : "";
+  // Alleen merken waarvan de code ook in dat land is getest hebben een pagina in een andere taal.
+  const alternates =
+    brand && !expired
+      ? brandAlternates(key, (marketLocales as Record<string, string>)[key])
+      : undefined;
   const alias = brand ? brandAlias(key) : null;
   const searchName = brand ? nameWithAlias(brand.name, key) : "";
   const content = brand ? brandContent[key] : undefined;
@@ -133,6 +140,7 @@ export default function MerkLink() {
         }
         // Zonder (geladen) merk geen canonical en noindex: de terugvalpagina voor nieuwe merken en
         // codes die niet meer actief zijn horen niet in Google.
+        alternates={alternates}
         canonical={brand ? `/m/${key}` : undefined}
         noindex={!brand}
         brandSuffix={false}
@@ -153,7 +161,7 @@ export default function MerkLink() {
             : undefined
         }
       />
-      <Navbar />
+      <Navbar alternates={alternates} />
       <div className="merk-bg">
       <main id="main-content" tabIndex={-1} className="merk-main">
         {loading && <p role="status">Een momentje…</p>}
@@ -412,7 +420,7 @@ export default function MerkLink() {
         </section>
       </main>
       </div>
-      <Footer />
+      <Footer alternates={alternates} />
     </>
   );
 }

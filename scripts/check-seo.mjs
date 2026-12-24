@@ -151,6 +151,64 @@ for (const { dir, file } of dynamicPages) {
   const snapshot = page.match(/<script id="kortio-catalog"[^>]*>(.*?)<\/script>/s)?.[1];
   if (dir === "m") assert(!snapshot || snapshot.length < 25000, `${path}: small snapshot`);
 }
+// Andere talen: zelfde basiseisen, plus hreflang die in beide richtingen klopt.
+const htmlFiles = async (dir) =>
+  (await readdir(dir, { recursive: true })).filter((f) => f.endsWith(".html")).map((f) => `${dir}/${f}`);
+const alternatesOf = (html) =>
+  Object.fromEntries(
+    [...html.matchAll(/<link[^>]+rel="alternate"[^>]+hrefLang="([^"]+)"[^>]+href="https:\/\/www\.kortio\.app([^"]*)"/gi)].map(
+      (m) => [m[1], m[2]],
+    ),
+  );
+const indexed = new Map(); // pad -> hreflang-set
+for (const file of await htmlFiles("dist")) {
+  const html = await readFile(file, "utf8");
+  assert(!/[\0\ufffd]/.test(html), `${file}: no broken characters`);
+  if (/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html)) continue;
+  const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="https:\/\/www\.kortio\.app([^"]*)"/)?.[1];
+  if (canonical) indexed.set(canonical, alternatesOf(html));
+}
+const dutchWords = /\b(kortingscode|korting|webshop opent|getest op|merken)\b/i;
+let intlPages = 0;
+for (const lang of ["en", "de", "fr", "es"]) {
+  for (const file of [`dist/${lang}.html`, ...(await htmlFiles(`dist/${lang}`))]) {
+    const html = await readFile(file, "utf8");
+    const path = file.replace(/^dist/, "").replace(/\.html$/, "");
+    assert(html.includes(`<html lang="${lang}"`), `${path}: html lang`);
+    if (!path.endsWith("/brand-fallback"))
+      assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${path}: one H1`);
+    if (path.endsWith("/brand-fallback") || path === `/${lang}/privacy` || /datenschutz|confidentialite|privacidad/.test(path)) {
+      assert(!indexed.has(path), `${path}: noindex`);
+      continue;
+    }
+    intlPages += 1;
+    assert(indexed.has(path), `${path}: indexable with own canonical`);
+    assert(sitemap.includes(`<loc>https://www.kortio.app${path}</loc>`), `${path}: in sitemap`);
+    const title = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1].replace(/&[a-z#0-9]+;/g, "&");
+    assert(title && title.length <= 66, `${path}: short title (${title})`);
+    assert(!titles.has(title), `${path}: unique title (${title})`);
+    titles.add(title);
+    const description = html.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1].replace(/&[a-z#0-9]+;/g, "&");
+    assert(description && description.length <= 170, `${path}: short description (${description?.length})`);
+    assert(Object.keys(indexed.get(path)).length >= 3, `${path}: hreflang`);
+    // Geen achtergebleven Nederlands: zichtbare tekst zonder merknamen en taalmenu.
+    const visible = html
+      .slice(html.indexOf('<div id="root">'))
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<code>[\s\S]*?<\/code>/g, "")
+      .replace(/<[^>]+>/g, " ");
+    const left = visible.match(dutchWords);
+    assert(!left, `${path}: Dutch text left ("${left?.[0]}")`);
+  }
+}
+for (const [path, set] of indexed) {
+  if (!Object.keys(set).length) continue;
+  assert(Object.values(set).includes(path), `${path}: hreflang includes itself`);
+  for (const [l, target] of Object.entries(set)) {
+    assert(indexed.has(target), `${path}: hreflang ${l} points to an indexable page (${target})`);
+    assert(Object.values(indexed.get(target)).includes(path), `${target}: hreflang links back to ${path}`);
+  }
+}
 // Interne links: de homepage linkt naar elke merkpagina die hij toont.
 const home = await readFile("dist/index.html", "utf8");
 const homeCards = (home.match(/<article class="brand-card[" ]/g) ?? []).length;
@@ -172,5 +230,5 @@ assert(
   ),
 );
 console.log(
-  `SEO artifact checks passed for ${routes.length} pages and ${dynamicPages.length} brand/category pages: HTML, metadata, schema, catalog, internal links, sitemap and hosting routes.`,
+  `SEO artifact checks passed for ${routes.length} pages and ${dynamicPages.length} brand/category pages and ${intlPages} pages in other languages: HTML, metadata, schema, catalog, internal links, sitemap and hosting routes.`,
 );

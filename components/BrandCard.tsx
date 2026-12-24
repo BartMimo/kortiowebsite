@@ -8,6 +8,8 @@ import { slugify } from "../lib/slug";
 import { offerKind, offerText } from "../lib/brand-seo";
 import { brandImages } from "../lib/brand-images";
 import { brandLogoDomain, faviconURL } from "../lib/brand-logos";
+import { useChrome, useLocale } from "./LocaleContext";
+import { appAvailable, intlTag } from "../lib/intl/locales";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
 // href: link naar de merkpagina (overzicht en categoriepagina's). Op de merkpagina zelf niet.
 // headingLevel: h2 op de merkpagina (direct onder de h1), anders h3 onder de h2 van het overzicht.
@@ -20,6 +22,7 @@ export function BrandCard({
   headingLevel: Heading = "h3",
   variant = "grid",
   facts = [],
+  categoryLabel,
 }: {
   brand: Brand;
   href?: string;
@@ -27,7 +30,10 @@ export function BrandCard({
   headingLevel?: "h2" | "h3";
   variant?: "grid" | "hero";
   facts?: string[];
+  categoryLabel?: string;
 }) {
+  const locale = useLocale();
+  const t = useChrome().card;
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -64,7 +70,10 @@ export function BrandCard({
   }
   // Affiliate-links krijgen de merk-slug als sub-id mee (zie withClickRef).
   const kind = offerKind(brand.code);
-  const website = withClickRef(safeWebURL(brand.website_url), slugify(brand.name));
+  const website = withClickRef(
+    safeWebURL(brand.website_url),
+    slugify(brand.name) + (locale === "nl" ? "" : `-${locale}`),
+  );
   const source = safeWebURL(brand.url_image);
   let fingerprint = 5381;
   for (const character of imageKey(brand.url_image))
@@ -118,7 +127,7 @@ export function BrandCard({
       window.open(website, "_blank", "noopener");
       track("shop", brand.id);
     }
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (appAvailable[locale] && window.matchMedia("(pointer: coarse)").matches) {
       const ua = navigator.userAgent;
       if (/iPhone|iPad|iPod/i.test(ua)) setAppLink(APP_STORE_URL);
       else if (/Android/i.test(ua)) setAppLink(PLAY_STORE_URL);
@@ -130,7 +139,7 @@ export function BrandCard({
   }
   const until =
     brand.is_temporary && brand.valid_until
-      ? new Intl.DateTimeFormat("nl-NL", {
+      ? new Intl.DateTimeFormat(intlTag[locale], {
           day: "numeric",
           month: "short",
           year: "numeric",
@@ -139,19 +148,18 @@ export function BrandCard({
       : null;
   const hero = variant === "hero";
   // "€25 Korting" -> "€25 korting"; eigennamen en de merknaam blijven staan.
-  const offer = offerText(brand.discount_text, [brand.name]);
+  // Anderstalige pagina's geven een al vertaalde korting mee.
+  const offer =
+    locale === "nl" ? offerText(brand.discount_text, [brand.name]) : (brand.discount_text ?? "");
   // Lange aanbiedingen ("15% extra korting op geselecteerde ASICS") krijgen een kleiner lettertype.
   const longOffer = offer.length > 22;
   // Op de bon zegt de knop wat er gebeurt; bij een lange merknaam past dat niet op één regel.
   // Bij een nieuwsbrief- of studentenkorting is er geen code om te tonen.
-  const what = kind === "code" ? "code" : "korting";
   const revealLabel = !hero
-    ? `Toon ${what}`
+    ? t.showShort[kind]
     : !website
-      ? `Toon de ${what}`
-      : brand.name.length <= 14
-        ? `Toon ${what} en open ${brand.name}`
-        : `Toon ${what} en open de webshop`;
+      ? t.show[kind]
+      : t.showAndOpen(kind, brand.name.length <= 14 ? brand.name : null);
   return (
     <article
       className={`brand-card${brand.is_featured ? " is-featured" : ""}${hero ? " is-hero" : ""}`}
@@ -178,20 +186,20 @@ export function BrandCard({
             {href ? <Link to={href}>{brand.name}</Link> : brand.name}
           </Heading>
           {brand.category_name && (
-            <span className="category-badge">{brand.category_name}</span>
+            <span className="category-badge">{categoryLabel ?? brand.category_name}</span>
           )}
         </div>
       </div>
       {brand.is_featured && (
         <span className="featured-badge">
           <Star size={10} aria-hidden="true" />
-          Uitgelicht
+          {t.featured}
         </span>
       )}
       <p className={`brand-offer${longOffer ? " is-long" : ""}`}>
-        {offer || "Bekijk het aanbod bij dit merk."}
+        {offer || t.noOffer}
       </p>
-      {until && <p className="brand-validity">Geldig t/m {until}</p>}
+      {until && <p className="brand-validity">{t.until(until)}</p>}
       {facts.length > 0 && (
         <ul className="brand-facts">
           {facts.map((fact) => (
@@ -214,8 +222,8 @@ export function BrandCard({
             aria-hidden={!revealed}
             aria-label={
               copied
-                ? `Code voor ${brand.name} gekopieerd; kopieer opnieuw`
-                : `Kopieer kortingscode ${brand.code} voor ${brand.name}`
+                ? t.copiedAria(brand.name)
+                : t.copyAria(brand.code, brand.name)
             }
           >
             <code>{brand.code}</code>
@@ -223,9 +231,7 @@ export function BrandCard({
           </button>
           ) : (
             <div className="coupon-button is-text" aria-hidden={!revealed}>
-              <code>
-                {kind === "newsletter" ? "Schrijf je in bij de nieuwsbrief" : "Via UNiDAYS"}
-              </code>
+              <code>{kind === "newsletter" ? t.newsletter : t.student}</code>
             </div>
           )}
           {!revealed && (
@@ -233,7 +239,7 @@ export function BrandCard({
               type="button"
               className={`coupon-cover ${tearing ? "tearing" : ""}`}
               onClick={reveal}
-              aria-label={`Toon ${kind === "code" ? "kortingscode" : "korting"} voor ${brand.name}`}
+              aria-label={t.coverAria(kind, brand.name)}
             >
               {(["left", "right"] as const).map((side) => (
                 <span key={side} className={`tear tear-${side}`} aria-hidden="true">
@@ -247,25 +253,17 @@ export function BrandCard({
           )}
         </div>
       ) : (
-        <p className="copy-note">Voor dit aanbod is geen code beschikbaar.</p>
+        <p className="copy-note">{t.noCode}</p>
       )}
       {hero && brand.code && !revealed && website && (
         <p className="reveal-explainer">
-          {kind === "newsletter"
-            ? "Je krijgt de korting na inschrijving. De webshop opent in een nieuw tabblad."
-            : kind === "student"
-              ? "Alleen voor studenten. De webshop opent in een nieuw tabblad."
-              : "De code wordt gekopieerd. De webshop opent in een nieuw tabblad."}
+          {t.explainer[kind]}
         </p>
       )}
       {revealed && brand.code && (
         <p className="reveal-hint">
           <Check aria-hidden="true" />
-          {kind === "newsletter"
-            ? "Schrijf je in op de site van de webshop. Je krijgt de korting per mail."
-            : kind === "student"
-              ? "Meld je aan bij UNiDAYS en haal daar je persoonlijke code op."
-              : "Plak de code bij het afrekenen in de webshop."}
+          {t.hint[kind]}
         </p>
       )}
       <div className="brand-card-bottom">
@@ -275,9 +273,9 @@ export function BrandCard({
             target="_blank"
             rel="sponsored noopener noreferrer"
             onClick={() => track("shop", brand.id)}
-            aria-label={`Open de webshop van ${brand.name} in een nieuw tabblad`}
+            aria-label={t.toShopAria(brand.name)}
           >
-            Naar de webshop
+            {t.toShop}
             <ExternalLink aria-hidden="true" />
           </a>
         ) : (
@@ -285,10 +283,10 @@ export function BrandCard({
         )}
         <span className="copy-note" role="status">
           {copied
-            ? "Code gekopieerd"
+            ? t.copied
             : brand.code && kind === "code"
               ? revealed
-                ? "Tik om te kopiëren"
+                ? t.tapToCopy
                 : ""
               : ""}
         </span>
@@ -297,19 +295,19 @@ export function BrandCard({
         <div className="code-feedback">
           {verdict === null ? (
             <>
-              <span>{kind === "code" ? "Werkte de code?" : "Kreeg je de korting?"}</span>
+              <span>{t.worked[kind]}</span>
               <button type="button" onClick={() => answer("works")}>
-                Ja
+                {t.yes}
               </button>
               <button type="button" onClick={() => answer("fails")}>
-                Nee
+                {t.no}
               </button>
             </>
           ) : (
             <p role="status">
               {verdict === "works"
-                ? "Fijn, bedankt voor het melden."
-                : "Bedankt voor het melden. We kijken het na."}
+                ? t.thanksWorks
+                : t.thanksFails}
             </p>
           )}
         </div>
@@ -326,8 +324,7 @@ export function BrandCard({
       )}
       {failed && (
         <p className="copy-error" role="alert">
-          Kopiëren lukt niet. Selecteer de code hierboven en kopieer deze
-          handmatig.
+          {t.copyFailed}
         </p>
       )}
     </article>

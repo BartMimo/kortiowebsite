@@ -3220,3 +3220,92 @@ img {
   white-space: normal;
   color: var(--muted);
 }
+
+/* Taalkeuze: menu in de kop (computer), rij links in het mobiele menu en de voettekst. */
+.lang-menu {
+  position: relative;
+}
+.lang-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.lang-menu summary::-webkit-details-marker {
+  display: none;
+}
+.lang-menu summary svg {
+  width: 17px;
+  height: 17px;
+}
+.lang-menu ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 160px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #dfe5ee;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(20, 35, 70, 0.12);
+}
+.lang-menu li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.lang-menu li a:hover {
+  background: #f1f5fd;
+}
+.lang-menu [aria-current],
+.lang-row [aria-current] {
+  font-weight: 700;
+}
+.lang-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.lang-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+.lang-row a:hover {
+  text-decoration: underline;
+}
+.footer .lang-row {
+  padding-bottom: 14px;
+}
+.test-result {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.test-result dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.test-result dd {
+  margin-top: 2px;
+  font-family: var(--heading);
+  font-size: clamp(18px, 4.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+@media (max-width: 800px) {
+  .header-inner > .lang-menu {
+    display: none;
+  }
+}

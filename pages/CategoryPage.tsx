@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { categoryAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { BrandCard } from "../components/BrandCard";
 import { CTA } from "../components/CTA";
@@ -97,6 +98,7 @@ export default function CategoryPage() {
       <SEO
         title={title}
         description={description}
+        alternates={categoryAlternates(page.dbName)}
         canonical={`/kortingscodes/${page.slug}`}
         pageType="CollectionPage"
         // Zonder merken (categorie tijdelijk leeg) hoort de pagina niet in Google.
@@ -104,7 +106,7 @@ export default function CategoryPage() {
         schema={schema}
         breadcrumbs={[{ name: `Kortingscodes ${page.label.toLowerCase()}` }]}
       />
-      <Navbar />
+      <Navbar alternates={categoryAlternates(page.dbName)} />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro catalog-intro">
           <div className="site-container">
@@ -190,7 +192,7 @@ export default function CategoryPage() {
         <CategoryLinks current={page.slug} />
         <CTA />
       </main>
-      <Footer />
+      <Footer alternates={categoryAlternates(page.dbName)} />
     </>
   );
 }

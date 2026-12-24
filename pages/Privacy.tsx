@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 const sections = [
   "Gegevens die we verwerken",
@@ -20,7 +21,7 @@ export default function Privacy() {
         canonical="/privacy"
         noindex
       />
-      <Navbar />
+      <Navbar alternates={pageAlternates("privacy")} />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro">
           <div className="site-container">
@@ -166,7 +167,7 @@ export default function Privacy() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer alternates={pageAlternates("privacy")} />
     </>
   );
 }

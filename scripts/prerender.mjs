@@ -11,6 +11,11 @@ const {
   slugify,
   relatedBrands,
   categoryPages,
+  intlCategorySlugs,
+  intlLocales,
+  paths,
+  inMarket,
+  relatedInMarket,
 } = await import("../.prerender/entry-server.js");
 const SITE = "https://www.kortio.app";
 const template = await readFile("dist/index.html", "utf8");
@@ -39,9 +44,9 @@ function track(path, html, head, indexable) {
   if (indexable) sitemapEntries.push({ path, lastmod });
 }
 
-function page(html, head, snapshot) {
+function page(html, head, snapshot, lang = "nl") {
   return template
-    .replace('<html lang="nl">', `<html lang="nl" data-rendered-date="${date}">`)
+    .replace('<html lang="nl">', `<html lang="${lang}" data-rendered-date="${date}">`)
     .replace("<!--seo-head-->", head)
     .replace(
       '<div id="root"></div>',
@@ -103,6 +108,38 @@ for (const category of categoryPages) {
   categoryPaths.push(path);
 }
 
+// Andere talen: /en, /de, /fr en /es. Alleen merken waarvan de code in dat land is getest (lib/markets.json).
+let intlCount = 0;
+for (const lang of intlLocales) {
+  const p = paths[lang];
+  await mkdir(`dist${p.brand}`, { recursive: true });
+  await mkdir(`dist${p.category}`, { recursive: true });
+  const market = catalog.brands.filter((b) => inMarket(b, lang));
+  const write = async (path, brands, indexable) => {
+    const snapshot = brands ? { brands, categories: catalog.categories } : null;
+    const { html, head } = await render(path, snapshot);
+    await writeFile(`dist${path}.html`, page(html, head, snapshot, lang));
+    if (indexable) track(path, html, head, true);
+    intlCount += 1;
+  };
+  await write(p.home, market, true);
+  await write(p.guide, null, true);
+  await write(p.about, null, true);
+  await write(p.privacy, null, false);
+  for (const [dbName, slugs] of Object.entries(intlCategorySlugs)) {
+    if (!slugs[lang]) continue;
+    const brands = market.filter((b) => b.category_name === dbName);
+    await write(`${p.category}/${slugs[lang]}`, brands, brands.length > 0);
+  }
+  for (const brand of market) {
+    const related = new Set(relatedInMarket(brand, market, lang).map((b) => b.id));
+    await write(`${p.brand}/${slugify(brand.name)}`, [brand, ...market.filter((b) => related.has(b.id))], true);
+  }
+  // Merk (nog) niet beschikbaar in deze taal: terugvalpagina met noindex.
+  const gone = await render(`${p.brand}/x`, null);
+  await writeFile(`dist/${lang}/brand-fallback.html`, page(gone.html, gone.head, null, lang));
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
   .map((e) => `  <url><loc>${SITE}${e.path}</loc><lastmod>${e.lastmod}</lastmod></url>`)
   .join("\n")}\n</urlset>\n`;
@@ -111,5 +148,5 @@ await writeFile("dist/seo-state.json", JSON.stringify({ built: date, pages: stat
 await rm(".prerender", { recursive: true, force: true });
 const changed = sitemapEntries.filter((e) => e.lastmod === date).length;
 console.log(
-  `Prerendered ${routes.length} pages, ${brandPaths.length} brand pages and ${categoryPaths.length} category pages with ${catalog.brands.length} current public brands. Sitemap: ${sitemapEntries.length} URLs, ${changed} changed today.`,
+  `Prerendered ${routes.length} pages, ${brandPaths.length} brand pages and ${categoryPaths.length} category pages with ${catalog.brands.length} current public brands. ${intlCount} pages in other languages. Sitemap: ${sitemapEntries.length} URLs, ${changed} changed today.`,
 );

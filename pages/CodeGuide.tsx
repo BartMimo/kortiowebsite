@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { CTA } from "../components/CTA";
 
@@ -17,9 +18,10 @@ export default function CodeGuide() {
       <SEO
         title="Kortingscode gebruiken? Zo werkt het — Kortio"
         description="Leer hoe je een kortingscode vindt, kopieert en gebruikt bij het afrekenen. Bekijk de voorwaarden en wat je kunt doen als je code niet werkt."
+        alternates={pageAlternates("guide")}
         canonical="/kortingscode-gebruiken"
       />
-      <Navbar />
+      <Navbar alternates={pageAlternates("guide")} />
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro">
           <div className="site-container">
@@ -164,7 +166,7 @@ export default function CodeGuide() {
         </section>
         <CTA />
       </main>
-      <Footer />
+      <Footer alternates={pageAlternates("guide")} />
     </>
   );
 }
