@@ -4,6 +4,7 @@ import {
   brandDescription,
   brandTitle,
   mentionsFreeShipping,
+  offerKind,
   offerText,
   relatedBrands,
   titlePeriod,
@@ -29,6 +30,16 @@ const brand = (over: Record<string, unknown> = {}) =>
     category_name: "Mode",
     ...over,
   }) as any;
+
+test("newsletter and student offers are not treated as a code", () => {
+  assert.equal(offerKind("WELKOM10"), "code");
+  assert.equal(offerKind("Schrijf je in bij de nieuwsbrief"), "newsletter");
+  assert.equal(offerKind("VIA UNIDAYS"), "student");
+  assert.equal(offerKind("UNIDAYS_NL26"), "code");
+  const text = brandDescription(brand({ code: "Schrijf je in bij de nieuwsbrief" }), undefined, now);
+  assert.match(text, /nieuwsbrief/);
+  assert.doesNotMatch(text, /gekopieerd/);
+});
 
 test("offer text keeps capitals that matter and lowercases the rest", () => {
   assert.equal(offerText("20% Korting (PLUS-members)"), "20% korting (PLUS-members)");

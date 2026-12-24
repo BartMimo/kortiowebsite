@@ -15,6 +15,7 @@ import {
   dateNL,
   expiredTitle,
   mentionsFreeShipping,
+  offerKind,
   offerText,
   relatedBrands,
 } from "../lib/brand-seo";
@@ -34,6 +35,7 @@ export default function MerkLink() {
   const searchName = brand ? nameWithAlias(brand.name, key) : "";
   const content = brand ? brandContent[key] : undefined;
   const offer = brand ? offerText(brand.discount_text, [brand.name, alias]) : "";
+  const kind = offerKind(brand?.code);
   const related = brand ? relatedBrands(brand, brands) : [];
   const verified = brand?.last_verified_at ? dateNL(brand.last_verified_at) : null;
   const until = brand?.is_temporary && brand.valid_until ? dateNL(brand.valid_until) : null;
@@ -57,25 +59,31 @@ export default function MerkLink() {
       ? "Gratis verzending"
       : null,
     returnDays ? `Retour binnen ${returnDays} dagen` : null,
-    brand?.last_verified_at ? `Getest op ${dateNL(brand.last_verified_at, false)}` : null,
+    brand?.last_verified_at ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(brand.last_verified_at, false)}` : null,
   ].filter((fact): fact is string => !!fact);
 
   const faq = brand
     ? [
         {
           q: `Werkt de ${alias ?? brand.name} kortingscode nog?`,
-          a: verified
+          a: kind !== "code"
+            ? `${brand.name} geeft nu ${kind === "newsletter" ? "korting als je je inschrijft voor de nieuwsbrief" : "studentenkorting via UNiDAYS"}${offer ? `: ${offer}` : ""}.${verified ? ` We hebben dit aanbod op ${verified} gecontroleerd.` : ""} Een losse kortingscode hebben we nu niet.`
+            : verified
             ? `We hebben deze code op ${verified} voor het laatst getest bij ${brand.name}.${until ? ` Hij is geldig tot en met ${until}.` : ""} Werkt hij bij jou niet, controleer dan of je aan de voorwaarden voldoet, zoals een minimum bestelbedrag.`
             : `Deze code staat actief in Kortio.${until ? ` Hij is geldig tot en met ${until}.` : ""} Werkt hij bij jou niet, controleer dan de voorwaarden in de webshop, zoals een minimum bestelbedrag of uitgesloten artikelen.`,
         },
         {
           q: `Hoe gebruik ik de ${brand.name} actiecode?`,
-          a: `Tik op de code om hem te tonen; hij wordt dan meteen gekopieerd en de webshop van ${brand.name} opent in een nieuw tabblad. Leg daar je producten in je winkelwagen en plak de code bij het afrekenen in het veld voor de kortingscode, actiecode of promocode.`,
+          a: kind === "newsletter"
+            ? `Schrijf je op de site van ${brand.name} in voor de nieuwsbrief. Je krijgt de korting per mail en gebruikt die bij het afrekenen. Kijk ook in je map met ongewenste mail.`
+            : kind === "student"
+            ? `Meld je met je studentenaccount aan bij UNiDAYS en haal daar je persoonlijke code voor ${brand.name} op. Vul die in bij het afrekenen.`
+            : `Tik op de code om hem te tonen; hij wordt dan meteen gekopieerd en de webshop van ${brand.name} opent in een nieuw tabblad. Leg daar je producten in je winkelwagen en plak de code bij het afrekenen in het veld voor de kortingscode, actiecode of promocode.`,
         },
         {
           q: `Hoeveel korting geeft de ${brand.name} code?`,
           a: offer
-            ? `Met deze code krijg je ${offer} bij ${brand.name}. De precieze voorwaarden zie je in de winkelwagen van de webshop.`
+            ? `${kind === "newsletter" ? "Met je inschrijving voor de nieuwsbrief" : kind === "student" ? "Als student" : "Met deze code"} krijg je ${offer} bij ${brand.name}. De precieze voorwaarden zie je in de winkelwagen van de webshop.`
             : `De korting en voorwaarden zie je in de winkelwagen van ${brand.name} nadat je de code hebt ingevuld.`,
         },
         ...(content?.shipping && mentionsFreeShipping(content.shipping.text)
@@ -208,7 +216,7 @@ export default function MerkLink() {
               <>
                 <p className="mb-4 text-sm" style={{ color: "var(--muted)" }}>
                   {offer ? `${brand.discount_text} bij ${brand.name}` : `Actuele code voor ${brand.name}`}
-                  {verified ? ` · getest op ${verified}` : ""}
+                  {verified ? ` · ${kind === "code" ? "getest" : "gecontroleerd"} op ${verified}` : ""}
                   {until ? ` · geldig t/m ${until}` : ""}
                 </p>
                 {/* De bon staat direct onder de kop: de bezoeker komt voor de code, niet voor de tekst. */}
@@ -225,15 +233,35 @@ export default function MerkLink() {
                 </p>
                 {/* Mensen zoeken ook op "<merk> code", "korting" en "actiecode" (Search Console nov 2026). */}
                 <p className="mt-6">
-                  Op zoek naar korting bij {brand.name}? Met deze {brand.name} code (ook wel
-                  actiecode of promocode genoemd){" "}
+                  Op zoek naar korting bij {brand.name}? {kind === "newsletter"
+                    ? "Met een inschrijving voor de nieuwsbrief"
+                    : kind === "student"
+                      ? "Als student"
+                      : `Met deze ${brand.name} code (ook wel actiecode of promocode genoemd)`}{" "}
                   {offer ? `krijg je ${offer}.` : "bespaar je bij het afrekenen."}
                 </p>
 
                 <section className="mt-10">
                   <h2 className="mb-3 text-xl font-semibold">
-                    Zo gebruik je de {brand.name} kortingscode of actiecode
+                    {kind === "code"
+                      ? `Zo gebruik je de ${brand.name} kortingscode of actiecode`
+                      : `Zo krijg je de korting van ${brand.name}`}
                   </h2>
+                  {kind !== "code" ? (
+                    <ol className="merk-steps">
+                      <li>Tik hierboven op de korting. De webshop opent in een nieuw tabblad.</li>
+                      <li>
+                        {kind === "newsletter"
+                          ? "Schrijf je daar in voor de nieuwsbrief. Dat kan vaak onderaan de pagina of in een pop-up."
+                          : "Meld je met je studentenaccount aan bij UNiDAYS en haal je persoonlijke code op."}
+                      </li>
+                      <li>
+                        {kind === "newsletter"
+                          ? "Je krijgt de korting per mail. Gebruik die bij het afrekenen."
+                          : "Vul de code in bij het afrekenen."}
+                      </li>
+                    </ol>
+                  ) : (
                   <ol className="merk-steps">
                     <li>
                       Tik hierboven op de code. Hij verschijnt, staat meteen op je klembord en de
@@ -245,6 +273,8 @@ export default function MerkLink() {
                       of de korting wordt verrekend.
                     </li>
                   </ol>
+                  )}
+                  {kind === "code" && (
                   <p className="mt-3 text-sm">
                     Webshops geven dat veld verschillende namen, zoals kortingscode, actiecode,
                     promotiecode, kortingsbon of voucher; het is steeds hetzelfde veld. Meer uitleg:{" "}
@@ -253,6 +283,7 @@ export default function MerkLink() {
                     </Link>
                     .
                   </p>
+                  )}
                 </section>
               </>
             )}

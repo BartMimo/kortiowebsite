@@ -5,7 +5,7 @@ import { track } from "../lib/track";
 import { Brand, safeWebURL, withClickRef } from "../lib/catalog";
 import { imageKey } from "../lib/brand-utils";
 import { slugify } from "../lib/slug";
-import { offerText } from "../lib/brand-seo";
+import { offerKind, offerText } from "../lib/brand-seo";
 import { brandImages } from "../lib/brand-images";
 import { brandLogoDomain, faviconURL } from "../lib/brand-logos";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
@@ -63,6 +63,7 @@ export function BrandCard({
     } catch {}
   }
   // Affiliate-links krijgen de merk-slug als sub-id mee (zie withClickRef).
+  const kind = offerKind(brand.code);
   const website = withClickRef(safeWebURL(brand.website_url), slugify(brand.name));
   const source = safeWebURL(brand.url_image);
   let fingerprint = 5381;
@@ -109,7 +110,7 @@ export function BrandCard({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTearing(true);
     // Onthullen kopieert meteen: de klik is een gebruikersactie, dus het klembord mag.
-    void copy("reveal");
+    if (kind === "code") void copy("reveal");
     // En opent de webshop (affiliate-link) in een nieuw tabblad, zodat de klik meetelt.
     // Na de kopieeropdracht, want het nieuwe tabblad haalt de focus weg. Synchroon in de
     // klik, anders blokkeert de browser het als pop-up.
@@ -142,13 +143,15 @@ export function BrandCard({
   // Lange aanbiedingen ("15% extra korting op geselecteerde ASICS") krijgen een kleiner lettertype.
   const longOffer = offer.length > 22;
   // Op de bon zegt de knop wat er gebeurt; bij een lange merknaam past dat niet op één regel.
+  // Bij een nieuwsbrief- of studentenkorting is er geen code om te tonen.
+  const what = kind === "code" ? "code" : "korting";
   const revealLabel = !hero
-    ? "Toon code"
+    ? `Toon ${what}`
     : !website
-      ? "Toon de code"
+      ? `Toon de ${what}`
       : brand.name.length <= 14
-        ? `Toon code en open ${brand.name}`
-        : "Toon code en open de webshop";
+        ? `Toon ${what} en open ${brand.name}`
+        : `Toon ${what} en open de webshop`;
   return (
     <article
       className={`brand-card${brand.is_featured ? " is-featured" : ""}${hero ? " is-hero" : ""}`}
@@ -202,6 +205,7 @@ export function BrandCard({
       {hero && <div className="ticket-perforation" aria-hidden="true" />}
       {brand.code ? (
         <div className={`coupon-wrap ${revealed ? "is-open" : ""}`}>
+          {kind === "code" ? (
           <button
             className={`coupon-button ${copied ? "copied" : ""}`}
             onClick={() => copy()}
@@ -217,12 +221,19 @@ export function BrandCard({
             <code>{brand.code}</code>
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           </button>
+          ) : (
+            <div className="coupon-button is-text" aria-hidden={!revealed}>
+              <code>
+                {kind === "newsletter" ? "Schrijf je in bij de nieuwsbrief" : "Via UNiDAYS"}
+              </code>
+            </div>
+          )}
           {!revealed && (
             <button
               type="button"
               className={`coupon-cover ${tearing ? "tearing" : ""}`}
               onClick={reveal}
-              aria-label={`Toon kortingscode voor ${brand.name}`}
+              aria-label={`Toon ${kind === "code" ? "kortingscode" : "korting"} voor ${brand.name}`}
             >
               {(["left", "right"] as const).map((side) => (
                 <span key={side} className={`tear tear-${side}`} aria-hidden="true">
@@ -240,13 +251,21 @@ export function BrandCard({
       )}
       {hero && brand.code && !revealed && website && (
         <p className="reveal-explainer">
-          De code wordt gekopieerd. De webshop opent in een nieuw tabblad.
+          {kind === "newsletter"
+            ? "Je krijgt de korting na inschrijving. De webshop opent in een nieuw tabblad."
+            : kind === "student"
+              ? "Alleen voor studenten. De webshop opent in een nieuw tabblad."
+              : "De code wordt gekopieerd. De webshop opent in een nieuw tabblad."}
         </p>
       )}
       {revealed && brand.code && (
         <p className="reveal-hint">
           <Check aria-hidden="true" />
-          Plak de code bij het afrekenen in de webshop.
+          {kind === "newsletter"
+            ? "Schrijf je in op de site van de webshop. Je krijgt de korting per mail."
+            : kind === "student"
+              ? "Meld je aan bij UNiDAYS en haal daar je persoonlijke code op."
+              : "Plak de code bij het afrekenen in de webshop."}
         </p>
       )}
       <div className="brand-card-bottom">
@@ -267,7 +286,7 @@ export function BrandCard({
         <span className="copy-note" role="status">
           {copied
             ? "Code gekopieerd"
-            : brand.code
+            : brand.code && kind === "code"
               ? revealed
                 ? "Tik om te kopiëren"
                 : ""
@@ -278,7 +297,7 @@ export function BrandCard({
         <div className="code-feedback">
           {verdict === null ? (
             <>
-              <span>Werkte de code?</span>
+              <span>{kind === "code" ? "Werkte de code?" : "Kreeg je de korting?"}</span>
               <button type="button" onClick={() => answer("works")}>
                 Ja
               </button>
@@ -290,7 +309,7 @@ export function BrandCard({
             <p role="status">
               {verdict === "works"
                 ? "Fijn, bedankt voor het melden."
-                : "Bedankt voor het melden. We kijken de code na."}
+                : "Bedankt voor het melden. We kijken het na."}
             </p>
           )}
         </div>

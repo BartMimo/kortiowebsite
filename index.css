@@ -923,6 +923,12 @@ img {
 .coupon-button:hover {
   background: #e5edff;
 }
+.coupon-button.is-text:hover {
+  background: #f1f5ff;
+}
+.coupon-button.is-text code {
+  font-family: inherit;
+}
 .coupon-button code {
   font-size: 14px;
   font-weight: 650;

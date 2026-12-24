@@ -78,6 +78,15 @@ export function mentionsFreeShipping(text: string | undefined): boolean {
   return !!text && /verzend[^.]*gratis|gratis[^.]*verzend/i.test(text);
 }
 
+// Niet elk aanbod is een code om te plakken: soms krijg je de korting na inschrijving op de
+// nieuwsbrief ("Schrijf je in bij de nieuwsbrief") of als student ("VIA UNIDAYS").
+export type OfferKind = "code" | "newsletter" | "student";
+export function offerKind(code: string | null | undefined): OfferKind {
+  if (/nieuwsbrief/i.test(code ?? "")) return "newsletter";
+  if (/^via\s+unidays$/i.test((code ?? "").trim())) return "student";
+  return "code";
+}
+
 // Google kapt titels af rond 60 tekens: valt een optie te lang uit, dan de volgende.
 export function brandTitle(brand: Brand, now = new Date(), max = 62): string {
   const slug = slugify(brand.name);
@@ -118,16 +127,21 @@ export function brandDescription(
 ): string {
   const name = nameWithAlias(brand.name, slugify(brand.name));
   const offer = offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]);
+  const kind = offerKind(brand.code);
   const tested =
     brand.last_verified_at && testedWithin(brand.last_verified_at, 90, now)
-      ? `, getest op ${dateNL(brand.last_verified_at)}`
+      ? `, ${kind === "code" ? "getest" : "gecontroleerd"} op ${dateNL(brand.last_verified_at)}`
       : "";
   const shipping = firstSentence(content?.shipping?.text);
   const fact = shipping && shipping.length <= 70 ? shipping : undefined;
   const parts = [
     `${name} kortingscode${offer ? ` voor ${offer}` : ""}${tested}.`,
     fact,
-    "Tik op de code: hij wordt gekopieerd en de webshop opent.",
+    kind === "newsletter"
+      ? "Schrijf je in voor de nieuwsbrief en krijg je korting per mail."
+      : kind === "student"
+        ? "Voor studenten, via UNiDAYS."
+        : "Tik op de code: hij wordt gekopieerd en de webshop opent.",
     // Na "…is het gratis." geen tweede "Gratis".
     fact && /gratis/i.test(fact) ? "Zonder account." : "Gratis, zonder account.",
   ];
