@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { categoryOverview } from "../lib/category-test.ts";
+import { datesNL } from "../lib/dates.ts";
 import { readFileSync } from "node:fs";
 import type { TestEvidence } from "../lib/evidence.ts";
 
@@ -31,8 +32,10 @@ test("the category overview only counts what our own shop test shows", () => {
   assert.match(view.text, /Bij allemaal zagen we de korting/);
   // De middelste en de hoogste korting komen uit de gemeten bedragen, niet uit de belofte alleen.
   const values = slugs.map((s) => Number(all[s].discount.match(/^(\d+)%/)![1])).sort((a, b) => a - b);
-  assert(view.text.includes(`De middelste korting was ${values[3]}%.`), view.text);
-  assert(view.text.includes(`De hoogste was ${values[6]}%`), view.text);
+  assert(
+    view.text.includes(`Bij codes die in onze test een vast percentage van de hele winkelwagen afhaalden, was de middelste korting ${values[3]}% en de hoogste ${values[6]}%, bij`),
+    view.text,
+  );
   for (const row of view.direct) assert.match(row.result, /^[€£$][\d.,]+ werd [€£$][\d.,]+$/);
 });
 
@@ -46,4 +49,27 @@ test("old evidence and newsletter discounts never count as seen in the cart", ()
   assert.equal(mail.direct.length, 0);
   assert.equal(mail.signup.length, 1);
   assert.equal(mail.seen, 0);
+});
+
+test("only fixed percentages count for the highest discount, and the sentence says so", () => {
+  const fixed = plain.slice(0, 5).map(([slug]) => slug);
+  const values = fixed.map((s) => Number(all[s].discount.match(/^(\d+)%/)![1]));
+  const view = categoryOverview([...fixed, "lookfantastic", "snuggs"].map((s) => brand(s)), now);
+  assert(view.text.includes(`een vast percentage van de hele winkelwagen`), view.text);
+  assert(view.text.includes(`de hoogste ${Math.max(...values)}%`), view.text);
+});
+
+test("offers without a code to paste are listed apart, with the way to get them", () => {
+  const fixed = plain.slice(0, 2).map(([slug]) => slug);
+  const view = categoryOverview([...fixed, "google-ai", "nike", "karwei"].map((s) => brand(s)), now);
+  assert.equal(view.direct.length, 2);
+  assert.deepEqual(view.signup.map((r) => r.result).sort(), ["met een studentenaccount", "via de nieuwsbrief", "via een uitnodigingslink"]);
+  assert.equal(view.ways, "via de nieuwsbrief, als student of via een link");
+});
+
+test("two test days in a row read as two days, not as a period", () => {
+  assert.equal(datesNL("2026-12-24", "2026-12-24"), "op 24 december 2026");
+  assert.equal(datesNL("2026-12-24", "2026-12-25"), "op 24 en 25 december 2026");
+  assert.equal(datesNL("2026-11-20", "2026-12-24"), "tussen 20 november en 24 december 2026");
+  assert.equal(datesNL("2026-12-31", "2027-01-01"), "tussen 31 december 2026 en 1 januari 2027");
 });

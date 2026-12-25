@@ -33,3 +33,11 @@ export function dateNL(iso: string, withYear = true): string {
     timeZone: TZ,
   }).format(new Date(noon(iso)));
 }
+
+// "op 24 december 2026", "op 24 en 25 december 2026" of "tussen 20 november en 24 december 2026".
+export function datesNL(first: string, last: string): string {
+  if (first.slice(0, 10) === last.slice(0, 10)) return `op ${dateNL(last)}`;
+  if (first.slice(0, 7) === last.slice(0, 7) && noon(last) - noon(first) === DAY)
+    return `op ${Number(first.slice(8, 10))} en ${dateNL(last)}`;
+  return `tussen ${dateNL(first, first.slice(0, 4) !== last.slice(0, 4))} en ${dateNL(last)}`;
+}

@@ -64,9 +64,11 @@ export default function CategoryPage() {
   // Max. 160 tekens: zo nodig minder voorbeeldmerken, daarna zonder slotzin.
   const lead = (n: number) =>
     `${known ? `${known} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
-  const proof = overview.seen ? ` Bij ${overview.seen} zie je wat de code in onze winkelwagen opleverde.` : "";
+  const proof = overview.seen
+    ? ` Bij ${overview.seen === count ? "alle " : ""}${overview.seen} zie je wat de code in onze winkelwagen opleverde.`
+    : "";
   const descriptions = [3, 2, 1, 0].flatMap((n) => [
-    `${lead(n)}${proof} Gratis, zonder account.`,
+    `${lead(n)}${proof} Kortio is gratis en zonder account.`,
     `${lead(n)}${proof}`,
   ]);
   const description =
@@ -181,11 +183,11 @@ export default function CategoryPage() {
             )}
             {overview.signup.length > 0 && (
               <>
-                <h2>Korting via de nieuwsbrief of als student</h2>
+                <h2>Korting {overview.ways}</h2>
                 <p>
                   {overview.signup.length === 1
-                    ? "Bij deze webshop vonden we geen losse code die voor iedereen werkt."
-                    : `Bij deze ${overview.signup.length} webshops vonden we geen losse code die voor iedereen werkt.`}{" "}
+                    ? "Bij deze webshop hebben we nu geen losse code."
+                    : `Bij deze ${overview.signup.length} webshops hebben we nu geen losse code.`}{" "}
                   Je krijgt er wel korting op een andere manier.
                 </p>
                 <TestTable head={["Merk", "Korting", "Zo krijg je hem"]} rows={overview.signup} />
