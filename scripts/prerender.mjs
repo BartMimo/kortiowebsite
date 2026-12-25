@@ -18,6 +18,7 @@ const {
   relatedInMarket,
 } = await import("../.prerender/entry-server.js");
 const SITE = "https://www.kortio.app";
+const buildId = Date.now().toString(36); // zie freshKey in lib/catalog.ts
 const template = await readFile("dist/index.html", "utf8");
 const catalog = await getPublicCatalog();
 const date = new Date().toLocaleDateString("sv-SE", {
@@ -59,7 +60,7 @@ function track(path, html, head, indexable, brand) {
 
 function page(html, head, snapshot, lang = "nl") {
   return template
-    .replace('<html lang="nl">', `<html lang="${lang}" data-rendered-date="${date}">`)
+    .replace('<html lang="nl">', `<html lang="${lang}" data-rendered-date="${date}" data-build="${buildId}">`)
     .replace("<!--seo-head-->", head)
     .replace(
       '<div id="root"></div>',

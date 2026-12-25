@@ -23,6 +23,14 @@ export type Brand = {
 export type Catalog = { brands: Brand[]; categories: Category[] };
 let request: Promise<Catalog> | null = null;
 let cachedAt = 0;
+// Google bewaart databaseantwoorden soms dagenlang en bouwt de pagina dan op met een oude korting, of
+// zonder merk (en dus met noindex; waarschijnlijk zo gebeurd bij Tess V, 25-12-2026). Dit filter laat niets
+// weg, maar maakt het adres per build en per uur anders, zodat er altijd een vers antwoord komt.
+function freshKey(): string {
+  const build = typeof document === "undefined" ? "ssr" : document.documentElement.dataset.build;
+  return `vers-${build ?? "dev"}-${Math.floor(Date.now() / 3600000)}`;
+}
+
 export function loadCatalog(reload = false): Promise<Catalog> {
   if (!reload && request && Date.now() - cachedAt < 5 * 60 * 1000)
     return request;
@@ -46,6 +54,7 @@ export function loadCatalog(reload = false): Promise<Catalog> {
             "id, name, discount_text, code, website_url, primary_category_id, is_featured, is_temporary, valid_from, valid_until, url_image, last_verified_at",
           )
           .eq("is_active", true)
+          .neq("name", freshKey())
           .order("name")
           .abortSignal(controller.signal),
         supabase
