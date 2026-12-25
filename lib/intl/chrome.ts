@@ -16,6 +16,7 @@ export type Chrome = {
   allBrands: string;
   breadcrumb: string; // label van het kruimelpad, voor schermlezers
   loading: string;
+  loadError: { text: string; retry: string };
   footerTagline: [string, string];
   disclosure: string;
   categories: string;
@@ -86,6 +87,7 @@ export const chrome: Record<Locale, Chrome> = {
     allBrands: "Alle merken",
     breadcrumb: "Kruimelpad",
     loading: "Een momentje…",
+    loadError: { text: "Deze pagina laadt nu niet.", retry: "Opnieuw proberen" },
     footerTagline: [
       "Een beetje slimmer shoppen.",
       "Vind, bewaar en gebruik kortingscodes van je favoriete merken.",
@@ -167,6 +169,7 @@ export const chrome: Record<Locale, Chrome> = {
     allBrands: "All brands",
     breadcrumb: "Breadcrumb",
     loading: "One moment…",
+    loadError: { text: "This page won't load right now.", retry: "Try again" },
     footerTagline: ["Shop a little smarter.", "Discount codes, tested in a real shopping basket."],
     disclosure:
       "Kortio may earn a commission when you order through our links. It never costs you anything extra.",
@@ -244,6 +247,7 @@ export const chrome: Record<Locale, Chrome> = {
     allBrands: "Alle Marken",
     breadcrumb: "Brotkrümelnavigation",
     loading: "Einen Moment…",
+    loadError: { text: "Diese Seite lädt gerade nicht.", retry: "Erneut versuchen" },
     footerTagline: ["Ein bisschen cleverer shoppen.", "Gutscheincodes, im echten Warenkorb getestet."],
     disclosure:
       "Unsere Shoplinks sind teilweise Werbelinks: Bestellst du darüber, erhält Kortio eventuell eine Provision. Für dich ändert sich der Preis nicht.",
@@ -321,6 +325,7 @@ export const chrome: Record<Locale, Chrome> = {
     allBrands: "Toutes les marques",
     breadcrumb: "Fil d'Ariane",
     loading: "Un instant…",
+    loadError: { text: "Cette page ne se charge pas pour le moment.", retry: "Réessayer" },
     footerTagline: ["Acheter un peu plus malin.", "Des codes promo testés dans un vrai panier."],
     disclosure:
       "Kortio peut toucher une commission si vous commandez via nos liens. Vous ne payez rien de plus.",
@@ -398,6 +403,7 @@ export const chrome: Record<Locale, Chrome> = {
     allBrands: "Todas las marcas",
     breadcrumb: "Ruta de navegación",
     loading: "Un momento…",
+    loadError: { text: "Esta página no carga ahora mismo.", retry: "Reintentar" },
     footerTagline: ["Compra con un poco más de cabeza.", "Códigos descuento probados en una cesta real."],
     disclosure:
       "Kortio puede recibir una comisión si compras a través de nuestros enlaces. A ti no te cuesta nada más.",

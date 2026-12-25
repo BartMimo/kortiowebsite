@@ -15,8 +15,9 @@ export function testedWithin(
   now = new Date(),
 ): boolean {
   if (!iso) return false;
-  const age = now.getTime() - noon(iso);
-  return age <= days * DAY && age >= -DAY;
+  // In kalenderdagen, zodat de ochtendbouw en een bezoeker 's middags op dezelfde dag hetzelfde zien.
+  const age = daysSince(iso, now);
+  return age <= days && age >= -1;
 }
 
 // Hoeveel hele dagen geleden, geteld in kalenderdagen: bouwserver en browser komen op dezelfde dag altijd

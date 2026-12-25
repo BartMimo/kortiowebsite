@@ -177,9 +177,21 @@ export function brandDescription(
   now = new Date(),
   evidence: TestEvidence | null = null,
 ): string {
+  const text = offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]);
+  // Is de korting te lang voor de eerste zin, dan staat hij er niet in. Anders viel ook de merknaam weg.
+  return describe(brand, text, content, now, evidence) || describe(brand, "", content, now, evidence);
+}
+
+function describe(
+  brand: Brand,
+  fullOffer: string,
+  content: BrandContent | undefined,
+  now: Date,
+  evidence: TestEvidence | null,
+): string {
   const name = nameWithAlias(brand.name, slugify(brand.name));
   const kind = offerKind(brand.code);
-  const [plain, limit] = splitOffer(offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]));
+  const [plain, limit] = splitOffer(fullOffer);
   // Bij een nieuwsbrief- of studentenkorting staat al in de zin voor wie hij is.
   const offer = (limit && kind === "code" ? `${plain} (${limit})` : plain).replace(/ (voor nieuwe klanten)$/, " ($1)");
   const recent = testedWithin(brand.last_verified_at, 90, now);
@@ -229,6 +241,7 @@ export function brandDescription(
               "Tik op de code: hij wordt gekopieerd en de webshop opent.",
               "Kortio is gratis en zonder account.",
             ];
+  if (onePoint(parts[0]!).length > 160) return "";
   let out = "";
   for (const part of parts) {
     if (!part) continue;

@@ -6,6 +6,7 @@ import App, { preloadPage } from "./App";
 import { CatalogContext } from "./components/CatalogProvider";
 import type { Catalog } from "./lib/catalog";
 import { onFirstInteraction } from "./lib/first-interaction";
+import { loadedAgain, reloadOnce } from "./lib/reload-once";
 import "./index.css";
 
 const rootElement = document.getElementById("root");
@@ -40,8 +41,14 @@ function start() {
   else ReactDOM.createRoot(root).render(app);
 }
 // Lukt het laden van het scriptdeel niet, dan blijft de gebouwde HTML staan: beter een pagina zonder
-// knoppen dan een lege pagina. Een echte bezoeker krijgt bij de eerste aanraking een verse versie.
-preloadPage(location.pathname).then(start, () => {
-  if (root.hasChildNodes()) onFirstInteraction(() => location.reload());
-  else start();
-});
+// knoppen dan een lege pagina. Een echte bezoeker krijgt bij de eerste aanraking één keer een verse versie.
+preloadPage(location.pathname).then(
+  () => {
+    loadedAgain();
+    start();
+  },
+  () => {
+    if (root.hasChildNodes()) onFirstInteraction(reloadOnce);
+    else start();
+  },
+);

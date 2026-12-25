@@ -39,7 +39,8 @@ export default function CategoryPage() {
     ? brands.filter((b) => b.primary_category_id === dbCategory.id).sort(byFeatured)
     : [];
   const count = list.length;
-  const overview = categoryOverview(list);
+  // Vanaf een merkpagina kent deze pagina eerst maar een paar merken; dan nog geen tabel of aantal.
+  const overview = categoryOverview(loading || error ? [] : list);
   // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste.
   const rank = (b: Brand) => {
     const i = page.popular.indexOf(slugify(b.name));
@@ -118,7 +119,7 @@ export default function CategoryPage() {
               <span>Kortingscodes {page.label.toLowerCase()}</span>
             </nav>
             <div className="section-label">
-              {count ? `${count} webshops met een code of korting` : "Kortingscodes"}
+              {known ? `${known} webshops met een code of korting` : "Kortingscodes"}
             </div>
             <h1>{page.heading}</h1>
             <p className="section-copy">

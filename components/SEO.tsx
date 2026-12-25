@@ -11,6 +11,7 @@ interface SEOProps {
   canonical?: string;
   noindex?: boolean;
   ogImage?: string;
+  ogImageAlt?: string; // bij een eigen afbeelding
   schema?: object | object[];
   pageType?: "WebPage" | "CollectionPage" | "AboutPage";
   // Kruimelpad na "Kortio"; het laatste item zonder path is de pagina zelf.
@@ -35,6 +36,7 @@ export function SEO({
   canonical,
   noindex = false,
   ogImage = `${SITE_URL}/social-card.png`,
+  ogImageAlt,
   schema,
   pageType = "WebPage",
   breadcrumbs,
@@ -44,7 +46,7 @@ export function SEO({
 }: SEOProps) {
   const locale = useLocale();
   const home = paths[locale].home;
-  const imageAlt = socialAlt[locale];
+  const imageAlt = ogImageAlt ?? socialAlt[locale];
   const fullTitle =
     !brandSuffix || title.includes("Kortio") ? title : `${title} | Kortio`;
   const url = canonical ? `${SITE_URL}${canonical}` : undefined;

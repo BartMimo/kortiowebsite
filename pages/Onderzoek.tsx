@@ -95,6 +95,7 @@ export default function Onderzoek() {
         description={description}
         canonical={t.path}
         ogImage={`${SITE_URL}${t.image}`}
+        ogImageAlt={`Grafiek: van ${t.tested} geteste kortingscodes gaven er ${t.worked} korting.`}
         schema={schema}
         breadcrumbs={[{ name: "Werken kortingscodes echt?" }]}
       />

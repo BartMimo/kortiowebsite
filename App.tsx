@@ -8,6 +8,7 @@ import { LocaleContext } from "./components/LocaleContext";
 import { chrome } from "./lib/intl/chrome";
 import { intlLocales, locales, paths } from "./lib/intl/locales";
 import type { IntlLocale } from "./lib/intl/locales";
+import { reloadOnce } from "./lib/reload-once";
 
 type Loader = () => Promise<{ default: ComponentType<any> }>;
 type LazyPage = ComponentType<any> & { preload: Loader };
@@ -15,6 +16,19 @@ type LazyPage = ComponentType<any> & { preload: Loader };
 // Elke pagina zit in een eigen scriptdeel. index.tsx laadt het deel van de eerste pagina vóór React start
 // (preloadPage), zodat de gebouwde HTML blijft staan als dat mislukt. Bij doorklikken na een nieuwe versie
 // van de site bestaat het oude scriptdeel niet meer: de pagina verversen haalt dan de nieuwe versie op.
+// Helpt dat niet, dan staat er een melding met een knop.
+function LoadError() {
+  const { pathname } = useLocation();
+  const t = chrome[locales.find((l) => pathname.split("/")[1] === l) ?? "nl"].loadError;
+  return (
+    <div className="route-loading" role="alert">
+      <p>{t.text}</p>
+      <button type="button" className="button button-primary" onClick={() => location.reload()}>
+        {t.retry}
+      </button>
+    </div>
+  );
+}
 function page(load: Loader): LazyPage {
   let Ready: ComponentType<any> | null = null;
   const preload: Loader = () =>
@@ -25,8 +39,7 @@ function page(load: Loader): LazyPage {
   const Lazy = lazy(() =>
     preload().catch((error) => {
       if (typeof location === "undefined") throw error;
-      location.reload();
-      return new Promise<never>(() => undefined);
+      return reloadOnce() ? new Promise<never>(() => undefined) : { default: LoadError };
     }),
   );
   const Page = (props: object) => (Ready ? <Ready {...props} /> : <Lazy {...props} />);

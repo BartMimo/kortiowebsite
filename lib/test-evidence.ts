@@ -8,8 +8,11 @@ import { slugify } from "./slug.ts";
 import data from "./test-evidence.json" with { type: "json" };
 
 const evidence = data as unknown as Record<string, TestEvidence>;
-// Ouder bewijs zegt te weinig over vandaag en verdwijnt vanzelf van de pagina's.
+// Een goede uitslag ouder dan 90 dagen zegt te weinig over vandaag en verdwijnt vanzelf van de pagina's.
 export const EVIDENCE_DAYS = 90;
+// "Geen korting", "ook zonder code", "niet te testen" en "liep niet" blijven staan tot er een nieuwe test is. Anders
+// belooft de pagina na 90 dagen weer wat onze laatste test juist tegensprak.
+const lasting = (e: TestEvidence) => !!e.paused || ["none", "same", "untested"].includes(e.result);
 
 const sameCode = (a: string | null | undefined, b: string | null | undefined) =>
   (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
@@ -22,7 +25,7 @@ export function testEvidence(
   now = new Date(),
 ): TestEvidence | null {
   const found = evidence[slugify(brand.name)];
-  if (!found || !testedWithin(found.tested, EVIDENCE_DAYS, now)) return null;
+  if (!found || !(lasting(found) || testedWithin(found.tested, EVIDENCE_DAYS, now))) return null;
   if (!sameCode(found.code, brand.code)) return null;
   if (numbers(found.discount) !== numbers(brand.discount_text)) return null;
   return found;

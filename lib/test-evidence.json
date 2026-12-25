@@ -49,7 +49,7 @@
   "dogsuppy": {"code": "WELCOME10", "discount": "10% Korting op hondensupplementen", "tested": "2026-12-24", "result": "discount", "before": 104.76, "after": 94.29, "be": true},
   "donnay": {"code": "NB2026", "discount": "15% Korting (niet op sale)", "tested": "2026-12-24", "result": "discount", "before": 70.0, "after": 59.5},
   "doonails": {"code": "KELLY15", "discount": "15% Korting", "tested": "2026-12-24", "result": "discount", "before": 71.8, "after": 61.03, "be": true},
-  "dreame": {"code": "DREAMENIEUW", "discount": "20% Korting op accessoires", "tested": "2026-12-24", "result": "discount", "before": 79.99, "after": 64.0, "product": "Automatische reinigingsmiddelmodule met dubbel reservoir voor Matrix10Ultra/X50sUltra/X60ProUltra/X60ProMaster", "be": true},
+  "dreame": {"code": "DREAMENIEUW", "discount": "20% Korting op accessoires", "tested": "2026-12-24", "result": "discount", "before": 79.99, "after": 64.0, "product": "Automatische reinigingsmiddelmodule", "be": true},
   "dreamydog": {"code": "WELCOME10", "discount": "10% Korting op je bestelling", "tested": "2026-12-24", "result": "discount", "before": 75.0, "after": 67.5, "be": true},
   "dreaver": {"code": "YENTL10", "discount": "10% Korting", "tested": "2026-12-24", "result": "discount", "before": 100.0, "after": 90.0, "be": true},
   "dresscode-co": {"code": "WELKOM10", "discount": "10% Korting (niet op sale)", "tested": "2026-12-24", "result": "discount", "before": 75.0, "after": 67.5},

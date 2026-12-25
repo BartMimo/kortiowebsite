@@ -133,6 +133,12 @@ for (const { dir, file } of dynamicPages) {
   titles.add(title);
   const description = plain(page.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1]);
   assert(description && description.length <= 160, `${path}: description present and short`);
+  if (dir === "m") {
+    // Google moet aan de beschrijving kunnen zien over welk merk het gaat.
+    const brand = plain(page.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g, ""));
+    const first = brand?.split(" ")[0].toLowerCase();
+    assert(first && description.toLowerCase().includes(first), `${path}: brand in description (${description})`);
+  }
   assert.equal((page.match(/<h1\b/g) ?? []).length, 1, `${path}: one H1`);
   const canonicals = [...page.matchAll(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/g)].map(
     (m) => m[1],

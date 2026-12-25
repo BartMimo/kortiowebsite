@@ -63,6 +63,16 @@ test("evidence only counts for the same code, the same discount and a recent tes
   assert.equal(testEvidence(brandOf("Bestaat niet", e), now), null);
 });
 
+test("a result without a discount stays until the next test, so an old promise never comes back", () => {
+  const later = new Date("2027-06-01T10:00:00Z");
+  for (const slug of ["mim-amsterdam", "geurwolkje", "marley-spoon", "picnic", "rituals"]) {
+    const brand = brandOf(slug, all[slug]);
+    assert(testEvidence(brand, later), slug);
+    const answer = brandAnswer(brand, offerText(all[slug].discount), testEvidence(brand, later), later);
+    assert.doesNotMatch(answer.text, /^Ja|Bij onze laatste test wel/, slug);
+  }
+});
+
 test("the answer names code, brand and amounts, and never a test date", () => {
   for (const [slug, e] of Object.entries(all)) {
     const brand = brandOf(slug, e);

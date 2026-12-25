@@ -26,5 +26,5 @@ console.log(`${brands.length} merken online in de laatste build.`);
 show("Nog geen uitslag", lists.missing);
 show("Code of korting veranderd na de test, dus geen uitslag op de pagina", lists.changed);
 show("In de database later getest dan in test-evidence.json", lists.retested);
-show(`Uitslag ouder dan ${WARN_DAYS} dagen (verdwijnt na ${EVIDENCE_DAYS})`, lists.old);
+show(`Uitslag ouder dan ${WARN_DAYS} dagen (een goede uitslag verdwijnt na ${EVIDENCE_DAYS})`, lists.old);
 show("Offline merken met een uitslag (laten staan mag)", gone);

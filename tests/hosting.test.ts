@@ -40,10 +40,14 @@ test("/kortingscodes without a category leads to the overview", () => {
   assert.equal(r?.permanent, true);
 });
 
-test("only files with a content hash in their name are cached for a year", () => {
-  const yearly = hosting.headers.filter((h: any) =>
-    h.headers.some((x: any) => x.key === "Cache-Control" && /immutable/.test(x.value)),
+test("no file is cached for long enough to keep a mistake", () => {
+  const cached = hosting.headers.flatMap((h: any) =>
+    h.headers.filter((x: any) => x.key === "Cache-Control").map((x: any) => [h.source, x.value]),
   );
-  // Vite zet in /assets/ alleen bestanden met een kenmerk van de inhoud in de naam. Lettertypen hebben dat niet.
-  assert.deepEqual(yearly.map((h: any) => h.source), ["/assets/(.*)"]);
+  // Vercel stuurt deze kop ook mee met een 404. Met een jaar bleef een net vervangen bestand bij een bezoeker een jaar weg.
+  assert.deepEqual(cached.find(([source]: string[]) => source === "/assets/(.*)"), ["/assets/(.*)", "public, max-age=86400"]);
+  for (const [source, value] of cached) {
+    assert.doesNotMatch(value, /immutable/, source);
+    assert.ok(Number(value.match(/max-age=(\d+)/)?.[1] ?? 0) <= 30 * 86400, source);
+  }
 });

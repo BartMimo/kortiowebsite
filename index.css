@@ -1794,6 +1794,8 @@ img {
   min-height: 70vh;
   display: grid;
   place-items: center;
+  place-content: center;
+  gap: 14px;
   color: var(--muted);
   font-size: 14px;
 }
@@ -2604,8 +2606,7 @@ img {
 
 .footer-brand p.footer-disclosure {
   margin-top: 12px;
-  font-size: 11px;
-  opacity: 0.8;
+  font-size: 13px;
 }
 
 .brand-card .app-promo {
@@ -2744,6 +2745,26 @@ img {
   .test-table td {
     padding-right: 10px;
   }
+}
+@media (max-width: 374px) {
+  .test-table {
+    font-size: 13px;
+  }
+  .test-table th,
+  .test-table td {
+    padding-right: 8px;
+  }
+}
+@media (max-width: 340px) {
+  .test-table th,
+  .test-table td {
+    overflow-wrap: anywhere;
+  }
+}
+/* Een eigen regel voor deze link: zo verspringen de kaarten eronder niet als het lettertype later laadt. */
+.catalog-intro .section-copy a {
+  display: block;
+  margin-top: 6px;
 }
 /* Onderzoekspagina: kerncijfers, tabellen met balken en downloads */
 .research-stats {
@@ -3003,10 +3024,19 @@ img {
 .coupon-cover.tearing {
   background: none;
 }
+/* Een lange merknaam mag op een smalle telefoon over twee regels; anders wordt de pagina breder dan het scherm. */
 .tear-label {
+  max-width: 100%;
+  padding-inline: 10px;
   font-family: var(--heading);
   font-size: 15px;
   font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+}
+.tear-label svg {
+  flex: none;
 }
 .coupon-button {
   min-height: 52px;
@@ -3138,6 +3168,8 @@ img {
   width: min(1080px, calc(100% - 32px));
   margin-inline: auto;
   padding: 32px 0 64px;
+  /* Lange productnamen en webadressen breken af in plaats van de pagina breder te maken. */
+  overflow-wrap: break-word;
 }
 .merk-layout {
   display: grid;
@@ -3231,6 +3263,7 @@ img {
   font-size: 14px;
   text-align: right;
   max-width: 45%;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 960px) {
   .merk-layout {

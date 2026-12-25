@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Logo } from "./ui/Logo";
 import { categoryPages } from "../lib/categories";
 import { codeTest } from "../lib/code-test";
+import { amsterdamDate } from "../lib/dates";
 import { LanguageRow } from "./LanguageLinks";
 import { useChrome, useLocale } from "./LocaleContext";
 import { categoryLabels } from "../lib/intl/category-labels";
@@ -116,7 +117,7 @@ export function Footer({ alternates }: { alternates?: Alternates }) {
         <LanguageRow alternates={alternates} />
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} Kortio. {t.rights}
+            © {amsterdamDate().slice(0, 4)} Kortio. {t.rights}
           </p>
           <p className="footer-signature">
             {t.signature}
