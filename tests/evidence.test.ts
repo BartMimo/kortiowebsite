@@ -99,6 +99,17 @@ test("conditions come from the shop or from our own offer text, never from nowhe
   ]);
 });
 
+test("the result with Belgium as the country only shows when it was measured", () => {
+  const e = { code: "X", discount: "10% Korting", tested: "2026-12-24", result: "discount" } as TestEvidence;
+  const brand = brandOf("Merk", e);
+  const belgium = (over: Partial<TestEvidence>) =>
+    conditions(brand, { ...e, ...over }, null).find((c) => c.label === "België")?.text;
+  assert.equal(belgium({}), undefined);
+  assert.equal(belgium({ be: true }), "Met België als land gaf de code ook korting.");
+  assert.equal(belgium({ be: false }), "Met België als land gaf de code geen korting.");
+  for (const [slug, x] of Object.entries(all)) if (x.be !== undefined) assert.equal(x.result, "discount", slug);
+});
+
 test("amounts of a partly discounted basket stay out of the short texts", () => {
   const e = { code: "X", discount: "5% Korting", tested: "2026-12-24", result: "discount", before: 20, after: 19, mixed: true } as TestEvidence;
   assert.equal(plainAmounts(e), null);
