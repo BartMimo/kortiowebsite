@@ -57,7 +57,7 @@ export function intlBrandTitle(brand: Brand, short: string, test: Test | null, l
 }
 export function intlBrandDescription(brand: Brand, offer: string, info: TestInfo | null, about: string, locale: IntlLocale): string {
   const t = intlText[locale].brand;
-  let out = t.description(brand.name, offer, info?.date ?? null);
+  let out = t.description(brand.name, offer, !!info);
   for (const part of [...t.descriptionTail, about])
     if (part && `${out} ${part}`.length <= 158) out = `${out} ${part}`;
   return out;

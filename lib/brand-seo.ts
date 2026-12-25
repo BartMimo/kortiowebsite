@@ -118,8 +118,9 @@ export function expiredTitle(brand: Brand, now = new Date()): string {
 
 const firstSentence = (text?: string) => text?.match(/^[^.]*\./)?.[0];
 
-// Meta-beschrijving: aanbod, testdatum (als die recent is) en één feit van het merk zelf, zoals
-// gratis verzending. Maximaal 160 tekens; wat niet past valt weg.
+// Meta-beschrijving: aanbod, "door ons getest" (als dat recent is) en één feit van het merk zelf, zoals
+// gratis verzending. Bewust zonder testdatum (Bart, 25-12-2026): Google toont soms wekenlang een oude
+// kopie en dan lijkt de code verouderd. De datum staat wel op de pagina zelf. Maximaal 160 tekens; wat niet past valt weg.
 export function brandDescription(
   brand: Brand,
   content?: BrandContent,
@@ -130,7 +131,7 @@ export function brandDescription(
   const kind = offerKind(brand.code);
   const tested =
     brand.last_verified_at && testedWithin(brand.last_verified_at, 90, now)
-      ? `, ${kind === "code" ? "getest" : "gecontroleerd"} op ${dateNL(brand.last_verified_at)}`
+      ? `, door ons ${kind === "code" ? "getest" : "gecontroleerd"}`
       : "";
   const shipping = firstSentence(content?.shipping?.text);
   const fact = shipping && shipping.length <= 70 ? shipping : undefined;

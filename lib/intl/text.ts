@@ -45,7 +45,7 @@ export type IntlText = {
     titleHead: (name: string, period: string) => string;
     h1: (name: string) => string;
     link: (name: string) => string;
-    description: (name: string, offer: string, tested: string | null) => string;
+    description: (name: string, offer: string, tested: boolean) => string; // zonder testdatum, zie brandDescription
     descriptionTail: string[];
     sub: (offer: string, name: string) => string;
     testedOn: (date: string) => string;
@@ -120,7 +120,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `${n} discount code ${p}`,
       h1: (n) => `${n} discount code`,
       link: (n) => `${n} discount code`,
-      description: (n, o, t) => `${n} discount code${o ? `: ${o}` : ""}${t ? `, tested on ${t}` : ""}.`,
+      description: (n, o, t) => `${n} discount code${o ? `: ${o}` : ""}${t ? ", tested by us" : ""}.`,
       descriptionTail: ["Tap the code: we copy it and open the shop.", "Free, no account needed."],
       sub: (o, n) => `${o} at ${n}`,
       testedOn: (d) => `tested on ${d}`,
@@ -272,7 +272,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `${n} Gutscheincode ${p}`,
       h1: (n) => `${n} Gutscheincode`,
       link: (n) => `${n} Gutscheincode`,
-      description: (n, o, t) => `${n} Gutscheincode${o ? `: ${o}` : ""}${t ? `, getestet am ${t}` : ""}.`,
+      description: (n, o, t) => `${n} Gutscheincode${o ? `: ${o}` : ""}${t ? ", von uns getestet" : ""}.`,
       descriptionTail: ["Code antippen, er wird kopiert und der Shop öffnet sich.", "Kostenlos, ohne Konto."],
       sub: (o, n) => `${o} bei ${n}`,
       testedOn: (d) => `getestet am ${d}`,
@@ -415,7 +415,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `Code promo ${n} ${p}`,
       h1: (n) => `Code promo ${n}`,
       link: (n) => `Code promo ${n}`,
-      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? `, testé le ${t}` : ""}.`,
+      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? ", testé par nos soins" : ""}.`,
       descriptionTail: ["Touchez le code : il est copié et la boutique s'ouvre.", "Gratuit, sans compte."],
       sub: (o, n) => `${o} chez ${n}`,
       testedOn: (d) => `testé le ${d}`,
@@ -540,7 +540,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `Código descuento ${n} ${p}`,
       h1: (n) => `Código descuento ${n}`,
       link: (n) => `Código descuento ${n}`,
-      description: (n, o, t) => `Código descuento ${n}${o ? `: ${o}` : ""}${t ? `, probado el ${t}` : ""}.`,
+      description: (n, o, t) => `Código descuento ${n}${o ? `: ${o}` : ""}${t ? ", probado por nosotros" : ""}.`,
       descriptionTail: ["Toca el código: lo copiamos y se abre la tienda.", "Gratis y sin cuenta."],
       sub: (o, n) => `${o} en ${n}`,
       testedOn: (d) => `probado el ${d}`,

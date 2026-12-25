@@ -101,7 +101,8 @@ test("descriptions mention a recent test, a brand fact and fit in 160 characters
     now,
   );
   assert(d.length <= 160, d);
-  assert.match(d, /^AYBL kortingscode voor 10% korting, getest op 20 november 2026\./);
+  assert.match(d, /^AYBL kortingscode voor 10% korting, door ons getest\./);
+  assert.doesNotMatch(d, /20\d\d/);
   for (const [slug, content] of Object.entries(brandContent)) {
     const text = brandDescription(brand({ name: slug }), content, now);
     assert(text.length <= 160, `${slug}: ${text.length}`);
