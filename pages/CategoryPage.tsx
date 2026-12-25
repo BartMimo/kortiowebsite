@@ -12,7 +12,6 @@ import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { categoryPages } from "../lib/categories";
 import { categoryOverview } from "../lib/category-test";
-import { testEvidence } from "../lib/test-evidence";
 import { SITE_URL } from "../lib/seo";
 import type { Brand } from "../lib/catalog";
 import NotFound from "./NotFound";
@@ -42,14 +41,14 @@ export default function CategoryPage() {
   const count = list.length;
   // Vanaf een merkpagina kent deze pagina eerst maar een paar merken; dan nog geen tabel of aantal.
   const overview = categoryOverview(loading || error ? [] : list);
-  // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste. Een code die bij onze laatste
-  // test geen korting gaf, is geen goed voorbeeld.
+  // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste. Een merk met een melding (geen
+  // korting bij onze laatste test, of een aanbod dat niet liep) is geen goed voorbeeld.
   const rank = (b: Brand) => {
     const i = page.popular.indexOf(slugify(b.name));
     return i === -1 ? 99 : i;
   };
   const examples = list
-    .filter((b) => testEvidence(b)?.result !== "none")
+    .filter((b) => !b.warning)
     .sort(
       (a, b) =>
         rank(a) - rank(b) ||
@@ -67,7 +66,7 @@ export default function CategoryPage() {
   const title = titles.find((t) => t.length <= 62) ?? titles[titles.length - 1];
   // Max. 160 tekens: zo nodig minder voorbeeldmerken, daarna zonder slotzin.
   const lead = (n: number) =>
-    `${known ? `${known} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
+    `${known ? `${known} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n && examples.length ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
   const proof = overview.seen
     ? ` Bij ${overview.seen === count ? "alle " : ""}${overview.seen} zie je wat de code in onze test opleverde.`
     : "";

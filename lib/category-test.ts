@@ -35,10 +35,12 @@ function result(e: TestEvidence | null): string {
 }
 
 // Alleen een vast percentage dat ook zo in de winkelwagen verscheen. "€10 korting" of "50% op je 2e pizza" telt niet
-// mee, want dan hangt het percentage af van hoeveel er in onze winkelwagen lag.
+// mee, want dan hangt het percentage af van hoeveel er in onze winkelwagen lag. "15% korting op losse pods" ook niet:
+// daar lagen alleen producten in waar de code voor geldt.
 function percent(brand: Brand, e: TestEvidence | null): number | null {
   const promised = Number(brand.discount_text?.match(/^(\d+(?:[.,]\d+)?)%/)?.[1]?.replace(",", "."));
   if (!promised || e?.result !== "discount" || !e.before || !e.after || e.mixed) return null;
+  if (/korting op (?!je |jouw |alles)|niet op alle/i.test(brand.discount_text ?? "")) return null;
   return Math.abs((1 - e.after / e.before) * 100 - promised) <= 1 ? promised : null;
 }
 const viaText: Record<Exclude<OfferKind, "code">, [way: string, result: string]> = {
@@ -46,6 +48,9 @@ const viaText: Record<Exclude<OfferKind, "code">, [way: string, result: string]>
   student: ["als student", "met een studentenaccount"],
   link: ["via een link", "via een uitnodigingslink"],
 };
+
+// Liep het aanbod niet, dan staat erbij wat je bij die winkel wel krijgt.
+const stopped = (e: TestEvidence) => `liep niet toen we keken${e.instead ? `; wel ${e.instead.offer}` : ""}`;
 
 const list = (names: string[], and = "en") =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names.at(-1)}`;
@@ -85,14 +90,14 @@ export function categoryOverview(brands: Brand[], now = new Date()): CategoryOve
       }.`,
     measured.length >= 5 &&
       higher.length > 0 &&
-      `Hoger kan ook, maar niet over je hele winkelwagen: ${list(higher)}.`,
+      `Hoger kan ook, op een deel van je bestelling: ${list(higher)}.`,
   ]
     .filter(Boolean)
     .join(" ");
   return {
     direct: direct.map((x) => row(x, result(x.evidence))),
     signup: signup.map((x) =>
-      row(x, x.evidence?.paused ? "liep niet toen we keken" : viaText[x.kind as keyof typeof viaText][1]),
+      row(x, x.evidence?.paused ? stopped(x.evidence) : viaText[x.kind as keyof typeof viaText][1]),
     ),
     ways: list(
       (Object.keys(viaText) as (keyof typeof viaText)[])

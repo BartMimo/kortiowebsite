@@ -59,10 +59,17 @@ test("only fixed percentages count for the highest discount, and the sentence sa
   assert(view.text.includes(`de hoogste ${Math.max(...values)}%`), view.text);
   // Een hoger percentage op een deel van de bestelling staat er wel bij, met waar het voor geldt.
   assert(
-    view.text.includes("Hoger kan ook, maar niet over je hele winkelwagen: bij lookfantastic krijg je tot 25% korting op deelnemende producten."),
+    view.text.includes("Hoger kan ook, op een deel van je bestelling: bij lookfantastic krijg je tot 25% korting op deelnemende producten."),
     view.text,
   );
-  assert.doesNotMatch(categoryOverview(fixed.map((s) => brand(s)), now).text, /Hoger kan ook/);
+  // Die zin komt er niet bij een te klein aantal metingen, een code die we niet konden testen of een lager percentage.
+  for (const slugs of [fixed, [...fixed.slice(0, 4), "lookfantastic"], [...fixed, "firmoo"], [...fixed, "licentie2go"]])
+    assert.doesNotMatch(categoryOverview(slugs.map((s) => brand(s)), now).text, /Hoger kan ook/, slugs.at(-1));
+  // Geldt een code maar voor een deel van de winkel, dan is dat niet de hoogste korting op de hele winkelwagen.
+  const ten = plain.filter(([, e]) => /^10%/.test(e.discount)).slice(0, 5).map(([slug]) => slug);
+  const part = categoryOverview([...ten, "dreame", "vivid-green"].map((s) => brand(s)), now).text;
+  assert(part.includes("de hoogste 10%"), part);
+  assert.match(part, /Hoger kan ook, .*bij dreame krijg je 20% korting op accessoires en bij vivid-green krijg je 20% korting/);
 });
 
 test("offers without a code to paste are listed apart, with the way to get them", () => {
