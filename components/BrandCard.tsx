@@ -272,7 +272,7 @@ export function BrandCard({
       {revealed && brand.code && (
         <p className="reveal-hint">
           <Check aria-hidden="true" />
-          {student(t.hint[kind])}
+          {(locale === "nl" && brand.hint) || student(t.hint[kind])}
         </p>
       )}
       <div className="brand-card-bottom">

@@ -27,11 +27,19 @@ const warnings: Record<string, [string, string, string]> = {
   rituals: ["VIA UNIDAYS", "Liep niet toen we keken", "2026-12-25"],
 };
 
+// Uitleg op de bon na het openen, als "plak de code bij het afrekenen in de webshop" bij dit merk niet klopt:
+// [code, uitleg]. Bij een andere code vervalt de regel.
+const hints: Record<string, [string, string]> = {
+  "fashion-musthaves": ["APPONLY10", "Vul de code in de app van Fashion Musthaves in, bij het afrekenen."],
+  "new-york-pizza": ["1172", "Vul het nummer in bij het afrekenen, of klik bij de actie op ‘Voeg coupon toe’."],
+  picnic: ["SILKE647", "Vul de code in de Picnic-app in, bij de kassa."],
+};
+
 const pick = (table: Record<string, [string, string]>, slug: string, value: string | null) =>
   table[slug]?.[0] === value?.trim() ? table[slug]?.[1] : undefined;
 
 type Row = { name: string; code: string | null; discount_text: string | null; last_verified_at?: string | null };
-export function siteOffer<T extends Row>(row: T): T & { warning?: string } {
+export function siteOffer<T extends Row>(row: T): T & { warning?: string; hint?: string } {
   const slug = slugify(row.name);
   const [code, warning, checked] = warnings[slug] ?? [];
   const current = !!code && code === row.code?.trim() && !((row.last_verified_at ?? "").slice(0, 10) > checked);
@@ -40,5 +48,6 @@ export function siteOffer<T extends Row>(row: T): T & { warning?: string } {
     discount_text: pick(offers, slug, row.discount_text) ?? row.discount_text,
     code: pick(codes, slug, row.code) ?? row.code,
     warning: current ? warning : undefined,
+    hint: pick(hints, slug, row.code),
   };
 }

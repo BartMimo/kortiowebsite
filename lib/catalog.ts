@@ -26,6 +26,8 @@ export type Brand = {
   popularity?: number | null;
   // Korte melding als de korting bij onze laatste controle niet lukte (zie site-offers.ts).
   warning?: string;
+  // Uitleg na het openen van de bon, als de code niet in een webshop maar bijvoorbeeld in een app hoort.
+  hint?: string;
 };
 // complete: alle merken. De merk- en categoriepagina's krijgen uit de build alleen de merken die ze tonen.
 export type Catalog = { brands: Brand[]; categories: Category[]; complete?: boolean };
