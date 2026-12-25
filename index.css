@@ -1759,7 +1759,7 @@ img {
   color: var(--ink);
   font-weight: 600;
 }
-.privacy-content a {
+.privacy-content a:not(.button) {
   color: var(--blue);
   text-decoration: underline;
 }
