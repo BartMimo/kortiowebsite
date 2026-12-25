@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { CTA } from "../components/CTA";
+import { codeTest } from "../lib/code-test";
 
 // Wie zit erachter, waar komen de codes vandaan en hoe verdient Kortio: vertrouwenssignalen die
 // Google (en bezoekers) zoeken bij sites over aankopen.
@@ -61,13 +62,17 @@ export default function OverKortio() {
             <article className="privacy-content">
               <h2 id="wat">Wat is Kortio</h2>
               <p>
-                Op Kortio vind je per merk een actuele kortingscode, met de korting, eventuele
-                voorwaarden en, als we hem zelf hebben getest, de testdatum. Je kunt zoeken op
-                merk of bladeren per categorie, zoals{" "}
+                Op Kortio vind je per merk een kortingscode, met de korting, de voorwaarden die we
+                kennen en wat onze laatste test opleverde. Je kunt zoeken op merk of bladeren per
+                categorie, zoals{" "}
                 <Link to="/kortingscodes/mode">mode</Link>,{" "}
                 <Link to="/kortingscodes/sport">sport</Link> en{" "}
                 <Link to="/kortingscodes/beauty">beauty</Link>. In de gratis app voor iPhone en
                 Android bewaar je je favoriete merken en je eigen codes.
+              </p>
+              <p>
+                Kortio.app heeft niets te maken met Kortio.se. Dat is een Zweedse site die creditcards
+                vergelijkt.
               </p>
               <h2 id="bronnen">Waar de codes vandaan komen</h2>
               <p>
@@ -76,21 +81,40 @@ export default function OverKortio() {
                 het merk en andere overzichten van kortingscodes. Merken kunnen hun code ook zelf
                 aanmelden via <Link to="/merk-toevoegen">Merk aanmelden</Link>.
               </p>
+              <p>
+                Soms proberen we zelf een veelgebruikte code, zoals WELKOM10. Die plaatsen we alleen
+                als hij in de winkelwagen korting geeft.
+              </p>
               <h2 id="testen">Hoe we codes testen</h2>
               <p>
-                Een deel van de codes testen we zelf: we controleren in de webshop of de code wordt
-                geaccepteerd en welke korting hij geeft. Bij die codes staat "getest op" met de
-                datum. Staat er geen testdatum, dan hebben we de code nog niet zelf getest.
+                We leggen een product in de winkelwagen van de webshop, vullen de code in en
+                vergelijken de prijs ervoor en erna. Een code werkt voor ons pas als de prijs echt
+                daalt. Meestal doet een script dat. Lukt dat bij een webshop niet, dan testen we in
+                een browser, met hulp van een AI-assistent. Waar het kan, proberen we ook een
+                verzonnen code. Die moet de webshop weigeren. We bestellen niets.
               </p>
               <p>
-                Tijdelijke codes verdwijnen vanzelf uit het overzicht na hun einddatum. De pagina
-                van het merk blijft bestaan en meldt dat er een nieuwe code volgt.
+                Op de merkpagina zie je op welke dag we de code testten, wat de winkelwagen kostte
+                met en zonder code en welke andere codes geen korting gaven. Konden we niet testen,
+                bijvoorbeeld omdat je eerst moet inloggen, dan staat dat erbij. Bij korting via een
+                nieuwsbrief kijken we wat de webshop belooft. Die korting testen we niet zelf.
+              </p>
+              <p>
+                Op 24 december 2026 liepen we alle merken op Kortio na. Van de {codeTest.tested} codes
+                die we konden testen, gaven er {codeTest.worked} korting. De andere hebben we
+                vervangen of weggehaald, of we zeggen erbij dat ze niet werken. Lees{" "}
+                <Link to={codeTest.path}>de uitkomst van onze kortingscodetest</Link>.
+              </p>
+              <p>
+                Een code met een einddatum verdwijnt daarna vanzelf uit het overzicht. De pagina van
+                het merk blijft bestaan en meldt dat er nu geen geldige code is.
               </p>
               <h2 id="werkt-niet">Werkt een code niet?</h2>
               <p>
-                Meld het in de app of mail naar{" "}
-                <a href="mailto:info@kortio.app">info@kortio.app</a>. We kijken het na en halen
-                een code die niet meer werkt weg of vervangen hem. Lees ook{" "}
+                Tik op de merkpagina op “Nee” bij de vraag of de code werkte. Je kunt het ook melden
+                in de app of mailen naar <a href="mailto:info@kortio.app">info@kortio.app</a>. Na drie
+                meldingen testen we de code opnieuw. Werkt hij niet meer, dan vervangen we hem, halen
+                we hem weg of zetten we erbij dat hij niet werkt. Lees ook{" "}
                 <Link to="/kortingscode-gebruiken#werkt-niet">
                   wat je kunt doen als een kortingscode niet werkt
                 </Link>
@@ -99,7 +123,8 @@ export default function OverKortio() {
               <h2 id="verdienen">Hoe Kortio geld verdient</h2>
               <p>
                 Kortio is gratis. Bij een deel van de webshops ontvangen we een vergoeding als je
-                via onze link iets bestelt. Dat kost jou niets extra en je betaalt dezelfde prijs.
+                via onze link iets bestelt. In december 2026 was dat ongeveer 1 op de 7 webshops. Jij
+                betaalt dezelfde prijs.
               </p>
               <h2 id="wie">Wie zit erachter</h2>
               <p>

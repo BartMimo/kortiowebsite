@@ -31,7 +31,7 @@ const faqs = [
   {
     question: "Waarom werkt een code soms niet?",
     answer:
-      "Een code kan voorwaarden hebben, bijvoorbeeld een minimum bestelbedrag, een einddatum of een uitzondering voor bepaalde producten. Bekijk altijd de voorwaarden in de webshop. In de app kun je melden wanneer een code niet werkt.",
+      "Een code kan voorwaarden hebben, bijvoorbeeld een minimum bestelbedrag, een einddatum of een uitzondering voor bepaalde producten. Bekijk altijd de voorwaarden in de webshop. In de app en op de merkpagina kun je melden dat een code niet werkt.",
   },
   {
     question: "Kan ik mijn merk aanmelden?",

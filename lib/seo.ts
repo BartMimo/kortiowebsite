@@ -14,6 +14,7 @@ export const organization = {
   sameAs: [
     APP_STORE_URL,
     PLAY_STORE_URL,
+    "https://www.instagram.com/kortio.app/",
     "https://www.instagram.com/kortio.nederland/",
     "https://www.facebook.com/kortio.nederland",
   ],

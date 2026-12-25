@@ -2,6 +2,7 @@ import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Logo } from "./ui/Logo";
 import { categoryPages } from "../lib/categories";
+import { codeTest } from "../lib/code-test";
 import { LanguageRow } from "./LanguageLinks";
 import { useChrome, useLocale } from "./LocaleContext";
 import { categoryLabels } from "../lib/intl/category-labels";
@@ -93,6 +94,11 @@ export function Footer({ alternates }: { alternates?: Alternates }) {
               <li>
                 <Link to={p.about}>{t.about}</Link>
               </li>
+              {nl && (
+                <li>
+                  <Link to={codeTest.path}>Onze kortingscodetest</Link>
+                </li>
+              )}
               <li>
                 <Link to={p.privacy}>{t.privacy}</Link>
               </li>

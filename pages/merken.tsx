@@ -11,6 +11,7 @@ import { CategoryLinks } from "../components/CategoryLinks";
 import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { popularRank } from "../lib/popular";
+import { codeTest } from "../lib/code-test";
 const normalize = (s: string) =>
   s
     .normalize("NFD")
@@ -76,7 +77,7 @@ export default function MerkenPage() {
             ? `Kortingscodes ${year} voor ${count} merken & webshops | Kortio`
             : `Kortingscodes ${year} voor merken & webshops | Kortio`
         }
-        description={`Actuele kortingscodes voor ${count ? `${count} ` : ""}merken in mode, sport, beauty, wonen en meer. Tik op een code, kopieer hem en plak hem bij het afrekenen. Gratis, zonder account.`}
+        description={`Kortingscodes en kortingen van ${count ? `${count} ` : ""}merken. We proberen codes zelf uit in de winkelwagen en laten zien wat eraf ging. Gratis en zonder account.`}
         alternates={pageAlternates("home")}
         canonical="/"
         pageType="CollectionPage"
@@ -112,8 +113,9 @@ export default function MerkenPage() {
               )}
             </div>
             <p className="catalog-intro-copy">
-              Gratis kortingscodes voor mode, sport, beauty, eten en meer. Tik
-              op een code: hij wordt gekopieerd en de webshop opent.
+              We proberen codes zelf uit in de winkelwagen en laten per merk zien
+              wat eraf ging. Tik op een code: hij wordt gekopieerd en de webshop
+              opent.
             </p>
           </div>
         </section>
@@ -223,6 +225,22 @@ export default function MerkenPage() {
                 Lees hoe je een kortingscode gebruikt.
               </Link>
             </p>
+          </div>
+        </section>
+        <section className="section proof-section" aria-labelledby="proof-title">
+          <div className="site-container">
+            <h2 id="proof-title" className="section-title">
+              Zo weten we of een code werkt
+            </h2>
+            <p className="section-copy">
+              We leggen een product in de winkelwagen, vullen de code in en kijken of de prijs daalt.
+              Op 24 december 2026 gaven {codeTest.worked} van de {codeTest.tested} codes korting. De
+              andere hebben we vervangen of weggehaald, of we zeggen erbij dat ze niet werken.
+            </p>
+            <Link className="text-link" to={codeTest.path}>
+              Bekijk de uitkomst van onze test
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </section>
         <CategoryLinks />

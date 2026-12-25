@@ -26,8 +26,8 @@ export function LandingPage() {
   return (
     <>
       <SEO
-        title="Gratis kortingscodes & kortingscode-app — Kortio"
-        description="Vind gratis kortingscodes van je favoriete merken. Kopieer een code en shop met voordeel. Download Kortio voor iPhone en Android, zonder registratie."
+        title="Kortio-app: kortingscodes op je iPhone en Android"
+        description="Download de gratis Kortio-app voor iPhone en Android. Zoek een merk, kopieer de code en bewaar je favorieten en eigen codes. Zonder account."
         canonical="/home"
         schema={schema}
       />
@@ -42,7 +42,7 @@ export function LandingPage() {
               role="group"
               aria-label="Onder andere deze merken vind je in Kortio"
             >
-              <span>PicNic</span>
+              <span>Picnic</span>
               <span className="wordmark-air">air up</span>
               <span className="wordmark-up">UPFRONT</span>
               <span>AYBL</span>

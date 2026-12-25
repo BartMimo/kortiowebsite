@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer";
 import { pageAlternates } from "../lib/intl/locales";
 import { SEO } from "../components/SEO";
 import { CTA } from "../components/CTA";
+import { codeTest } from "../lib/code-test";
 
 const sections = [
   ["stappen", "Een code gebruiken"],
@@ -67,9 +68,9 @@ export default function CodeGuide() {
                   of in de Kortio-app. Lees de korting en eventuele voorwaarden.
                 </li>
                 <li>
-                  <strong>Kopieer de hele code.</strong> Gebruik de kopieerknop.
-                  Kies vervolgens ‘Naar de webshop’ en voeg de producten die je
-                  wilt kopen toe aan je winkelmandje.
+                  <strong>Tik op de code.</strong> Hij staat dan op je klembord
+                  en de webshop opent in een nieuw tabblad. Voeg daar de producten
+                  die je wilt kopen toe aan je winkelmandje.
                 </li>
                 <li>
                   <strong>Plak de code bij het afrekenen.</strong> Zoek een veld
@@ -139,10 +140,16 @@ export default function CodeGuide() {
                 zien welke korting daadwerkelijk geldt.
               </p>
               <p>
-                In de Kortio-app kun je melden dat een code niet werkt. Voor
-                vragen over je bestelling of het toepassen van de korting kun je
-                bij de webshop terecht. Een vermelding in Kortio garandeert niet
-                dat iedere bestelling aan de actievoorwaarden voldoet.
+                Het ligt vaak niet aan jou. In onze test van 24 december 2026 gaf
+                ongeveer 1 op de 4 codes op onze eigen site geen korting. Lees{" "}
+                <Link to={codeTest.path}>wat die test liet zien</Link>.
+              </p>
+              <p>
+                Op de merkpagina en in de Kortio-app kun je melden dat een code
+                niet werkt. Voor vragen over je bestelling of het toepassen van de
+                korting kun je bij de webshop terecht. Een vermelding in Kortio
+                garandeert niet dat iedere bestelling aan de actievoorwaarden
+                voldoet.
               </p>
               <h2 id="bewaren">Waar vind en bewaar ik mijn kortingscodes?</h2>
               <p>
