@@ -153,6 +153,89 @@
    }
   }
  },
+ "amori-mori": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://amorimori.com/en",
+    "country": "US",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://amorimori.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 83.55,
+    "after": 75.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://amorimori.com/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 84.25,
+    "after": 75.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://amorimori.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "ania-haie": {
   "code": "WELCOME10",
   "locales": {
@@ -1510,6 +1593,85 @@
    }
   }
  },
+ "florasis": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://florasis.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 86.0,
+    "after": 73.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://florasis.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 82.95,
+    "after": 70.51,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://florasis.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 82.95,
+    "after": 70.51,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://florasis.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 82.95,
+    "after": 70.51,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "flowsteam": {
   "code": "STEAM",
   "locales": {
@@ -1622,6 +1784,140 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "formula-plus": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://formula-plus.com/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 65.85,
+    "after": 59.27,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://formula-plus.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 65.85,
+    "after": 59.27,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://formula-plus.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 65.85,
+    "after": 59.27,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-25"
+   }
+  }
+ },
+ "geckota": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.geckota.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 120.0,
+    "after": 108.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://www.geckota.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 107.9,
+    "after": 97.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://www.geckota.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 107.9,
+    "after": 97.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://www.geckota.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 107.9,
+    "after": 97.11,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
    }
   }
  },
@@ -1897,6 +2193,87 @@
    }
   }
  },
+ "gloverall": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.gloverall.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://www.gloverall.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://www.gloverall.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://www.gloverall.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "good-american": {
   "code": "WELCOME15",
   "locales": {
@@ -2166,6 +2543,64 @@
    }
   }
  },
+ "hello-seoul": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://helloseoul.co.uk/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 66.6,
+    "after": 59.94,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://helloseoul.co.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.92,
+    "after": 72.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://helloseoul.co.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.92,
+    "after": 72.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "hexlox": {
   "code": "WELCOME10",
   "locales": {
@@ -2406,6 +2841,87 @@
    }
   }
  },
+ "icon-amsterdam": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://icon-amsterdam.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 121.95,
+    "after": 109.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://icon-amsterdam.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 80.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://icon-amsterdam.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 80.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://icon-amsterdam.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 80.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "iscooter": {
   "code": "ISC5%",
   "locales": {
@@ -2480,6 +2996,45 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "it-s-a-present": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://itsapresent.nl/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 99.98,
+    "after": 89.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://itsapresent.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 99.98,
+    "after": 89.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-25"
    }
   }
  },
@@ -3019,6 +3574,90 @@
    }
   }
  },
+ "melie": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://meliestore.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 82.0,
+    "after": 73.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://meliestore.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://meliestore.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://meliestore.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "missoma": {
   "code": "WELCOME10",
   "locales": {
@@ -3523,6 +4162,90 @@
    }
   }
  },
+ "operasport": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://operasport.net/",
+    "country": "US",
+    "currency": "USD",
+    "before": 220.0,
+    "after": 198.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://operasport.net/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 175.0,
+    "after": 157.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://operasport.net/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 175.0,
+    "after": 157.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://operasport.net/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 175.0,
+    "after": 157.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   }
+  }
+ },
  "otterbox": {
   "code": "HELLO10",
   "locales": {
@@ -3926,6 +4649,90 @@
      "US"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "serenum": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://elaineserenum.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 85.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://elaineserenum.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://elaineserenum.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://elaineserenum.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
    }
   }
  },
@@ -4581,6 +5388,90 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "van-dort": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://vandort.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 87.0,
+    "after": 78.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-25"
+   },
+   "de": {
+    "url": "https://vandort.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "fr": {
+    "url": "https://vandort.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
+   },
+   "es": {
+    "url": "https://vandort.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-25"
    }
   }
  },
