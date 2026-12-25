@@ -43,6 +43,8 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
           .map((land) => ({ land, url: safeWebURL(localizeBrand(source, locale, land).website_url) }))
           .filter((shop) => !!shop.url)
       : [];
+  // Bij sommige merken bedient de Britse winkel ook Ierland; dan staat er één link.
+  const shopLinks = localShops.filter(({ url }, i) => localShops.findIndex((shop) => shop.url === url) === i);
   const about = source ? brandAbout(source, locale) : "";
   const related = source ? relatedInMarket(source, brands, locale) : [];
   const categoryTo = categoryPath(source?.category_name, locale);
@@ -126,17 +128,17 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
                   />
                   {localShops.length > 0 && (
                     <p className="mt-3 text-sm">
-                      Shopping from {localShops.map(({ land }) => text.country[land]).join(" or ")}? Open the{" "}
-                      {localShops.map(({ land, url }, i) => (
+                      Shopping from {localShops.map(({ land }) => text.country[land]).join(" or ")}? Open{" "}
+                      {shopLinks.map(({ land, url }, i) => (
                         <span key={land}>
-                          {i > 0 && " or the "}
+                          {i > 0 && " or "}
                           <a
                             href={withClickRef(url, key)!}
                             target="_blank"
                             rel="sponsored noopener noreferrer"
                             className="underline"
                           >
-                            {land === "GB" ? "UK" : "Irish"} shop
+                            {land === "GB" ? "the UK shop" : "the shop for Ireland"}
                           </a>
                         </span>
                       ))}

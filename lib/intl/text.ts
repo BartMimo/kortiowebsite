@@ -442,7 +442,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noRow: ["Sans réduction", (l) => `${l}. Nous y avons aussi essayé le code.`],
       refused: (n) => (n === 1 ? "Nous avons aussi essayé ce code dans la boutique néerlandaise, sans obtenir de réduction :" : "Nous avons aussi essayé ces codes dans la boutique néerlandaise, sans obtenir de réduction :"),
       testMore: ["tests", "Comment nous testons les codes promo"],
-      aboutTitle: (n) => (/^[aeiouyàâéèêëîïôöûü]/i.test(n) ? `À propos d'${n}` : `À propos de ${n}`),
+      aboutTitle: (n) => (/^(?:[aeiouàâéèêëîïôöûü]|y(?![aeiou]))/i.test(n) ? `À propos d'${n}` : `À propos de ${n}`),
       howTitle: (n) => `Comment utiliser le code ${n}`,
       how: (n) => [`Touchez le code ci-dessus. Il est copié et la boutique ${n} s'ouvre dans un nouvel onglet.`, "Ajoutez vos articles au panier.", "Collez le code dans la case prévue et vérifiez que le total baisse avant de payer."],
       howMore: "Le code est refusé\u00a0?",

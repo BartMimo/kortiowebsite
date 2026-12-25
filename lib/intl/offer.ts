@@ -71,7 +71,7 @@ const suffixes: [RegExp, Words | null, Words?][] = [
   [
     /^,? ?\(?niet op (alle producten)\)?$/,
     { en: "(not on every product)", de: "(nicht auf alle Produkte)", fr: "(hors certains produits)", es: "(no en todos los productos)" },
-    { en: "%a off selected items", de: "%a auf ausgewählte Artikel", fr: "%a sur une sélection", es: "%a en artículos elegidos" },
+    { en: "%a off selected items", de: "%a auf ausgewählte Artikel", fr: "%a sur une sélection", es: "%a en una selección" },
   ],
   [
     /^,? ?\(?niet op sale(-artikelen)?\)?$/,

@@ -60,9 +60,9 @@
   "es": "Björn Borg es una marca sueca que lleva el nombre del tenista, con ropa interior, ropa deportiva, bañadores y calcetines."
  },
  "blakely": {
-  "en": "Blakely sells men's and women's clothing through its own European store: hoodies, sweatshirts, jackets, jeans and activewear. The children's line is called Mini Blakely.",
-  "de": "Blakely verkauft Damen- und Herrenmode über einen eigenen europäischen Shop: Hoodies, Sweatshirts, Jacken, Jeans und Sportkleidung. Die Kinderlinie heißt Mini Blakely.",
-  "fr": "Blakely vend des vêtements pour femmes et hommes sur sa propre boutique européenne : sweats à capuche, pulls, vestes, jeans et tenues de sport. La ligne enfant s'appelle Mini Blakely."
+  "en": "Blakely sells men's and women's clothing through its own European store: hoodies, sweatshirts, jackets, jeans and activewear. The children's line is called Mini Blakely. Its terms say that discount codes don't work on sale items, unless stated otherwise.",
+  "de": "Blakely verkauft Damen- und Herrenmode über einen eigenen europäischen Shop: Hoodies, Sweatshirts, Jacken, Jeans und Sportkleidung. Die Kinderlinie heißt Mini Blakely. Laut den Bedingungen gelten Rabattcodes nicht für reduzierte Ware, sofern nichts anderes angegeben ist.",
+  "fr": "Blakely vend des vêtements pour femmes et hommes sur sa propre boutique européenne : sweats à capuche, pulls, vestes, jeans et tenues de sport. La ligne enfant s'appelle Mini Blakely. D'après ses conditions, les codes promo ne valent pas pour les articles soldés, sauf mention contraire."
  },
  "blush-fashionstore": {
   "en": "Blush Fashionstore is an online shop for women's clothing and accessories: dresses, tops, trousers, shoes, jewellery and perfume.",
@@ -121,9 +121,9 @@
   "es": "Dresscode & Co es una boutique de moda de Limburgo (Países Bajos), abierta en 2005, con ropa de diseño, zapatos, perfumes y velas. La tienda está en inglés."
  },
  "dutch-d": {
-  "en": "Dutch'D is a Dutch brand for handmade shoes: trainers, loafers and boots designed in the Netherlands, along with clothing and accessories.",
-  "de": "Dutch'D ist eine niederländische Marke für handgefertigte Schuhe: Sneaker, Loafer und Stiefel, entworfen in den Niederlanden, dazu Kleidung und Accessoires.",
-  "fr": "Dutch'D est une marque néerlandaise de chaussures faites main : baskets, mocassins et bottes dessinés aux Pays-Bas, avec aussi des vêtements et des accessoires."
+  "en": "Dutch'D is a Dutch brand for handmade shoes: trainers, loafers and boots designed in the Netherlands, along with clothing and accessories. In our Dutch test the code gave no discount on a water bottle.",
+  "de": "Dutch'D ist eine niederländische Marke für handgefertigte Schuhe: Sneaker, Loafer und Stiefel, entworfen in den Niederlanden, dazu Kleidung und Accessoires. In unserem Test in den Niederlanden galt der Code nicht für eine Trinkflasche.",
+  "fr": "Dutch'D est une marque néerlandaise de chaussures faites main : baskets, mocassins et bottes dessinés aux Pays-Bas, avec aussi des vêtements et des accessoires. Dans notre test aux Pays-Bas, le code n'a pas fonctionné sur une gourde."
  },
  "earkings": {
   "en": "Earkings sells home and everyday products, from safes and vacuum cleaners to electronics and pregnancy pillows.",
@@ -141,9 +141,9 @@
   "es": "Finbike vende bicicletas eléctricas y las envía desde almacenes en el Reino Unido y la UE."
  },
  "fitjeans": {
-  "en": "Fitjeans sells stretch jeans for women in various fits and waist heights, plus shorts and skirts.",
-  "de": "Fitjeans verkauft Stretch-Jeans für Damen in verschiedenen Schnitten und Bundhöhen, dazu Shorts und Röcke.",
-  "fr": "Fitjeans vend des jeans stretch pour femmes, en plusieurs coupes et hauteurs de taille, ainsi que des shorts et des jupes."
+  "en": "Fitjeans sells stretch jeans for women in various fits and waist heights, plus shorts and skirts. In our Dutch test the code gave no discount on a pair of shorts.",
+  "de": "Fitjeans verkauft Stretch-Jeans für Damen in verschiedenen Schnitten und Bundhöhen, dazu Shorts und Röcke. In unserem Test in den Niederlanden galt der Code nicht für eine kurze Hose.",
+  "fr": "Fitjeans vend des jeans stretch pour femmes, en plusieurs coupes et hauteurs de taille, ainsi que des shorts et des jupes. Dans notre test aux Pays-Bas, le code n'a pas fonctionné sur un short."
  },
  "florafy": {
   "en": "Florafy sells lifelike artificial plants and flowers that need no care, plus pots and vases.",
@@ -152,10 +152,10 @@
   "es": "Florafy vende plantas y flores artificiales de aspecto natural que no necesitan cuidados, además de macetas y jarrones."
  },
  "flowsteam": {
-  "en": "Flowsteam sells clothes steamers and steam cleaners, with accessories such as microfibre cloths and a floor head.",
-  "de": "Flowsteam verkauft Dampfglätter und Dampfreiniger, dazu Zubehör wie Mikrofasertücher und eine Bodendüse.",
-  "fr": "Flowsteam vend des défroisseurs et des nettoyeurs vapeur, avec des accessoires comme des chiffons microfibres et une brosse pour sols.",
-  "es": "Flowsteam vende planchas de vapor verticales y limpiadores a vapor, con accesorios como paños de microfibra y un cabezal para suelos."
+  "en": "Flowsteam sells clothes steamers and steam cleaners, with accessories such as microfibre cloths and a floor head. In our Dutch test the code gave no discount on a storage case.",
+  "de": "Flowsteam verkauft Dampfglätter und Dampfreiniger, dazu Zubehör wie Mikrofasertücher und eine Bodendüse. In unserem Test in den Niederlanden galt der Code nicht für einen Aufbewahrungskoffer.",
+  "fr": "Flowsteam vend des défroisseurs et des nettoyeurs vapeur, avec des accessoires comme des chiffons microfibres et une brosse pour sols. Dans notre test aux Pays-Bas, le code n'a pas fonctionné sur une mallette de rangement.",
+  "es": "Flowsteam vende planchas de vapor verticales y limpiadores a vapor, con accesorios como paños de microfibra y un cabezal para suelos. En nuestra prueba en los Países Bajos, el código no funcionó con un maletín de almacenamiento."
  },
  "food-for-skin": {
   "en": "Food for Skin sells natural skincare with bioactives: cleansers, serums, creams and SPF30. A skin test on the site helps you choose.",
@@ -178,9 +178,9 @@
   "es": "Gimber elabora bebidas de jengibre sin alcohol: concentrado en botella y latas listas para beber."
  },
  "gina-tricot": {
-  "en": "Gina Tricot is a Swedish fashion chain for women, with dresses, tops, knitwear, jeans and jackets.",
-  "de": "Gina Tricot ist eine schwedische Modekette für Damen mit Kleidern, Tops, Strick, Jeans und Jacken.",
-  "fr": "Gina Tricot est une chaîne de mode suédoise pour femme : robes, hauts, mailles, jeans et vestes."
+  "en": "Gina Tricot is a Swedish fashion chain for women, with dresses, tops, knitwear, jeans and jackets. Sale prices can't be combined with a discount code.",
+  "de": "Gina Tricot ist eine schwedische Modekette für Damen mit Kleidern, Tops, Strick, Jeans und Jacken. Reduzierte Preise lassen sich nicht mit einem Rabattcode kombinieren.",
+  "fr": "Gina Tricot est une chaîne de mode suédoise pour femme : robes, hauts, mailles, jeans et vestes. Les prix soldés ne se cumulent pas avec un code promo."
  },
  "gisser-jewels": {
   "en": "Gisser Jewels sells jewellery in sterling silver, gold-plated silver and 14k gold."
@@ -286,7 +286,7 @@
   "es": "Manucurist es una marca francesa de esmaltes con hasta un 84 % de ingredientes de origen vegetal. Green Flash es su alternativa al esmalte semipermanente."
  },
  "missoma": {
-  "en": "Missoma is a British jewellery brand with necklaces, earrings, rings and bracelets."
+  "en": "Missoma is a British jewellery brand with necklaces, earrings, rings and bracelets. In our Dutch test the code gave no discount on two pieces from collaborations, with Harris Reed and Lucy Williams."
  },
  "moft": {
   "en": "MOFT makes slim stands, cases and holders for phones, tablets and laptops.",
@@ -442,8 +442,8 @@
   "es": "Undiemeister vende ropa interior para hombre, como bóxers y bóxers largos, por unidades o en packs."
  },
  "vedder-vedder": {
-  "en": "Vedder & Vedder is a Dutch jewellery brand with necklaces, rings, bracelets and earrings, many of which can be personalised.",
-  "de": "Vedder & Vedder ist eine niederländische Schmuckmarke mit Ketten, Ringen, Armbändern und Ohrringen, von denen sich viele personalisieren lassen."
+  "en": "Vedder & Vedder is a Dutch jewellery brand with necklaces, rings, bracelets and earrings, many of which can be personalised. Its Dutch promotion terms exclude sale items, sets and new arrivals, among other things.",
+  "de": "Vedder & Vedder ist eine niederländische Schmuckmarke mit Ketten, Ringen, Armbändern und Ohrringen, von denen sich viele personalisieren lassen. Laut den niederländischen Aktionsbedingungen sind unter anderem reduzierte Artikel, Sets und Neuheiten ausgeschlossen."
  },
  "vivid-green": {
   "de": "Vivid Green verkauft Haushaltsgeräte wie Küchenmaschinen, Airfryer, Kaffeemaschinen und Staubsauger.",
