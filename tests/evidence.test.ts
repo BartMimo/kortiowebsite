@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { brandAnswer } from "../lib/brand-answer.ts";
 import { displayName } from "../lib/brand-aliases.ts";
-import { dateNL, offerText } from "../lib/brand-seo.ts";
+import { brandDescription, brandTitle, dateNL, offerText } from "../lib/brand-seo.ts";
 import { slugify } from "../lib/slug.ts";
 import { amounts, conditions, plainAmounts } from "../lib/evidence.ts";
 import type { TestEvidence } from "../lib/evidence.ts";
@@ -79,7 +79,8 @@ test("the answer names code, brand and amounts, and never a test date", () => {
       if (e.mixed) assert(!answer.lead.includes("werd"), `${slug}: bedrag zonder uitleg`);
     }
     if (["none", "same", "untested"].includes(e.result)) assert.doesNotMatch(answer.text, /^Ja/, slug);
-    if (e.result !== "untested") assert(answer.checked?.startsWith(dateNL(e.tested)), `${slug}: testdatum`);
+    if (e.result !== "untested")
+      assert(answer.checked?.startsWith(dateNL(e.paused ?? e.tested)), `${slug}: testdatum`);
   }
 });
 
@@ -122,4 +123,42 @@ test("a corrected brand name keeps the address Google already knows", () => {
   assert.equal(slugify(displayName("Your Suprise")), "your-suprise");
   assert.equal(slugify(displayName("PicNic")), "picnic");
   assert.equal(displayName("Mr Marvis"), "Mr Marvis");
+});
+
+test("an offer that was not running is never promised, and the page says what you do get", () => {
+  const e: TestEvidence = {
+    code: "VIA UNIDAYS",
+    discount: "15% Studentenkorting via UNiDAYS",
+    tested: "2026-12-24",
+    result: "offer",
+    paused: "2026-12-25",
+    instead: { offer: "10% korting op je eerste bestelling via de app", short: "10% via de app" },
+  };
+  const b = brandOf("Rituals", e);
+  const answer = brandAnswer(b, offerText(e.discount), e, now);
+  assert.equal(brandTitle(b, now, e), "Rituals kortingscode december 2026: 10% via de app | Kortio");
+  assert.equal(
+    brandDescription(b, undefined, now, e),
+    "Rituals kortingscode: 10% korting op je eerste bestelling via de app. De studentenkorting via UNiDAYS liep niet toen we keken.",
+  );
+  assert.equal(answer.lead, "10% korting op je eerste bestelling via de app. De studentenkorting via UNiDAYS liep niet toen we keken.");
+  assert.match(answer.text, /De studentenkorting via UNiDAYS \(15% studentenkorting\) liep niet toen we keken\./);
+  assert.equal(answer.checked, "25 december 2026, door Kortio");
+  // Zonder alternatief staat er geen korting in de titel.
+  const without = { ...e, instead: undefined };
+  assert.equal(brandTitle(b, now, without), "Rituals kortingscode december 2026 | Kortio");
+});
+
+test("conditions read at the shop are full sentences with a source", () => {
+  for (const [slug, e] of Object.entries(all)) {
+    const texts = [e.who, e.min, e.not, e.combine, e.valid, e.how, e.note].filter((x): x is string => !!x);
+    for (const text of texts) {
+      assert.match(text, /^[\p{Lu}€\d“‘'"]/u, `${slug}: begint niet met een hoofdletter: ${text}`);
+      assert.match(text, /[.!?]$/, `${slug}: eindigt niet met een punt: ${text}`);
+      assert.doesNotMatch(text, / {2}|\.\.| \./, `${slug}: ${text}`);
+    }
+    if (e.who || e.min || e.not || e.combine || e.valid || e.how) assert.match(e.source ?? "", /^https:\/\//, `${slug}: bron ontbreekt`);
+    if (e.paused) assert.match(e.paused, /^20\d\d-\d\d-\d\d$/, slug);
+    if (e.instead) assert(e.paused && e.source, `${slug}: instead zonder paused of bron`);
+  }
 });

@@ -58,6 +58,13 @@ export function offerKind(code: string | null | undefined): OfferKind {
   if (/^via\s+unidays$/i.test((code ?? "").trim())) return "student";
   return "code";
 }
+// "De studentenkorting via UNiDAYS liep niet toen we keken."
+export const pausedOffer = (kind: OfferKind): string =>
+  kind === "student"
+    ? "De studentenkorting via UNiDAYS"
+    : kind === "newsletter"
+      ? "De korting via de nieuwsbrief"
+      : "Het aanbod";
 // Een echte code om te plakken. Bij Google AI staat er bijvoorbeeld een zin ("Klik op Website voor de link").
 export const isPlainCode = (code: string | null | undefined): code is string =>
   !!code && offerKind(code) === "code" && !/\s/.test(code.trim());
@@ -102,9 +109,14 @@ export function brandTitle(
   const names = [...new Set([nameWithAlias(brand.name, slug), brand.name, ...(alias ? [alias] : [])])];
   // Gaf de code bij de laatste test geen korting, dan beloven we die ook niet in de titel. Bij een
   // nieuwsbrief- of studentenkorting staat er altijd bij dat het geen losse code is.
-  const none = evidence?.result === "none";
+  // Loopt het aanbod nu niet, dan staat er wat je bij die winkel wel krijgt.
+  const none = evidence?.result === "none" || !!evidence?.paused;
   const full = !none && offerKind(brand.code) === "code" ? offerText(brand.discount_text, [brand.name, alias]) : "";
-  const short = none ? [] : shortOffers(brand.discount_text, brand.code);
+  const short = evidence?.paused && evidence.instead
+    ? [evidence.instead.short]
+    : none
+      ? []
+      : shortOffers(brand.discount_text, brand.code);
   const withOffer = (offer: string) => [
     ...names.map((name) => `${head(name)}: ${offer} | Kortio`),
     ...names.map((name) => `${head(name)}: ${offer}`),
@@ -152,8 +164,13 @@ export function brandDescription(
   const fact = shipping && shipping.length <= 70 ? shipping : undefined;
   const lead = `${name} kortingscode${offer ? ` voor ${offer}` : ""}`;
   const other = offer ? `${name} kortingscode: ${offer}` : `${name} kortingscode`;
-  const parts =
-    kind === "newsletter"
+  const parts = evidence?.paused
+    ? [
+        evidence.instead ? `${name} kortingscode: ${evidence.instead.offer}.` : `${name} kortingscode en korting.`,
+        `${pausedOffer(kind)} liep niet toen we keken.`,
+        fact,
+      ]
+    : kind === "newsletter"
       ? [
           `${other}, via de nieuwsbrief.`,
           refused > 2 ? `We probeerden ook ${refused} andere codes: die gaven geen korting.` : undefined,

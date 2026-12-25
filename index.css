@@ -900,6 +900,9 @@ img {
   line-height: 1.65;
   margin-bottom: 20px;
 }
+.brand-offer::first-letter {
+  text-transform: uppercase;
+}
 .brand-validity {
   font-size: 11px;
   color: #59687a;
@@ -3062,6 +3065,17 @@ img {
 .brand-facts svg {
   width: 14px;
   height: 14px;
+}
+
+.brand-notice {
+  margin: -4px 0 18px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #fff3d1;
+  color: #5c3b00;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 /* --- De bon bovenaan de merkpagina ---------------------------------------- */

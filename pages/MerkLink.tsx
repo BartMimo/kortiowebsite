@@ -87,7 +87,7 @@ export default function MerkLink() {
       : null,
     returnDays ? `Retour binnen ${returnDays} dagen` : null,
     // Gaf de laatste test geen korting, dan staat er geen vinkje "Getest" op de bon.
-    brand?.last_verified_at && evidence?.result !== "none" && evidence?.result !== "untested"
+    brand?.last_verified_at && !evidence?.paused && evidence?.result !== "none" && evidence?.result !== "untested"
       ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(brand.last_verified_at, false)}`
       : null,
   ].filter((fact): fact is string => !!fact);
@@ -222,6 +222,11 @@ export default function MerkLink() {
                   headingLevel="h2"
                   variant="hero"
                   facts={cardFacts}
+                  notice={
+                    evidence?.paused
+                      ? `Dit aanbod liep niet toen we keken.${evidence.instead ? " Hieronder staat wat je wel krijgt." : ""}`
+                      : undefined
+                  }
                 />
                 <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
                   Kortio ontvangt mogelijk een vergoeding als je via onze link bestelt. Dat kost
@@ -287,6 +292,8 @@ export default function MerkLink() {
                       <li>{evidence.how}</li>
                       <li>Controleer of de korting is verrekend voordat je betaalt.</li>
                     </ol>
+                  ) : evidence?.paused && evidence.how ? (
+                    <p>{evidence.how}</p>
                   ) : kind !== "code" ? (
                     <ol className="merk-steps">
                       <li>Tik hierboven op de korting. De webshop opent in een nieuw tabblad.</li>

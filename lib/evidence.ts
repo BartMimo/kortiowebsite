@@ -22,6 +22,11 @@ export type TestEvidence = {
   be?: boolean; // dezelfde code met België als land in de winkelwagen: wel of geen korting
   refused?: string[]; // codes die bij dezelfde test geen korting gaven
   note?: string; // extra zin voor de lezer
+  // Een nieuwsbrief- of studentenkorting die niet liep toen we keken (jjjj-mm-dd). instead: wat je bij die winkel
+  // dan wel krijgt, gelezen op de site van de winkel. offer: "10% korting op je eerste bestelling via de app",
+  // short: "10% via de app" (voor de titel). who, not, how en source gaan in dat geval over instead.
+  paused?: string;
+  instead?: { offer: string; short: string };
   // Voorwaarden van de winkel zelf, met bron. Alleen wat we daar hebben gelezen.
   who?: string;
   min?: string;

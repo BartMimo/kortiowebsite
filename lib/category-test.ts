@@ -79,7 +79,16 @@ export function categoryOverview(brands: Brand[], now = new Date()): CategoryOve
     .join(" ");
   return {
     direct: direct.map((x) => row(x, result(x.evidence))),
-    signup: signup.map((x) => row(x, x.kind === "student" ? "met een studentenaccount" : "via de nieuwsbrief")),
+    signup: signup.map((x) =>
+      row(
+        x,
+        x.evidence?.paused
+          ? "liep niet toen we keken"
+          : x.kind === "student"
+            ? "met een studentenaccount"
+            : "via de nieuwsbrief",
+      ),
+    ),
     seen: seen.length,
     text,
   };

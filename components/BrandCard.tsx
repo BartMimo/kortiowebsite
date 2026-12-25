@@ -14,6 +14,7 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
 // href: link naar de merkpagina (overzicht en categoriepagina's). Op de merkpagina zelf niet.
 // headingLevel: h2 op de merkpagina (direct onder de h1), anders h3 onder de h2 van het overzicht.
 // variant "hero": de grote bon bovenaan de merkpagina. facts: korte feiten onder de korting.
+// notice: waarschuwing op de bon, bijvoorbeeld als een aanbod nu niet loopt.
 // Herontwerp december 2026: de korting is het grootste element; de merknaam staat klein bovenaan.
 export function BrandCard({
   brand,
@@ -22,6 +23,7 @@ export function BrandCard({
   headingLevel: Heading = "h3",
   variant = "grid",
   facts = [],
+  notice,
   categoryLabel,
 }: {
   brand: Brand;
@@ -30,6 +32,7 @@ export function BrandCard({
   headingLevel?: "h2" | "h3";
   variant?: "grid" | "hero";
   facts?: string[];
+  notice?: string;
   categoryLabel?: string;
 }) {
   const locale = useLocale();
@@ -213,6 +216,7 @@ export function BrandCard({
           ))}
         </ul>
       )}
+      {notice && <p className="brand-notice">{notice}</p>}
       {hero && <div className="ticket-perforation" aria-hidden="true" />}
       {brand.code ? (
         <div className={`coupon-wrap ${revealed ? "is-open" : ""}`}>

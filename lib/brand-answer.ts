@@ -2,7 +2,7 @@
 // bedragen, zodat een bezoeker en een AI-dienst hem los kunnen lezen. De testdatum staat bewust niet in die zin
 // maar in een eigen regel eronder: Google mag de zin als beschrijving gebruiken, en daar wil Bart geen datum.
 import type { Brand } from "./catalog.ts";
-import { dateNL, isPlainCode, offerKind, testedWithin } from "./brand-seo.ts";
+import { dateNL, isPlainCode, offerKind, pausedOffer, testedWithin } from "./brand-seo.ts";
 import { amounts, cartLine, plainAmounts } from "./evidence.ts";
 import type { TestEvidence } from "./evidence.ts";
 
@@ -44,6 +44,20 @@ export function brandAnswer(
   const base = { question: `Werkt de ${name} kortingscode?`, refused };
   const at = offer ? `${capital(offer)} bij ${name}` : `Korting bij ${name}`;
 
+  if (evidence?.paused) {
+    const gone = pausedOffer(kind);
+    const { instead } = evidence;
+    return {
+      ...base,
+      lead: `${instead ? `${capital(instead.offer)}. ` : ""}${gone} liep niet toen we keken.`,
+      text: `Een losse code die voor iedereen werkt hebben we niet gevonden.${
+        instead ? ` Wel krijg je bij ${name} ${instead.offer}.` : ""
+      } ${gone}${offer ? ` (${offer.replace(/ via unidays| \(alleen studenten\)/gi, "")})` : ""} liep niet toen we keken.${
+        evidence.note ? ` ${evidence.note}` : ""
+      }`,
+      checked: `${dateNL(evidence.paused)}, door Kortio`,
+    };
+  }
   if (kind === "newsletter")
     return {
       ...base,
