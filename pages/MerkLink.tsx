@@ -22,6 +22,8 @@ import {
   offerKind,
   offerText,
   relatedBrands,
+  studentService,
+  theCode,
 } from "../lib/brand-seo";
 import { categoryPageFor } from "../lib/categories";
 import { amounts, conditions } from "../lib/evidence";
@@ -53,6 +55,12 @@ export default function MerkLink() {
   const evidence = brand ? testEvidence(brand) : null;
   const answer = brand && !expired ? brandAnswer(brand, offer, evidence) : null;
   const receipt = amounts(evidence);
+  // Winkels waar het anders gaat dan met een veld bij het afrekenen, zoals een code die alleen in de app werkt.
+  const how =
+    evidence?.how ??
+    (brand && kind === "code" && /alleen in de app/i.test(offer)
+      ? `Open de app van ${brand.name} en vul de code daar in bij het afrekenen.`
+      : undefined);
   const related = brand ? relatedBrands(brand, brands) : [];
   const until = brand?.is_temporary && brand.valid_until ? dateNL(brand.valid_until) : null;
   const terms = answer
@@ -278,30 +286,36 @@ export default function MerkLink() {
                 <section className="mt-10">
                   <h2 className="mb-3 text-xl font-semibold">
                     {kind === "code"
-                      ? `Zo gebruik je de ${brand.name} kortingscode of actiecode`
-                      : `Zo krijg je de korting van ${brand.name}`}
+                      ? `Zo gebruik je ${theCode(brand.name, "kortingscode of actiecode")}`
+                      : kind === "link"
+                        ? `Zo krijg je het aanbod van ${brand.name}`
+                        : `Zo krijg je de korting van ${brand.name}`}
                   </h2>
-                  {kind === "code" && evidence?.how ? (
-                    // Winkels waar het anders gaat dan met een veld bij het afrekenen, zoals een app.
+                  {kind === "code" && how ? (
                     <ol className="merk-steps">
                       <li>
-                        Tik hierboven op {isPlainCode(brand.code) ? "de code" : "het aanbod"}.{" "}
-                        {isPlainCode(brand.code) ? "Hij staat dan op je klembord en de" : "De"} site
-                        van {brand.name} opent in een nieuw tabblad.
+                        Tik hierboven op de code. Hij staat dan op je klembord en de site van{" "}
+                        {brand.name} opent in een nieuw tabblad.
                       </li>
-                      <li>{evidence.how}</li>
+                      <li>{how}</li>
                       <li>Controleer of de korting is verrekend voordat je betaalt.</li>
                     </ol>
-                  ) : evidence?.paused && evidence.how ? (
-                    <p>{evidence.how}</p>
+                  ) : evidence?.paused && how ? (
+                    <p>{how}</p>
+                  ) : kind === "link" ? (
+                    <ol className="merk-steps">
+                      <li>Tik hierboven op het aanbod. De uitnodigingslink opent in een nieuw tabblad.</li>
+                      {how && <li>{how}</li>}
+                      <li>Lees de voorwaarden voordat je akkoord gaat.</li>
+                    </ol>
                   ) : kind !== "code" ? (
                     <ol className="merk-steps">
                       <li>Tik hierboven op de korting. De webshop opent in een nieuw tabblad.</li>
                       <li>
-                        {evidence?.how ??
+                        {how ??
                           (kind === "newsletter"
                             ? "Schrijf je daar in voor de nieuwsbrief. Dat kan vaak onderaan de pagina of in een pop-up."
-                            : "Meld je met je studentenaccount aan bij UNiDAYS en haal je persoonlijke code op.")}
+                            : `Bevestig via ${studentService(brand.code)} dat je student bent. Je krijgt dan een persoonlijke code.`)}
                       </li>
                       <li>
                         {kind === "newsletter"
@@ -322,7 +336,7 @@ export default function MerkLink() {
                     </li>
                   </ol>
                   )}
-                  {kind === "code" && !evidence?.how && (
+                  {kind === "code" && !how && (
                   <p className="mt-3 text-sm">
                     Webshops geven dat veld verschillende namen, zoals kortingscode, actiecode,
                     promotiecode, kortingsbon of voucher; het is steeds hetzelfde veld. Meer uitleg:{" "}
@@ -411,7 +425,9 @@ export default function MerkLink() {
                   {related.map((b) => (
                     <li key={b.id}>
                       <Link to={`/m/${slugify(b.name)}`}>{b.name} kortingscode</Link>
-                      {b.discount_text && <span>{offerText(b.discount_text, [b.name])}</span>}
+                      {(b.warning || b.discount_text) && (
+                        <span>{b.warning ?? offerText(b.discount_text, [b.name])}</span>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -19,7 +19,8 @@ export type TestEvidence = {
   // De korting ging maar van een deel van de winkelwagen af. De bedragen staan dan alleen bij de uitleg (note)
   // en niet los in de beschrijving voor Google of bovenaan de pagina.
   mixed?: boolean;
-  be?: boolean; // dezelfde code met België als land in de winkelwagen: wel of geen korting
+  // Dezelfde code met België als land in de winkelwagen: wel of geen korting. Een zin als het anders zit.
+  be?: boolean | string;
   refused?: string[]; // codes die bij dezelfde test geen korting gaven
   note?: string; // extra zin voor de lezer
   // Een nieuwsbrief- of studentenkorting die niet liep toen we keken (jjjj-mm-dd). instead: wat je bij die winkel
@@ -95,9 +96,11 @@ export function conditions(
     ["Combineren", e?.combine],
     [
       "België",
-      e?.be === true
-        ? "Met België als land gaf de code ook korting."
-        : e?.be === false && "Met België als land gaf de code geen korting.",
+      typeof e?.be === "string"
+        ? e.be
+        : e?.be === true
+          ? "Met België als land gaf de code ook korting."
+          : e?.be === false && "Met België als land gaf de code geen korting.",
     ],
     ["Geldig", until ? `Tot en met ${until}.` : e?.valid],
   ];

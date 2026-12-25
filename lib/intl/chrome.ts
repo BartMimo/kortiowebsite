@@ -14,6 +14,7 @@ export type Chrome = {
   closeMenu: string;
   language: string;
   allBrands: string;
+  breadcrumb: string; // label van het kruimelpad, voor schermlezers
   loading: string;
   footerTagline: [string, string];
   disclosure: string;
@@ -51,11 +52,13 @@ export type Chrome = {
     copyAria: (code: string, name: string) => string;
     copiedAria: (name: string) => string;
     newsletter: string;
-    student: string;
+    student: string; // met UNiDAYS; loopt het via een andere dienst, dan vult de bon die naam in
+    link: string;
     noCode: string;
     explainer: Kinds;
     hint: Kinds;
     toShop: string;
+    toOffer: string;
     toShopAria: (name: string) => string;
     copied: string;
     tapToCopy: string;
@@ -67,7 +70,7 @@ export type Chrome = {
     copyFailed: string;
   };
 };
-const same = (code: string, other: string): Kinds => ({ code, newsletter: other, student: other });
+const same = (code: string, other: string, link = other): Kinds => ({ code, newsletter: other, student: other, link });
 
 export const chrome: Record<Locale, Chrome> = {
   nl: {
@@ -81,6 +84,7 @@ export const chrome: Record<Locale, Chrome> = {
     closeMenu: "Menu sluiten",
     language: "Taal",
     allBrands: "Alle merken",
+    breadcrumb: "Kruimelpad",
     loading: "Een momentje…",
     footerTagline: [
       "Een beetje slimmer shoppen.",
@@ -114,31 +118,35 @@ export const chrome: Record<Locale, Chrome> = {
       noOffer: "Bekijk het aanbod bij dit merk.",
       featured: "Uitgelicht",
       until: (d) => `Geldig t/m ${d}`,
-      showShort: same("Toon code", "Toon korting"),
-      show: same("Toon de code", "Toon de korting"),
+      showShort: same("Toon code", "Toon korting", "Toon aanbod"),
+      show: same("Toon de code", "Toon de korting", "Toon het aanbod"),
       showAndOpen: (k, shop) =>
-        `Toon ${k === "code" ? "code" : "korting"} en open ${shop ?? "de webshop"}`,
-      coverAria: (k, n) => `Toon ${k === "code" ? "kortingscode" : "korting"} voor ${n}`,
+        `Toon ${k === "code" ? "code" : k === "link" ? "aanbod" : "korting"} en open ${shop ?? "de webshop"}`,
+      coverAria: (k, n) => `Toon ${k === "code" ? "kortingscode" : k === "link" ? "aanbod" : "korting"} voor ${n}`,
       copyAria: (c, n) => `Kopieer kortingscode ${c} voor ${n}`,
       copiedAria: (n) => `Code voor ${n} gekopieerd; kopieer opnieuw`,
       newsletter: "Schrijf je in bij de nieuwsbrief",
       student: "Via UNiDAYS",
+      link: "Je hebt geen code nodig",
       noCode: "Voor dit aanbod is geen code beschikbaar.",
       explainer: {
         code: "De code wordt gekopieerd. De webshop opent in een nieuw tabblad.",
         newsletter: "Je krijgt de korting na inschrijving. De webshop opent in een nieuw tabblad.",
         student: "Alleen voor studenten. De webshop opent in een nieuw tabblad.",
+        link: "Je hebt geen code nodig. De uitnodigingslink opent in een nieuw tabblad.",
       },
       hint: {
         code: "Plak de code bij het afrekenen in de webshop.",
         newsletter: "Schrijf je in op de site van de webshop. Je krijgt de korting per mail.",
-        student: "Meld je aan bij UNiDAYS en haal daar je persoonlijke code op.",
+        student: "Bevestig via UNiDAYS dat je student bent. Je krijgt dan een persoonlijke code.",
+        link: "Open de uitnodigingslink en log in om te zien of je het aanbod krijgt.",
       },
       toShop: "Naar de webshop",
+      toOffer: "Naar het aanbod",
       toShopAria: (n) => `Open de webshop van ${n} in een nieuw tabblad`,
       copied: "Code gekopieerd",
       tapToCopy: "Tik om te kopiëren",
-      worked: same("Werkte de code?", "Kreeg je de korting?"),
+      worked: same("Werkte de code?", "Kreeg je de korting?", "Kreeg je het aanbod?"),
       yes: "Ja",
       no: "Nee",
       thanksWorks: "Fijn, bedankt voor het melden.",
@@ -157,6 +165,7 @@ export const chrome: Record<Locale, Chrome> = {
     closeMenu: "Close menu",
     language: "Language",
     allBrands: "All brands",
+    breadcrumb: "Breadcrumb",
     loading: "One moment…",
     footerTagline: ["Shop a little smarter.", "Discount codes, tested in a real shopping basket."],
     disclosure:
@@ -195,18 +204,22 @@ export const chrome: Record<Locale, Chrome> = {
       copiedAria: (n) => `Code for ${n} copied; copy again`,
       newsletter: "Sign up for the newsletter",
       student: "Through UNiDAYS",
+      link: "You don't need a code",
       noCode: "There is no code for this offer.",
       explainer: {
         code: "We copy the code for you. The shop opens in a new tab.",
         newsletter: "You get the discount after signing up. The shop opens in a new tab.",
         student: "For students only. The shop opens in a new tab.",
+        link: "You don't need a code. The invitation link opens in a new tab.",
       },
       hint: {
         code: "Paste the code at the checkout.",
         newsletter: "Sign up on the shop's website. The discount arrives by email.",
         student: "Sign in to UNiDAYS to get your personal code.",
+        link: "Open the invitation link and sign in to see if you get the offer.",
       },
       toShop: "Go to the shop",
+      toOffer: "Go to the offer",
       toShopAria: (n) => `Open the ${n} shop in a new tab`,
       copied: "Code copied",
       tapToCopy: "Tap to copy",
@@ -229,6 +242,7 @@ export const chrome: Record<Locale, Chrome> = {
     closeMenu: "Menü schließen",
     language: "Sprache",
     allBrands: "Alle Marken",
+    breadcrumb: "Brotkrümelnavigation",
     loading: "Einen Moment…",
     footerTagline: ["Ein bisschen cleverer shoppen.", "Gutscheincodes, im echten Warenkorb getestet."],
     disclosure:
@@ -267,18 +281,22 @@ export const chrome: Record<Locale, Chrome> = {
       copiedAria: (n) => `Code für ${n} kopiert; erneut kopieren`,
       newsletter: "Zum Newsletter anmelden",
       student: "Über UNiDAYS",
+      link: "Du brauchst keinen Code",
       noCode: "Für dieses Angebot gibt es keinen Code.",
       explainer: {
         code: "Der Code wird kopiert. Der Shop öffnet sich in einem neuen Tab.",
         newsletter: "Den Rabatt gibt es nach der Anmeldung. Der Shop öffnet sich in einem neuen Tab.",
         student: "Nur für Studierende. Der Shop öffnet sich in einem neuen Tab.",
+        link: "Du brauchst keinen Code. Der Einladungslink öffnet sich in einem neuen Tab.",
       },
       hint: {
         code: "Füge den Code an der Kasse des Shops ein.",
         newsletter: "Melde dich auf der Website des Shops an. Der Rabatt kommt per E-Mail.",
         student: "Melde dich bei UNiDAYS an und hol dir dort deinen persönlichen Code.",
+        link: "Öffne den Einladungslink und melde dich an, um zu sehen, ob du das Angebot bekommst.",
       },
       toShop: "Zum Shop",
+      toOffer: "Zum Angebot",
       toShopAria: (n) => `Shop von ${n} in einem neuen Tab öffnen`,
       copied: "Code kopiert",
       tapToCopy: "Zum Kopieren tippen",
@@ -296,11 +314,12 @@ export const chrome: Record<Locale, Chrome> = {
     mainNav: "Navigation principale",
     mobileNav: "Navigation mobile",
     searchLabel: "Rechercher une marque",
-    searchPlaceholder: "Une marque ?",
+    searchPlaceholder: "Une marque\u00a0?",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     language: "Langue",
     allBrands: "Toutes les marques",
+    breadcrumb: "Fil d'Ariane",
     loading: "Un instant…",
     footerTagline: ["Acheter un peu plus malin.", "Des codes promo testés dans un vrai panier."],
     disclosure:
@@ -324,7 +343,7 @@ export const chrome: Record<Locale, Chrome> = {
       androidSmall: "Disponible sur",
       iosAria: "Télécharger Kortio dans l'App Store",
       androidAria: "Télécharger Kortio sur Google Play",
-      promoLead: "Vos codes toujours avec vous ?",
+      promoLead: "Vos codes toujours avec vous\u00a0?",
       promo: "Téléchargez l'application Kortio gratuite",
     },
     card: {
@@ -339,22 +358,26 @@ export const chrome: Record<Locale, Chrome> = {
       copiedAria: (n) => `Code ${n} copié ; copier à nouveau`,
       newsletter: "Inscrivez-vous à la newsletter",
       student: "Via UNiDAYS",
+      link: "Aucun code nécessaire",
       noCode: "Il n'y a pas de code pour cette offre.",
       explainer: {
         code: "Le code est copié. La boutique s'ouvre dans un nouvel onglet.",
         newsletter: "La réduction arrive après l'inscription. La boutique s'ouvre dans un nouvel onglet.",
         student: "Réservé aux étudiants. La boutique s'ouvre dans un nouvel onglet.",
+        link: "Aucun code nécessaire. Le lien d'invitation s'ouvre dans un nouvel onglet.",
       },
       hint: {
         code: "Collez le code au moment de payer.",
         newsletter: "Inscrivez-vous sur le site de la boutique. La réduction arrive par e-mail.",
         student: "Connectez-vous à UNiDAYS pour obtenir votre code personnel.",
+        link: "Ouvrez le lien d'invitation et connectez-vous pour voir si vous avez droit à l'offre.",
       },
       toShop: "Voir la boutique",
+      toOffer: "Voir l'offre",
       toShopAria: (n) => `Ouvrir la boutique ${n} dans un nouvel onglet`,
       copied: "Code copié",
       tapToCopy: "Toucher pour copier",
-      worked: same("Le code a-t-il fonctionné ?", "Avez-vous obtenu la réduction ?"),
+      worked: same("Le code a-t-il fonctionné\u00a0?", "Avez-vous obtenu la réduction\u00a0?"),
       yes: "Oui",
       no: "Non",
       thanksWorks: "Parfait, merci pour votre retour.",
@@ -373,6 +396,7 @@ export const chrome: Record<Locale, Chrome> = {
     closeMenu: "Cerrar el menú",
     language: "Idioma",
     allBrands: "Todas las marcas",
+    breadcrumb: "Ruta de navegación",
     loading: "Un momento…",
     footerTagline: ["Compra con un poco más de cabeza.", "Códigos descuento probados en una cesta real."],
     disclosure:
@@ -411,18 +435,22 @@ export const chrome: Record<Locale, Chrome> = {
       copiedAria: (n) => `Código de ${n} copiado; copiar de nuevo`,
       newsletter: "Suscríbete al boletín",
       student: "Con UNiDAYS",
+      link: "No necesitas código",
       noCode: "Esta oferta no tiene código.",
       explainer: {
         code: "Copiamos el código por ti. La tienda se abre en una pestaña nueva.",
         newsletter: "Recibes el descuento al suscribirte. La tienda se abre en una pestaña nueva.",
         student: "Solo para estudiantes. La tienda se abre en una pestaña nueva.",
+        link: "No necesitas código. El enlace de invitación se abre en una pestaña nueva.",
       },
       hint: {
         code: "Pega el código al pagar.",
         newsletter: "Suscríbete en la web de la tienda. El descuento llega por correo.",
         student: "Entra en UNiDAYS para conseguir tu código personal.",
+        link: "Abre el enlace de invitación e inicia sesión para ver si te dan la oferta.",
       },
       toShop: "Ir a la tienda",
+      toOffer: "Ir a la oferta",
       toShopAria: (n) => `Abrir la tienda de ${n} en una pestaña nueva`,
       copied: "Código copiado",
       tapToCopy: "Toca para copiar",

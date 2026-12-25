@@ -2503,7 +2503,7 @@ export const brandContent: Record<string, BrandContent> = {
       },
       {
         text:
-          "Bij een jaarabonnement krijg je één jaar gratis een domeinnaam in de laagste prijsklasse, zoals .com. Daarna betaal je het standaardtarief.",
+          "Bij een jaarabonnement krijg je één jaar gratis een domeinnaam in de laagste prijsklasse, zoals .com. Daarna betaal je het standaardtarief. Dit gaat niet samen met de kortingscode.",
         source: "https://support.squarespace.com/hc/nl-nl/articles/206541787-Krijg-het-eerste-jaar-een-gratis-domein",
       },
       {
@@ -2796,7 +2796,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-25",
   },
   "blush-fashionstore": {
-    about: "Webshop voor dameskleding en accessoires: jurken, tops, broeken, schoenen, sieraden en parfum.",
+    about: "Blush Fashionstore verkoopt dameskleding en accessoires, van jurken, tops en broeken tot schoenen, sieraden en parfum.",
     shipping: {
       text: "Gratis verzending vanaf €60; de verzendkosten onder dat bedrag staan niet vermeld. Bezorging in Nederland, België en Frankrijk.",
       source: "https://blushfashionstore.nl/policies/shipping-policy",
@@ -2808,7 +2808,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "jhp-fashion": {
-    about: "Nederlandse familiezaak (sinds 2006) met merkkleding, schoenen en accessoires voor heren, dames en kinderen, onder meer Calvin Klein, Hugo Boss en Parajumpers.",
+    about: "JHP Fashion is een Nederlandse familiezaak, sinds 2006. Je vindt er merkkleding, schoenen en accessoires voor heren, dames en kinderen, onder meer van Calvin Klein, Hugo Boss en Parajumpers.",
     shipping: {
       text: "Gratis verzending vanaf €60; de verzendkosten onder dat bedrag staan niet vermeld.",
       source: "https://www.jhpfashion.nl",
@@ -2817,7 +2817,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "wonderjeans": {
-    about: "Nederlands jeansmerk voor vrouwen met onder meer relaxed, flared en high waist modellen in maat 34 tot 46, verkrijgbaar in winkels in Nederland en online.",
+    about: "Wonderjeans is een Nederlands jeansmerk voor vrouwen, met onder meer relaxed, flared en high waist modellen in maat 34 tot 46. Je koopt ze online en in winkels in Nederland.",
     shipping: {
       text: "Verzenden naar Nederland en België is gratis.",
       source: "https://wonderjeans.nl/policies/shipping-policy",
@@ -2829,7 +2829,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "keep-it-sneaker": {
-    about: "Sneakerwinkel uit Weert met onder meer Nike, Air Jordan, New Balance en Adidas, plus Fear of God Essentials-kleding en sneakeraccessoires.",
+    about: "Keep It Sneaker is een sneakerwinkel uit Weert, met onder meer Nike, Air Jordan, New Balance en Adidas. Je vindt er ook kleding van Fear of God Essentials en sneakeraccessoires.",
     shipping: {
       text: "Verzenden van sneakers naar Nederland kost €3,95; Fear of God Essentials verzenden ze gratis.",
       source: "https://www.keepitsneaker.com/policies/shipping-policy",
@@ -2842,7 +2842,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "shangrila-fashion": {
-    about: "Modewinkel uit Geel (België) met damesmode in alle maten, zoals jurken, broeken, jassen, schoenen en accessoires.",
+    about: "Shangrila Fashion is een modewinkel uit Geel in België, met damesmode in alle maten: jurken, broeken, jassen, schoenen en accessoires.",
     shipping: {
       text: "Verzenden naar Nederland kost €6 en is gratis vanaf €75 (niet voor afgeprijsde artikelen).",
       source: "https://www.shangrila-fashion.com/policies/shipping-policy",
@@ -2855,11 +2855,11 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "may-cosmetics": {
-    about: "Nederlands make-upmerk uit Alkmaar met onder meer foundation, lipstick, mascara en bruiningsdruppels, ook verkrijgbaar bij geselecteerde winkels.",
+    about: "May Cosmetics is een Nederlands make-upmerk uit Alkmaar, met onder meer foundation, lipstick, mascara en bruiningsdruppels. Je vindt het ook bij geselecteerde winkels.",
     checked: "2026-12-06",
   },
   "a-bloom-skincare": {
-    about: "Webshop met biologische huidverzorging (Slow Skincare): reinigers, serums, crèmes en SPF, gesorteerd op huidtype en huidprobleem.",
+    about: "Bij A Bloom Skincare koop je biologische huidverzorging (Slow Skincare): reinigers, serums, crèmes en SPF. Je zoekt er op huidtype of huidprobleem.",
     shipping: {
       text: "Verzenden binnen Nederland kost €6,50 en is gratis vanaf €60.",
       source: "https://abloomskincare.com/policies/shipping-policy",
@@ -2872,7 +2872,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "food-for-skin": {
-    about: "Webshop met natuurlijke huidverzorging met bioactives: reinigers, serums, crèmes en SPF30, met een huidtest om te kiezen.",
+    about: "Food for Skin is een webshop met natuurlijke huidverzorging met bioactives: reinigers, serums, crèmes en SPF30. Een huidtest helpt je kiezen.",
     shipping: {
       text: "Verzenden kost €4,95 en is gratis vanaf €70.",
       source: "https://www.foodforskin.care/policies/shipping-policy",
@@ -2885,7 +2885,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "vitafit": {
-    about: "Nederlands merk uit Delft met voedingsproducten (crème, shake, smoothie bowl) en thuissport-abonnementen voor mensen die vitaal en fit ouder willen worden.",
+    about: "VitaFit is een Nederlands merk uit Delft voor mensen die vitaal en fit ouder willen worden. Je koopt er voedingsproducten (crème, shake en smoothie bowl) en abonnementen om thuis te sporten.",
     shipping: {
       text: "Verzenden kost €3,95 en is gratis vanaf €40.",
       source: "https://www.vitafit.nl",
@@ -2897,7 +2897,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "liewood": {
-    about: "Deens merk voor baby- en kinderproducten: kleding, speelgoed, eetspullen en babyspullen.",
+    about: "Liewood is een Deens merk voor baby- en kinderproducten, zoals kleding, speelgoed, eetspullen en babyspullen.",
     shipping: {
       text: "Verzenden naar Nederland kost €4,95 en is gratis vanaf €100.",
       source: "https://www.liewood.com/pages/shipping-and-delivery",
@@ -2910,7 +2910,7 @@ export const brandContent: Record<string, BrandContent> = {
     checked: "2026-12-06",
   },
   "dutch-d": {
-    about: "Nederlands merk van handgemaakte schoenen (sneakers, loafers, laarzen) met ook kleding en accessoires, ontworpen in Nederland.",
+    about: "Dutch'D is een Nederlands merk met handgemaakte schoenen, zoals sneakers, loafers en laarzen. Het merk verkoopt ook kleding en accessoires en ontwerpt alles in Nederland.",
     shipping: {
       text: "Verzenden binnen Nederland is gratis, zonder minimumbedrag.",
       source: "https://www.dutchdstore.com/policies/shipping-policy",
@@ -3092,7 +3092,6 @@ export const brandContent: Record<string, BrandContent> = {
   "serenum": {
     about: "Serenum maakt sieraden van sterling zilver en verguld zilver met edelstenen als maansteen en granaat, geïnspireerd op dieren en bloemen. De webshop is alleen in het Engels.",
     returns: { text: "Je hebt 30 dagen na ontvangst om een retour aan te vragen. De retourkosten zijn voor jou.", source: "https://elaineserenum.com/policies/refund-policy" },
-    savings: [{ text: "De code is bedoeld voor je eerste bestelling.", source: "https://elaineserenum.com/" }],
     checked: "2026-12-25",
   },
   "van-dort": {
@@ -3104,7 +3103,6 @@ export const brandContent: Record<string, BrandContent> = {
   "amori-mori": {
     about: "Amori Mori is een Spaans merk van een moeder en dochter, met handgemaakte, kleurrijke sieraden en kleding. De webshop is er in het Engels en Spaans, niet in het Nederlands.",
     returns: { text: "Ruilen of retourneren kan binnen 15 dagen na bezorging.", source: "https://amorimori.com/en/policies/refund-policy" },
-    savings: [{ text: "De code is bedoeld voor je eerste bestelling.", source: "https://amorimori.com/en" }],
     checked: "2026-12-25",
   },
   "icon-amsterdam": {

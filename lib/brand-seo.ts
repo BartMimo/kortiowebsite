@@ -50,29 +50,52 @@ export function offerText(
     );
 }
 
-// Niet elk aanbod is een code om te plakken: soms krijg je de korting na inschrijving op de
-// nieuwsbrief ("Schrijf je in bij de nieuwsbrief") of als student ("VIA UNIDAYS").
-export type OfferKind = "code" | "newsletter" | "student";
+// Niet elk aanbod is een code om te plakken: soms krijg je de korting na inschrijving op de nieuwsbrief ("Schrijf je
+// in bij de nieuwsbrief"), als student ("VIA UNIDAYS") of via een uitnodigingslink ("Klik op Website voor de link").
+export type OfferKind = "code" | "newsletter" | "student" | "link";
 export function offerKind(code: string | null | undefined): OfferKind {
   if (/nieuwsbrief/i.test(code ?? "")) return "newsletter";
-  if (/^via\s+unidays$/i.test((code ?? "").trim())) return "student";
+  if (studentService(code)) return "student";
+  if (/^klik op website/i.test((code ?? "").trim())) return "link";
   return "code";
 }
-// "De studentenkorting via UNiDAYS liep niet toen we keken."
-export const pausedOffer = (kind: OfferKind): string =>
-  kind === "student"
-    ? "De studentenkorting via UNiDAYS"
-    : kind === "newsletter"
-      ? "De korting via de nieuwsbrief"
-      : "Het aanbod";
-// Een echte code om te plakken. Bij Google AI staat er bijvoorbeeld een zin ("Klik op Website voor de link").
+// De dienst waarmee je laat zien dat je student bent.
+export function studentService(code: string | null | undefined): "UNiDAYS" | "SheerID" | null {
+  const service = code?.trim().match(/^via\s+(unidays|sheerid)$/i)?.[1]?.toLowerCase();
+  return service === "unidays" ? "UNiDAYS" : service === "sheerid" ? "SheerID" : null;
+}
+// "De studentenkorting van 15% via UNiDAYS liep niet toen we keken."
+export function pausedOffer(code: string | null | undefined, offer = ""): string {
+  const amount = offer.match(/^(?:\d+(?:[.,]\d+)?%|€\d+(?:[.,]\d+)?)/)?.[0];
+  const of = amount ? ` van ${amount}` : "";
+  if (studentService(code)) return `De studentenkorting${of} via ${studentService(code)}`;
+  return offerKind(code) === "newsletter" ? `De korting${of} via de nieuwsbrief` : "Het aanbod";
+}
+// Een echte code om te plakken.
 export const isPlainCode = (code: string | null | undefined): code is string =>
   !!code && offerKind(code) === "code" && !/\s/.test(code.trim());
+
+// Knipt de beperking van de korting: "20% korting, niet op alle producten" -> ["20% korting", "niet op alle producten"].
+// Midden in een zin leest die niet; hij komt achter de merknaam of in de voorwaarden te staan.
+export function splitOffer(offer: string): [offer: string, limit: string] {
+  const m = offer.match(/^(.*?)(?: met kortio-code|(?: \(|, )((?:niet op|alleen|nieuwe|nieuwsbriefcode)[^()]*)\)?)$/i);
+  if (!m) return [offer, ""];
+  return [m[1], (m[2] ?? "").replace(/^nieuwe /, "voor nieuwe ")];
+}
+// "de Mr Marvis kortingscode", maar "de kortingscode van De Sieraden Concurrent".
+export const theCode = (name: string, word = "kortingscode") =>
+  /^(?:de|het|the) /i.test(name) ? `de ${word} van ${name}` : `de ${name} ${word}`;
+// Een merknaam met een punt aan het eind ("Shop at Lot.") geeft anders twee punten aan het eind van een zin, of
+// een punt met een dubbele punt erachter.
+export const onePoint = (text: string) => text.replace(/\.\.(?!\.)/g, ".").replace(/(\p{L}{3})\.(?=\s?:)/gu, "$1");
 
 // Korte versies van de korting voor de titel, als de volledige tekst niet past. Voor wie of waarvoor de
 // korting geldt blijft staan: "10% korting" mag alleen als er geen beperking is.
 export function shortOffers(discount: string | null | undefined, code: string | null | undefined): string[] {
   const text = offerText(discount).replaceAll("€ ", "€"); // eigennamen (ASICS) houden hun hoofdletters
+  // "12 boxen gratis verzending en 20% korting op je eerste box": het eerste deel past nog in een titel.
+  const free = text.match(/^\d+ \p{L}+ gratis verzending/u)?.[0];
+  if (free) return [free];
   const amount = text.match(/^(?:tot )?(?:\d+(?:[.,]\d+)?%|€\d+(?:[.,]\d+)?)/i)?.[0];
   if (!amount) return [];
   const kind = offerKind(code);
@@ -106,21 +129,21 @@ export function brandTitle(
   const alias = brandAlias(slug);
   const period = titlePeriod(brand, now);
   const head = (name: string) => `${name} kortingscode ${period}`;
+  // Eerst de echte naam, met de bijnaam erbij als dat past. Alleen de bijnaam pas als het niet anders kan.
   const names = [...new Set([nameWithAlias(brand.name, slug), brand.name, ...(alias ? [alias] : [])])];
   // Gaf de code bij de laatste test geen korting, dan beloven we die ook niet in de titel. Bij een
   // nieuwsbrief- of studentenkorting staat er altijd bij dat het geen losse code is.
   // Loopt het aanbod nu niet, dan staat er wat je bij die winkel wel krijgt.
   const none = evidence?.result === "none" || !!evidence?.paused;
-  const full = !none && offerKind(brand.code) === "code" ? offerText(brand.discount_text, [brand.name, alias]) : "";
+  const full =
+    !none && ["code", "link"].includes(offerKind(brand.code)) ? offerText(brand.discount_text, [brand.name, alias]) : "";
   const short = evidence?.paused && evidence.instead
     ? [evidence.instead.short]
     : none
       ? []
       : shortOffers(brand.discount_text, brand.code);
-  const withOffer = (offer: string) => [
-    ...names.map((name) => `${head(name)}: ${offer} | Kortio`),
-    ...names.map((name) => `${head(name)}: ${offer}`),
-  ];
+  const withOffer = (offer: string) =>
+    names.flatMap((name) => [`${head(name)}: ${offer} | Kortio`, `${head(name)}: ${offer}`]);
   return (
     [...(full ? withOffer(full) : []), ...short.flatMap(withOffer)].find((t) => t.length <= max) ??
     // Net te lang: liever een korting die Google misschien afkapt dan helemaal geen korting.
@@ -155,19 +178,28 @@ export function brandDescription(
   evidence: TestEvidence | null = null,
 ): string {
   const name = nameWithAlias(brand.name, slugify(brand.name));
-  const offer = offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]);
   const kind = offerKind(brand.code);
+  const [plain, limit] = splitOffer(offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]));
+  // Bij een nieuwsbrief- of studentenkorting staat al in de zin voor wie hij is.
+  const offer = (limit && kind === "code" ? `${plain} (${limit})` : plain).replace(/ (voor nieuwe klanten)$/, " ($1)");
   const recent = testedWithin(brand.last_verified_at, 90, now);
   const cart = plainAmounts(evidence);
   const refused = evidence?.refused?.length ?? 0;
   const shipping = firstSentence(content?.shipping?.text);
   const fact = shipping && shipping.length <= 70 ? shipping : undefined;
-  const lead = `${name} kortingscode${offer ? ` voor ${offer}` : ""}`;
+  // "kortingscode voor 10% korting", maar "kortingscode: tot 25% korting" en "voor een gratis eerste proefdruk".
+  const lead = !offer
+    ? `${name} kortingscode`
+    : /^(?:\d+(?:[.,]\d+)?%|€)/.test(offer)
+      ? `${name} kortingscode voor ${offer}`
+      : /^gratis eerste/.test(offer)
+        ? `${name} kortingscode voor een ${offer}`
+        : `${name} kortingscode: ${offer}`;
   const other = offer ? `${name} kortingscode: ${offer}` : `${name} kortingscode`;
   const parts = evidence?.paused
     ? [
         evidence.instead ? `${name} kortingscode: ${evidence.instead.offer}.` : `${name} kortingscode en korting.`,
-        `${pausedOffer(kind)} liep niet toen we keken.`,
+        `${pausedOffer(brand.code, offer)} liep niet toen we keken.`,
         fact,
       ]
     : kind === "newsletter"
@@ -178,24 +210,29 @@ export function brandDescription(
           fact,
         ]
       : kind === "student"
-        ? [`${other}${/unidays/i.test(offer) ? "" : ", via UNiDAYS"}.`, "Een losse code voor iedereen vonden we niet.", fact]
-        : [
-            evidence?.result === "none"
-              ? `${lead}. Bij onze laatste test gaf hij geen korting; je leest hier hoe dat zit.`
-              : evidence?.result === "untested"
-                ? `${lead}. We konden hem niet zelf testen; je leest hier waarom.`
-              : evidence?.result === "same"
-                ? `${lead}. Een deel van die korting krijg je ook zonder code; je leest hier hoe dat zit.`
-                : `${lead}${recent ? `, door ons getest${cart ? `: ${cart.before} werd ${cart.after}` : ""}` : ""}.`,
+        ? [
+            `${other}${/unidays/i.test(offer) ? "" : `, via ${studentService(brand.code)}`}.`,
+            "Een losse kortingscode hebben we nu niet.",
             fact,
-            "Tik op de code: hij wordt gekopieerd en de webshop opent.",
-            // Na "…is het gratis." geen tweede "Gratis".
-            fact && /gratis/i.test(fact) ? "Zonder account." : "Gratis, zonder account.",
-          ];
+          ]
+        : kind === "link"
+          ? [`${other}, via een uitnodigingslink.`, "Je hebt geen code nodig. Je leest hier voor wie het aanbod is en waar je op let."]
+          : [
+              evidence?.result === "none"
+                ? `${lead}. Bij onze laatste test gaf hij geen korting; je leest hier hoe dat zit.`
+                : evidence?.result === "untested"
+                  ? `${lead}. We konden hem niet zelf testen; je leest hier waarom.`
+                  : evidence?.result === "same"
+                    ? `${lead}. Een deel daarvan krijg je ook zonder code.`
+                    : `${lead}${recent ? `, door ons getest${cart ? `: ${cart.before} werd ${cart.after}` : ""}` : ""}.`,
+              fact,
+              "Tik op de code: hij wordt gekopieerd en de webshop opent.",
+              "Kortio is gratis en zonder account.",
+            ];
   let out = "";
   for (const part of parts) {
     if (!part) continue;
-    const next = out ? `${out} ${part}` : part;
+    const next = onePoint(out ? `${out} ${part}` : part);
     if (next.length <= 160) out = next;
   }
   return out;

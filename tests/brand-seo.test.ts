@@ -6,8 +6,12 @@ import {
   isPlainCode,
   offerKind,
   offerText,
+  onePoint,
   relatedBrands,
   shortOffers,
+  splitOffer,
+  studentService,
+  theCode,
   titlePeriod,
 } from "../lib/brand-seo.ts";
 import { brandContent } from "../lib/brand-content.ts";
@@ -181,4 +185,34 @@ test("category pages have unique slugs and their own copy", () => {
     assert.match(c.heading, /^Kortingscodes voor /);
     assert(c.faq.length >= 2);
   }
+});
+
+test("an invitation link is not a code, and a student offer names the right service", () => {
+  assert.equal(offerKind("Klik op Website voor de link"), "link");
+  assert.equal(isPlainCode("Klik op Website voor de link"), false);
+  assert.equal(studentService("VIA SHEERID"), "SheerID");
+  assert.equal(studentService("VIA UNIDAYS"), "UNiDAYS");
+  assert.equal(studentService("UNIDAYS_NL26"), null);
+  const nike = brandDescription(brand({ name: "Nike", code: "VIA SHEERID", discount_text: "10% Studentenkorting (Alleen studenten)" }), undefined, now);
+  assert.match(nike, /^Nike kortingscode: 10% studentenkorting, via SheerID\./);
+});
+
+test("a limit on the offer stays, but not in the middle of a sentence", () => {
+  assert.deepEqual(splitOffer("20% korting, niet op alle producten"), ["20% korting", "niet op alle producten"]);
+  assert.deepEqual(splitOffer("10% korting (nieuwe klanten, o.a. Norton)"), ["10% korting", "voor nieuwe klanten, o.a. Norton"]);
+  assert.deepEqual(splitOffer("5% korting met Kortio-code"), ["5% korting", ""]);
+  assert.deepEqual(splitOffer("15% korting op pods"), ["15% korting op pods", ""]);
+});
+
+test("brand names with an article or a full stop still read well", () => {
+  assert.equal(theCode("Mr Marvis"), "de Mr Marvis kortingscode");
+  assert.equal(theCode("De Sieraden Concurrent"), "de kortingscode van De Sieraden Concurrent");
+  assert.equal(theCode("The Jeweller", "actiecode"), "de actiecode van The Jeweller");
+  assert.equal(onePoint("15% korting bij Shop at Lot.. Door ons getest."), "15% korting bij Shop at Lot. Door ons getest.");
+});
+
+test("the title uses the real brand name when it fits, and an alias only when it doesn't", () => {
+  const title = brandTitle(brand({ name: "It's a Present", discount_text: "10% Korting", last_verified_at: "2026-11-20" }), now);
+  assert.match(title, /It's a Present/);
+  assert(title.length <= 62, title);
 });

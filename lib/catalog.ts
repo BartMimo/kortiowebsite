@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { displayName } from "./brand-aliases";
+import { siteOffer } from "./site-offers";
 export { safeWebURL, isCurrentBrand, withClickRef } from "./brand-utils";
 export type Category = { id: string; name: string };
 export type Brand = {
@@ -23,6 +24,8 @@ export type Brand = {
   // popular_brands: bezoekers die in de laatste 30 dagen een code van het merk onthulden.
   // Leeg bij merken zonder recente onthullingen, of als de functie niet bereikbaar is.
   popularity?: number | null;
+  // Korte melding als de korting bij onze laatste controle niet lukte (zie site-offers.ts).
+  warning?: string;
 };
 // complete: alle merken. De merk- en categoriepagina's krijgen uit de build alleen de merken die ze tonen.
 export type Catalog = { brands: Brand[]; categories: Category[]; complete?: boolean };
@@ -74,7 +77,7 @@ export function loadCatalog(reload = false): Promise<Catalog> {
       const names = new Map(categories.map((c) => [c.id, c.name]));
       const ranks = new Map((await popularityRequest).map((r) => [r.brand_id, Number(r.rank)]));
       const brands = (brandsResult.data ?? []).map((b) => ({
-        ...b,
+        ...siteOffer(b),
         name: displayName(b.name),
         created_at: b.created_at?.slice(0, 10) ?? null,
         category_name: names.get(b.primary_category_id) ?? null,

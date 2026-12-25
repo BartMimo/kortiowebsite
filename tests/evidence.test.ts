@@ -8,6 +8,7 @@ import { slugify } from "../lib/slug.ts";
 import { amounts, conditions, plainAmounts } from "../lib/evidence.ts";
 import type { TestEvidence } from "../lib/evidence.ts";
 import { testEvidence } from "../lib/test-evidence.ts";
+import { siteOffer } from "../lib/site-offers.ts";
 
 const all: Record<string, TestEvidence> = JSON.parse(
   readFileSync(new URL("../lib/test-evidence.json", import.meta.url), "utf8"),
@@ -139,10 +140,10 @@ test("an offer that was not running is never promised, and the page says what yo
   assert.equal(brandTitle(b, now, e), "Rituals kortingscode december 2026: 10% via de app | Kortio");
   assert.equal(
     brandDescription(b, undefined, now, e),
-    "Rituals kortingscode: 10% korting op je eerste bestelling via de app. De studentenkorting via UNiDAYS liep niet toen we keken.",
+    "Rituals kortingscode: 10% korting op je eerste bestelling via de app. De studentenkorting van 15% via UNiDAYS liep niet toen we keken.",
   );
-  assert.equal(answer.lead, "10% korting op je eerste bestelling via de app. De studentenkorting via UNiDAYS liep niet toen we keken.");
-  assert.match(answer.text, /De studentenkorting via UNiDAYS \(15% studentenkorting\) liep niet toen we keken\./);
+  assert.equal(answer.lead, "10% korting op je eerste bestelling via de app. De studentenkorting van 15% via UNiDAYS liep niet toen we keken.");
+  assert.match(answer.text, /^Een losse kortingscode hebben we nu niet\. .*De studentenkorting van 15% via UNiDAYS liep niet toen we keken\./);
   assert.equal(answer.checked, "25 december 2026, door Kortio");
   // Zonder alternatief staat er geen korting in de titel.
   const without = { ...e, instead: undefined };
@@ -157,8 +158,39 @@ test("conditions read at the shop are full sentences with a source", () => {
       assert.match(text, /[.!?]$/, `${slug}: eindigt niet met een punt: ${text}`);
       assert.doesNotMatch(text, / {2}|\.\.| \./, `${slug}: ${text}`);
     }
-    if (e.who || e.min || e.not || e.combine || e.valid || e.how) assert.match(e.source ?? "", /^https:\/\//, `${slug}: bron ontbreekt`);
+    // Een einddatum die van een andere kortingssite komt, zegt dat zelf en heeft geen bron bij de winkel.
+    const valid = e.valid?.startsWith("Volgens een andere kortingssite") ? undefined : e.valid;
+    if (e.who || e.min || e.not || e.combine || valid || e.how) assert.match(e.source ?? "", /^https:\/\//, `${slug}: bron ontbreekt`);
     if (e.paused) assert.match(e.paused, /^20\d\d-\d\d-\d\d$/, slug);
     if (e.instead) assert(e.paused && e.source, `${slug}: instead zonder paused of bron`);
+  }
+});
+
+test("texts that differ from the database match the test evidence, and expire when the database changes", () => {
+  const db: [name: string, code: string, discount: string][] = [
+    ["Air Up", "WELCOME15", "15% Korting"],
+    ["Donnay", "NB2026", "15% Korting (nieuwsbriefcode, niet op sale-artikelen)"],
+    ["Hairgivers", "WELKOM10", "10% Korting, niet op afgeprijsde sets"],
+    ["Marley Spoon", "NLMSAFFAWIN107M26", "Tot €107 korting"],
+    ["Narwal", "WELCOME5", "5% Korting op robotstofzuigers"],
+    ["Parfumdreams", "Schrijf je in bij de nieuwsbrief", "Tot €15 Korting vanaf €69 (nieuwe inschrijvers)"],
+    ["Nike", "VIA UNIDAYS", "10% Studentenkorting (Alleen studenten)"],
+  ];
+  for (const [name, code, discount_text] of db) {
+    const shown = siteOffer({ name, code, discount_text });
+    const e = all[slugify(name)];
+    assert.equal(shown.discount_text, e.discount, name);
+    assert.equal(shown.code, e.code, name);
+    assert(shown.discount_text !== discount_text || shown.code !== code, name);
+    // Andere tekst of code in de database: dan gaat die weer voor.
+    assert.equal(siteOffer({ name, code, discount_text: "25% Korting" }).discount_text, "25% Korting");
+  }
+});
+
+test("a brand that stays online without a working offer always says so on its card", () => {
+  for (const [slug, e] of Object.entries(all)) {
+    const { warning } = siteOffer({ name: slug, code: e.code, discount_text: e.discount });
+    assert.equal(!!warning, e.result === "none" || !!e.paused, `${slug}: ${warning}`);
+    assert.equal(siteOffer({ name: slug, code: "NIEUWECODE", discount_text: e.discount }).warning, undefined);
   }
 });

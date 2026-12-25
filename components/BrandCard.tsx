@@ -5,7 +5,7 @@ import { track } from "../lib/track";
 import { Brand, safeWebURL, withClickRef } from "../lib/catalog";
 import { imageKey } from "../lib/brand-utils";
 import { slugify } from "../lib/slug";
-import { offerKind, offerText } from "../lib/brand-seo";
+import { offerKind, offerText, studentService } from "../lib/brand-seo";
 import { brandImages } from "../lib/brand-images";
 import { brandLogoDomain, faviconURL } from "../lib/brand-logos";
 import { useChrome, useLocale } from "./LocaleContext";
@@ -14,7 +14,8 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "../lib/seo";
 // href: link naar de merkpagina (overzicht en categoriepagina's). Op de merkpagina zelf niet.
 // headingLevel: h2 op de merkpagina (direct onder de h1), anders h3 onder de h2 van het overzicht.
 // variant "hero": de grote bon bovenaan de merkpagina. facts: korte feiten onder de korting.
-// notice: waarschuwing op de bon, bijvoorbeeld als een aanbod nu niet loopt.
+// notice: waarschuwing op de bon, bijvoorbeeld als een aanbod nu niet loopt. Zonder notice staat er de korte
+// melding die bij het merk hoort (brand.warning).
 // Herontwerp december 2026: de korting is het grootste element; de merknaam staat klein bovenaan.
 export function BrandCard({
   brand,
@@ -74,6 +75,7 @@ export function BrandCard({
   }
   // Affiliate-links krijgen de merk-slug als sub-id mee (zie withClickRef).
   const kind = offerKind(brand.code);
+  const student = (text: string) => text.replace("UNiDAYS", studentService(brand.code) ?? "UNiDAYS");
   const website = withClickRef(
     safeWebURL(brand.website_url),
     slugify(brand.name) + (locale === "nl" ? "" : `-${locale}`),
@@ -216,7 +218,7 @@ export function BrandCard({
           ))}
         </ul>
       )}
-      {notice && <p className="brand-notice">{notice}</p>}
+      {(notice ?? brand.warning) && <p className="brand-notice">{notice ?? brand.warning}</p>}
       {hero && <div className="ticket-perforation" aria-hidden="true" />}
       {brand.code ? (
         <div className={`coupon-wrap ${revealed ? "is-open" : ""}`}>
@@ -238,7 +240,7 @@ export function BrandCard({
           </button>
           ) : (
             <div className="coupon-button is-text" aria-hidden={!revealed}>
-              <code>{kind === "newsletter" ? t.newsletter : t.student}</code>
+              <code>{kind === "student" ? student(t.student) : kind === "newsletter" ? t.newsletter : t.link}</code>
             </div>
           )}
           {!revealed && (
@@ -270,7 +272,7 @@ export function BrandCard({
       {revealed && brand.code && (
         <p className="reveal-hint">
           <Check aria-hidden="true" />
-          {t.hint[kind]}
+          {student(t.hint[kind])}
         </p>
       )}
       <div className="brand-card-bottom">
@@ -282,7 +284,7 @@ export function BrandCard({
             onClick={() => track("shop", brand.id)}
             aria-label={t.toShopAria(brand.name)}
           >
-            {t.toShop}
+            {kind === "link" ? t.toOffer : t.toShop}
             <ExternalLink aria-hidden="true" />
           </a>
         ) : (
