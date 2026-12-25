@@ -18,6 +18,8 @@ export type IntlText = {
   // Landnaam zoals hij in "bezorging in ..." past.
   country: Record<string, string>;
   and: string;
+  // "on 24 December 2026", "on 24 and 25 December 2026", "between 20 November and 24 December 2026"
+  when: [one: (date: string) => string, two: (day: number, date: string) => string, period: (a: string, b: string) => string];
   categoryNames: Record<string, string>;
   home: {
     title: (n: number, year: string) => string;
@@ -56,6 +58,8 @@ export type IntlText = {
     testRows: [string, string, string];
     testedRow: [label: string, text: (date: string) => string];
     countryRow: [label: string, text: (list: string) => string];
+    countryLabel: Record<string, string>; // landen met een eigen regel met bedragen
+    noRow: [label: string, text: (list: string) => string]; // landen waar we geen korting kregen
     refused: (n: number) => string;
     testMore: [anchor: string, label: string]; // anchor = id van het kopje op de pagina about
     aboutTitle: (name: string) => string;
@@ -74,7 +78,7 @@ export type IntlText = {
     description: (n: number, topic: string, examples: string) => string;
     tipTitle: string;
     allTitle: string;
-    allCopy: (first: string, last: string) => string; // eerste en laatste testdatum in de tabel
+    allCopy: (when: string) => string; // wanneer er is getest, zie intlDates
     tableHead: [string, string, string];
     became: (before: string, after: string) => string;
     faqTitle: string;
@@ -89,6 +93,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
   en: {
     country: { NL: "the Netherlands", BE: "Belgium", DE: "Germany", AT: "Austria", FR: "France", ES: "Spain", IE: "Ireland", GB: "the UK", US: "the US" },
     and: "and",
+    when: [(d) => `on ${d}`, (n, d) => `on ${n} and ${d}`, (a, b) => `between ${a} and ${b}`],
     categoryNames: { Mode: "Fashion", Beauty: "Beauty", Sport: "Sport", Wonen: "Home", Elektronica: "Electronics", "Eten & drinken": "Food & drink", Sportsupplementen: "Sports nutrition", Kinderen: "Kids", Reizen: "Travel" },
     home: {
       title: (n, y) => `Discount codes ${y}: ${n} shops, tested | Kortio`,
@@ -131,9 +136,11 @@ export const intlText: Record<IntlLocale, IntlText> = {
       testTitle: (n) => `Does the ${n} discount code work?`,
       yes: ["Yes.", "It did in our latest test."],
       testCopy: (n, c, o, t) => `The discount code ${c} gave ${o || "a discount"} at ${n} in our test: with ${t.country} set as the country, a basket of ${t.before} went down to ${t.after}.`,
-      testRows: ["Without the code", "With the code", "You save"],
+      testRows: ["Without code", "With code", "You save"],
       testedRow: ["Tested", (d) => `On ${d}, by Kortio.`],
       countryRow: ["Works in", (l) => `${l}. We haven't confirmed other countries.`],
+      countryLabel: { US: "US", GB: "UK", IE: "Ireland" },
+      noRow: ["No discount in", (l) => `${l}. We tried the code there too.`],
       refused: (n) => (n === 1 ? "We also tried this code in the Dutch shop, but it gave no discount:" : "We also tried these codes in the Dutch shop, but they gave no discount:"),
       testMore: ["testing", "How we test discount codes"],
       aboutTitle: (n) => `About ${n}`,
@@ -152,14 +159,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} discount codes for ${t}, including ${e}. Tested in a real basket, with date and amount. Free, no account needed.`,
       tipTitle: "What to look out for",
       allTitle: "All codes at a glance",
-      allCopy: (a, b) => `What each code did in our own test basket, ${a === b ? `on ${b}` : `between ${a} and ${b}`}.`,
+      allCopy: (when) => `What each code did in our own test basket, ${when}.`,
       tableHead: ["Shop", "Discount", "In our basket"],
       became: (x, y) => `${x} became ${y}`,
       faqTitle: "Frequently asked questions",
       items: {
         Mode: {
           label: "Fashion", heading: "Fashion discount codes", titleTerm: "Fashion discount codes",
-          intro: "Discount codes for clothing, shoes, underwear and jewellery, from Dutch labels to other European brands.",
+          intro: "Discount codes for clothing, shoes, underwear and jewellery, from Dutch labels to brands from the rest of Europe and the US.",
           tip: "Fashion shops often exclude sale items, and welcome codes tend to work only on a first order. If you order from another country, check the delivery and return costs too: they can cancel out a small discount.",
           faq: [
             { q: "Can I use a fashion discount code on sale items?", a: "It depends on the shop. Many exclude reduced items. Enter the code and look at the total in your basket to be sure." },
@@ -240,6 +247,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
   de: {
     country: { NL: "die Niederlande", BE: "Belgien", DE: "Deutschland", AT: "Österreich", FR: "Frankreich", ES: "Spanien", IE: "Irland", GB: "Großbritannien", US: "die USA" },
     and: "und",
+    when: [(d) => `am ${d}`, (n, d) => `am ${n}. und ${d}`, (a, b) => `zwischen dem ${a} und dem ${b}`],
     categoryNames: { Mode: "Mode", Beauty: "Beauty", Sport: "Sport", Wonen: "Wohnen", Elektronica: "Elektronik", "Eten & drinken": "Essen & Trinken", Sportsupplementen: "Sportnahrung", Kinderen: "Kinder", Reizen: "Reisen" },
     home: {
       title: (n, y) => `Gutscheincodes ${y}: ${n} Shops, getestet | Kortio`,
@@ -285,6 +293,8 @@ export const intlText: Record<IntlLocale, IntlText> = {
       testRows: ["Ohne Code", "Mit Code", "Ersparnis"],
       testedRow: ["Getestet", (d) => `Am ${d}, von Kortio.`],
       countryRow: ["Länder", (l) => `${l}. Andere Länder haben wir nicht bestätigt.`],
+      countryLabel: { DE: "Deutschland", AT: "Österreich" },
+      noRow: ["Kein Rabatt", (l) => `${l}. Auch dort haben wir den Code getestet.`],
       refused: (n) => (n === 1 ? "Diesen Code haben wir im niederländischen Shop auch probiert, er brachte aber keinen Rabatt:" : "Diese Codes haben wir im niederländischen Shop auch probiert, sie brachten aber keinen Rabatt:"),
       testMore: ["test", "So testen wir Gutscheincodes"],
       aboutTitle: (n) => `Über ${n}`,
@@ -303,14 +313,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} Gutscheincodes für ${t}, zum Beispiel ${e}. Für Deutschland im Warenkorb getestet. Kostenlos und ohne Konto.`,
       tipTitle: "Darauf solltest du achten",
       allTitle: "Alle Codes auf einen Blick",
-      allCopy: (a, b) => `Das hat jeder Code in unserem Testwarenkorb gebracht, ${a === b ? `am ${b}` : `zwischen dem ${a} und dem ${b}`}.`,
+      allCopy: (when) => `Das hat jeder Code in unserem Testwarenkorb gebracht, ${when}.`,
       tableHead: ["Shop", "Rabatt", "Im Warenkorb"],
       became: (x, y) => `statt ${x} nur ${y}`,
       faqTitle: "Häufige Fragen",
       items: {
         Mode: {
           label: "Mode", heading: "Gutscheincodes für Mode", titleTerm: "Mode Gutscheine",
-          intro: "Gutscheincodes für Kleidung, Schuhe, Unterwäsche und Schmuck, von niederländischen Labels bis zu anderen europäischen Marken. In jedem Shop kannst du Deutschland als Land wählen.",
+          intro: "Gutscheincodes für Kleidung, Schuhe, Unterwäsche und Schmuck, von niederländischen Labels bis zu Marken aus dem übrigen Europa und den USA. In jedem Shop kannst du Deutschland als Land wählen.",
           tip: "Modeshops schließen reduzierte Ware oft aus, und Willkommenscodes gelten meist nur für die erste Bestellung. Sieh dir bei einem Shop im Ausland auch Versand- und Rücksendekosten an: Sie können einen kleinen Rabatt wieder auffressen.",
           faq: [
             { q: "Gelten Mode-Gutscheine auch im Sale?", a: "Das hängt vom Shop ab. Viele schließen reduzierte Ware aus. Gib den Code ein und sieh dir die Summe im Warenkorb an." },
@@ -382,11 +392,12 @@ export const intlText: Record<IntlLocale, IntlText> = {
   fr: {
     country: { NL: "les Pays-Bas", BE: "la Belgique", DE: "l'Allemagne", AT: "l'Autriche", FR: "la France", ES: "l'Espagne", IE: "l'Irlande", GB: "le Royaume-Uni", US: "les États-Unis" },
     and: "et",
+    when: [(d) => `le ${d}`, (n, d) => `les ${n} et ${d}`, (a, b) => `entre le ${a} et le ${b}`],
     categoryNames: { Mode: "Mode", Beauty: "Beauté", Sport: "Sport", Wonen: "Maison", Elektronica: "High-tech", "Eten & drinken": "Alimentation", Sportsupplementen: "Nutrition sportive", Kinderen: "Enfants", Reizen: "Voyages" },
     home: {
       title: (n, y) => `Codes promo ${y} : ${n} boutiques testées | Kortio`,
       description: (n) => `Codes promo pour ${n} boutiques en ligne, testés dans un vrai panier pour la France. Date du test et économie affichées. Gratuit, sans compte.`,
-      h1: ["Des codes promo", "testés avant vous."],
+      h1: ["Des codes promo", "testés pour vous."],
       copy: "Nous essayons chaque code dans un vrai panier et notons ce qu'il fait gagner. Touchez un code : il est copié et la boutique s'ouvre.",
       listTitle: "Trouvez votre marque et votre code promo",
       count: (n) => `${n} ${n === 1 ? "marque trouvée" : "marques trouvées"}`,
@@ -401,38 +412,40 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "Voir comment utiliser un code promo.",
       whyTitle: "Comment nous choisissons ces codes",
       why: [
-        "Kortio vient des Pays-Bas : vous trouverez donc ici beaucoup de marques néerlandaises et européennes. Une boutique figure dans cette liste seulement si elle existe en français ou en anglais et si son code a vraiment donné une réduction dans un panier livré en France.",
+        "Kortio vient des Pays-Bas : vous trouverez donc ici beaucoup de marques néerlandaises et européennes. Une boutique figure dans cette liste seulement si elle existe en français ou en anglais et si son code a vraiment donné une réduction dans un panier avec la France comme pays.",
         "Chaque page de marque indique la date du test et le prix du panier avant et après. Une boutique peut modifier son code à tout moment : vérifiez le total avant de payer.",
       ],
       byCategory: "Codes promo par catégorie",
       faqTitle: "Questions fréquentes",
       faq: [
-        { q: "Kortio est-il gratuit ?", a: "Oui. Vous ne payez rien et vous n'avez pas besoin de compte. Pour certaines boutiques, nous touchons une commission si vous commandez via notre lien ; votre prix reste le même." },
-        { q: "Ces codes fonctionnent-ils en France ?", a: "Les codes de cette page ont donné une réduction dans un panier avec la France comme pays. La page de la marque précise aussi si le code a fonctionné pour la Belgique." },
-        { q: "Code promo, code de réduction, bon de réduction : quelle différence ?", a: "Aucune en pratique. Les boutiques utilisent plusieurs noms, mais vous saisissez le code dans la même case, dans le panier ou au moment de payer." },
+        { q: "Kortio est-il gratuit\u00a0?", a: "Oui. Vous ne payez rien et vous n'avez pas besoin de compte. Pour certaines boutiques, nous touchons une commission si vous commandez via notre lien ; votre prix reste le même." },
+        { q: "Ces codes fonctionnent-ils en France\u00a0?", a: "Les codes de cette page ont donné une réduction dans un panier avec la France comme pays. La page de la marque précise aussi si le code a fonctionné pour la Belgique." },
+        { q: "Code promo, code de réduction, bon de réduction : quelle différence\u00a0?", a: "Aucune en pratique. Les boutiques utilisent plusieurs noms, mais vous saisissez le code dans la même case, dans le panier ou au moment de payer." },
       ],
     },
     brand: {
       titleHead: (n, p) => `Code promo ${n} ${p}`,
       h1: (n) => `Code promo ${n}`,
       link: (n) => `Code promo ${n}`,
-      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? `, testé par nos soins (${t.before} ramené à ${t.after})` : ""}.`,
+      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? `, testé par nos soins (${t.before} ramenés à ${t.after})` : ""}.`,
       descriptionTail: ["Touchez le code : il est copié et la boutique s'ouvre.", "Gratuit, sans compte."],
       lead: (o, n, t) => `${o || "Réduction"} chez ${n}.${t ? ` Testé par nos soins : un panier de ${t.before} est passé à ${t.after}.` : ""}`,
       factTested: (d) => `Testé le ${d}`,
       factCountry: () => "Valable en France",
-      testTitle: (n) => `Le code promo ${n} fonctionne-t-il ?`,
+      testTitle: (n) => `Le code promo ${n} fonctionne-t-il\u00a0?`,
       yes: ["Oui.", "Oui, lors de notre dernier test."],
       testCopy: (n, c, o, t) => `Le code promo ${c} a donné ${o || "une réduction"} chez ${n} lors de notre test : avec la France comme pays, un panier de ${t.before} est passé à ${t.after}.`,
       testRows: ["Sans le code", "Avec le code", "Économie"],
       testedRow: ["Testé", (d) => `Le ${d}, par Kortio.`],
       countryRow: ["Pays", (l) => `${l}. Nous n'avons pas confirmé d'autres pays.`],
+      countryLabel: { FR: "France", BE: "Belgique" },
+      noRow: ["Sans réduction", (l) => `${l}. Nous y avons aussi essayé le code.`],
       refused: (n) => (n === 1 ? "Nous avons aussi essayé ce code dans la boutique néerlandaise, sans obtenir de réduction :" : "Nous avons aussi essayé ces codes dans la boutique néerlandaise, sans obtenir de réduction :"),
       testMore: ["tests", "Comment nous testons les codes promo"],
-      aboutTitle: (n) => `À propos de ${n}`,
+      aboutTitle: (n) => (/^[aeiouyàâéèêëîïôöûü]/i.test(n) ? `À propos d'${n}` : `À propos de ${n}`),
       howTitle: (n) => `Comment utiliser le code ${n}`,
       how: (n) => [`Touchez le code ci-dessus. Il est copié et la boutique ${n} s'ouvre dans un nouvel onglet.`, "Ajoutez vos articles au panier.", "Collez le code dans la case prévue et vérifiez que le total baisse avant de payer."],
-      howMore: "Le code est refusé ?",
+      howMore: "Le code est refusé\u00a0?",
       howMoreLink: "Voici ce que vous pouvez faire",
       related: "Autres codes promo",
       goneTitle: "Pas de code actif pour cette marque",
@@ -442,36 +455,36 @@ export const intlText: Record<IntlLocale, IntlText> = {
     category: {
       count: (n) => `${n} boutiques avec un code promo`,
       title: (t, y, n) => `${t} ${y} : ${n} boutiques | Kortio`,
-      description: (n, t, e) => `${n} codes promo ${t}, dont ${e}. Testés dans un panier livré en France. Gratuit, sans compte.`,
+      description: (n, t, e) => `${n} codes promo ${t}, dont ${e}. Testés dans un panier avec la France comme pays. Gratuit, sans compte.`,
       tipTitle: "Ce qu'il faut vérifier",
       allTitle: "Tous les codes en un coup d'œil",
-      allCopy: (a, b) => `Ce que chaque code a donné dans notre panier test, ${a === b ? `le ${b}` : `entre le ${a} et le ${b}`}.`,
+      allCopy: (when) => `Ce que chaque code a donné dans notre panier test, ${when}.`,
       tableHead: ["Boutique", "Réduction", "Dans notre panier"],
       became: (x, y) => `${y} au lieu de ${x}`,
       faqTitle: "Questions fréquentes",
       items: {
         Mode: {
           label: "Mode", heading: "Codes promo mode", titleTerm: "Codes promo mode",
-          intro: "Des codes promo pour vêtements, chaussures, sous-vêtements et bijoux, chez des marques néerlandaises et européennes. Chaque boutique propose la France comme pays.",
+          intro: "Des codes promo pour vêtements, chaussures, sous-vêtements et bijoux, chez des marques néerlandaises, européennes et américaines. Chaque boutique propose la France comme pays.",
           tip: "Les boutiques de mode excluent souvent les articles soldés, et les codes de bienvenue ne valent en général que pour la première commande. Pour une boutique à l'étranger, regardez aussi les frais de livraison et de retour : ils peuvent annuler une petite réduction.",
           faq: [
-            { q: "Un code promo mode marche-t-il sur les soldes ?", a: "Cela dépend de la boutique. Beaucoup excluent les articles déjà remisés. Saisissez le code et regardez le total du panier." },
-            { q: "Peut-on cumuler deux codes promo ?", a: "En général non. La plupart des boutiques acceptent un seul code par commande. Choisissez celui qui réduit le plus votre panier." },
+            { q: "Un code promo mode marche-t-il sur les soldes\u00a0?", a: "Cela dépend de la boutique. Beaucoup excluent les articles déjà remisés. Saisissez le code et regardez le total du panier." },
+            { q: "Peut-on cumuler deux codes promo\u00a0?", a: "En général non. La plupart des boutiques acceptent un seul code par commande. Choisissez celui qui réduit le plus votre panier." },
           ],
         },
       },
     },
     guide: {
       title: "Utiliser un code promo : le guide simple | Kortio",
-      description: "Où saisir un code promo et que faire s'il ne marche pas ? Un guide court, avec les conditions les plus fréquentes.",
+      description: "Où saisir un code promo et que faire s'il ne marche pas\u00a0? Un guide court, avec les conditions les plus fréquentes.",
       label: "Du code à la réduction", crumb: "Utiliser un code promo",
       h1: ["Utiliser un code promo.", "Mode d'emploi."],
       intro: "Un code promo se saisit sur la boutique, juste avant de payer. Voici comment faire et ce qu'il faut vérifier.",
       sections: [
         { id: "etapes", h: "Quatre étapes pour votre réduction", ol: ["Cherchez votre marque sur Kortio et touchez le code. Il est copié et la boutique s'ouvre.", "Ajoutez vos articles au panier.", "Repérez la case « code promo », « code de réduction », « bon de réduction » ou « coupon ». Elle se trouve dans le panier ou près du paiement ; il faut parfois la déplier.", "Collez le code, validez et vérifiez le nouveau total. Payez seulement quand la réduction est bien comptée."] },
         { id: "conditions", h: "Les conditions les plus courantes", ul: ["Un minimum d'achat, souvent hors frais de livraison.", "Première commande uniquement : les codes de bienvenue visent les nouveaux clients.", "Des articles exclus : soldes, cartes cadeaux ou certaines marques.", "Le pays : certaines boutiques ont un site et des codes différents pour chaque pays.", "Un seul code par commande : le cumul est rarement possible."] },
-        { id: "ne-marche-pas", h: "Que faire si le code ne marche pas ?", p: ["Vérifiez que vous avez collé le code entier, sans espace avant ou après. Regardez ensuite le minimum d'achat, les articles du panier et le pays de livraison.", "Retirez les autres offres et réessayez. Toujours rien ? Écrivez-nous à info@kortio.app et nous testerons le code à nouveau."] },
-        { id: "termes", h: "Code promo ou carte cadeau ?", p: ["Un code promo baisse le prix. Une carte cadeau est une somme que vous dépensez. C'est pourquoi vous pouvez souvent utiliser les deux ensemble."] },
+        { id: "ne-marche-pas", h: "Que faire si le code ne marche pas\u00a0?", p: ["Vérifiez que vous avez collé le code entier, sans espace avant ou après. Regardez ensuite le minimum d'achat, les articles du panier et le pays de livraison.", "Retirez les autres offres et réessayez. Toujours rien ? Écrivez-nous à info@kortio.app et nous testerons le code à nouveau."] },
+        { id: "termes", h: "Code promo ou carte cadeau\u00a0?", p: ["Un code promo baisse le prix. Une carte cadeau est une somme que vous dépensez. C'est pourquoi vous pouvez souvent utiliser les deux ensemble."] },
       ],
       cta: "Trouver un code promo",
     },
@@ -506,11 +519,12 @@ export const intlText: Record<IntlLocale, IntlText> = {
   es: {
     country: { NL: "los Países Bajos", BE: "Bélgica", DE: "Alemania", AT: "Austria", FR: "Francia", ES: "España", IE: "Irlanda", GB: "el Reino Unido", US: "Estados Unidos" },
     and: "y",
+    when: [(d) => `el ${d}`, (n, d) => `los días ${n} y ${d}`, (a, b) => `entre el ${a} y el ${b}`],
     categoryNames: { Mode: "Moda", Beauty: "Belleza", Sport: "Deporte", Wonen: "Hogar", Elektronica: "Electrónica", "Eten & drinken": "Comida y bebida", Sportsupplementen: "Nutrición deportiva", Kinderen: "Niños", Reizen: "Viajes" },
     home: {
       title: (n, y) => `Códigos descuento ${y}: ${n} tiendas probadas | Kortio`,
       description: (n) => `Códigos descuento de ${n} tiendas online, probados en una cesta real para España. Con fecha de la prueba y ahorro. Gratis y sin cuenta.`,
-      h1: ["Códigos descuento", "probados antes que tú."],
+      h1: ["Códigos descuento:", "los probamos antes que tú."],
       copy: "Probamos cada código en una cesta real y apuntamos cuánto ahorra. Toca un código: lo copiamos y se abre la tienda.",
       listTitle: "Encuentra tu marca y tu código descuento",
       count: (n) => `${n} ${n === 1 ? "marca encontrada" : "marcas encontradas"}`,
@@ -547,10 +561,12 @@ export const intlText: Record<IntlLocale, IntlText> = {
       factCountry: (c) => `Funciona en ${c}`,
       testTitle: (n) => `¿Funciona el código descuento de ${n}?`,
       yes: ["Sí.", "En nuestra última prueba, sí."],
-      testCopy: (n, c, o, t) => `El código ${c} dio ${o || "un descuento"} en ${n} en nuestra prueba: con ${t.country} como país, una cesta de ${t.before} bajó a ${t.after}.`,
+      testCopy: (n, c, o, t) => `El código ${c} dio ${/^[\d,]+\u00a0%/.test(o) ? "un " : ""}${o || "un descuento"} en ${n} en nuestra prueba: con ${t.country} como país, una cesta de ${t.before} bajó a ${t.after}.`,
       testRows: ["Sin código", "Con código", "Ahorras"],
       testedRow: ["Probado", (d) => `El ${d}, por Kortio.`],
       countryRow: ["Países", (l) => `${l}. No hemos confirmado otros países.`],
+      countryLabel: { ES: "España" },
+      noRow: ["Sin descuento", (l) => `${l}. También probamos el código allí.`],
       refused: (n) => (n === 1 ? "También probamos este código en la tienda neerlandesa, pero no dio descuento:" : "También probamos estos códigos en la tienda neerlandesa, pero no dieron descuento:"),
       testMore: ["pruebas", "Así probamos los códigos descuento"],
       aboutTitle: (n) => `Sobre ${n}`,
@@ -569,14 +585,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} códigos descuento de ${t}, como ${e}. Probados en una cesta con España como país. Gratis y sin cuenta.`,
       tipTitle: "En qué debes fijarte",
       allTitle: "Todos los códigos de un vistazo",
-      allCopy: (a, b) => `Esto hizo cada código en nuestra cesta de prueba, ${a === b ? `el ${b}` : `entre el ${a} y el ${b}`}.`,
+      allCopy: (when) => `Esto hizo cada código en nuestra cesta de prueba, ${when}.`,
       tableHead: ["Tienda", "Descuento", "En nuestra cesta"],
       became: (x, y) => `${y} en vez de ${x}`,
       faqTitle: "Preguntas frecuentes",
       items: {
         Mode: {
           label: "Moda", heading: "Códigos descuento de moda", titleTerm: "Códigos descuento moda",
-          intro: "Códigos descuento para ropa, zapatos y ropa interior de marcas neerlandesas y europeas. En todas las tiendas puedes elegir España como país.",
+          intro: "Códigos descuento para ropa, zapatos, ropa interior y joyas de marcas neerlandesas, europeas y estadounidenses. En todas las tiendas puedes elegir España como país.",
           tip: "Las tiendas de moda suelen excluir los artículos rebajados, y los códigos de bienvenida casi siempre valen solo para el primer pedido. Si la tienda está en otro país, mira también los gastos de envío y devolución: pueden comerse un descuento pequeño.",
           faq: [
             { q: "¿Valen los códigos de moda en rebajas?", a: "Depende de la tienda. Muchas excluyen los artículos ya rebajados. Introduce el código y mira el total de la cesta." },

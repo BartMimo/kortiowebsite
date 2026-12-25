@@ -7,6 +7,8 @@ import { TestReceipt } from "../../components/TestReceipt";
 import { CTA } from "../../components/CTA";
 import { useChrome } from "../../components/LocaleContext";
 import { useCatalog } from "../../hooks/useCatalog";
+import { onePoint } from "../../lib/brand-seo";
+import { safeWebURL, withClickRef } from "../../lib/catalog";
 import { slugify } from "../../lib/slug";
 import { brandAlternates, categoryPath, paths } from "../../lib/intl/locales";
 import type { IntlLocale } from "../../lib/intl/locales";
@@ -15,6 +17,7 @@ import marketLocales from "../../lib/market-locales.json";
 import { intlOfferShort } from "../../lib/intl/offer";
 import { intlText } from "../../lib/intl/text";
 import { intlAnswer, intlBrandDescription, intlBrandTitle, testInfo } from "../../lib/intl/brand-page";
+import { countryTest } from "../../lib/intl/country-tests";
 import { testEvidence } from "../../lib/test-evidence";
 
 // Merkpagina in een andere taal. Bestaat alleen als de code in een winkelwagen voor dat land korting gaf.
@@ -31,7 +34,15 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
   const test = source ? marketTest(source, locale) : null;
   const info = testInfo(test, locale);
   const offer = brand?.discount_text ?? "";
-  const answer = source ? intlAnswer(source, offer, test, testEvidence(source), locale) : null;
+  const answer = source ? intlAnswer(source, offer, test, testEvidence(source), countryTest(source), locale) : null;
+  // Merken met een aparte Britse of Ierse webshop: de knop op de bon gaat naar de winkel waar we het eerst testten.
+  const localShops =
+    source && locale === "en"
+      ? (["GB", "IE"] as const)
+          .filter((land) => land !== test?.country && test?.urls?.[land] && test.works.includes(land))
+          .map((land) => ({ land, url: safeWebURL(localizeBrand(source, locale, land).website_url) }))
+          .filter((shop) => !!shop.url)
+      : [];
   const about = source ? brandAbout(source, locale) : "";
   const related = source ? relatedInMarket(source, brands, locale) : [];
   const categoryTo = categoryPath(source?.category_name, locale);
@@ -86,7 +97,7 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
           )}
           {brand && (
             <>
-              <nav className="mb-3 text-sm" aria-label="Breadcrumb">
+              <nav className="mb-3 text-sm" aria-label={c.breadcrumb}>
                 <Link to={p.home} className="underline">
                   {c.allBrands}
                 </Link>
@@ -103,7 +114,7 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
               <div className="merk-layout">
                 <div className="merk-content">
                   <p className="mb-4 text-sm" style={{ color: "var(--muted)" }}>
-                    {t.lead(offer, brand.name, info)}
+                    {onePoint(t.lead(offer, brand.name, info))}
                   </p>
                   <BrandCard
                     brand={brand}
@@ -113,6 +124,25 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
                     categoryLabel={categoryName}
                     facts={info ? [t.factTested(info.date), t.factCountry(info.country)] : []}
                   />
+                  {localShops.length > 0 && (
+                    <p className="mt-3 text-sm">
+                      Shopping from {localShops.map(({ land }) => text.country[land]).join(" or ")}? Open the{" "}
+                      {localShops.map(({ land, url }, i) => (
+                        <span key={land}>
+                          {i > 0 && " or the "}
+                          <a
+                            href={withClickRef(url, key)!}
+                            target="_blank"
+                            rel="sponsored noopener noreferrer"
+                            className="underline"
+                          >
+                            {land === "GB" ? "UK" : "Irish"} shop
+                          </a>
+                        </span>
+                      ))}
+                      .
+                    </p>
+                  )}
                   <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
                     {c.disclosure}
                   </p>

@@ -4,6 +4,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { SEO } from "../../components/SEO";
+import { useChrome } from "../../components/LocaleContext";
 import { pageAlternates, paths } from "../../lib/intl/locales";
 import type { IntlLocale } from "../../lib/intl/locales";
 import { intlText } from "../../lib/intl/text";
@@ -21,6 +22,7 @@ const withMail = (text: string) =>
 // Uitleg, over ons en privacy: zelfde opbouw, tekst uit lib/intl/text.ts.
 export default function IntlArticle({ locale, page }: { locale: IntlLocale; page: "guide" | "about" | "privacy" }) {
   const t = intlText[locale][page];
+  const c = useChrome();
   const p = paths[locale];
   const alternates = pageAlternates(page);
   return (
@@ -38,7 +40,7 @@ export default function IntlArticle({ locale, page }: { locale: IntlLocale; page
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro">
           <div className="site-container">
-            <nav className="breadcrumb" aria-label="Breadcrumb">
+            <nav className="breadcrumb" aria-label={c.breadcrumb}>
               <Link to={p.home}>Kortio</Link>
               <ChevronRight aria-hidden="true" />
               <span>{t.crumb}</span>

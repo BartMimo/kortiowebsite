@@ -14,7 +14,7 @@ import { categoryAlternates, intlCategorySlugs, paths } from "../../lib/intl/loc
 import type { IntlLocale } from "../../lib/intl/locales";
 import { inMarket, localizeBrand, marketTest } from "../../lib/intl/markets";
 import { intlText } from "../../lib/intl/text";
-import { intlDate, intlYear, testInfo } from "../../lib/intl/brand-page";
+import { intlDates, intlYear, testInfo } from "../../lib/intl/brand-page";
 
 export default function IntlCategory({ locale }: { locale: IntlLocale }) {
   const { slug = "" } = useParams();
@@ -86,7 +86,7 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
       <main id="main-content" tabIndex={-1}>
         <section className="page-intro catalog-intro">
           <div className="site-container">
-            <nav className="breadcrumb" aria-label="Breadcrumb">
+            <nav className="breadcrumb" aria-label={c.breadcrumb}>
               <Link to={p.home}>Kortio</Link>
               <ChevronRight aria-hidden="true" />
               <span>{page.label}</span>
@@ -130,7 +130,7 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
             <h2>{text.category.allTitle}</h2>
             {dates.length > 0 && (
               <p>
-                {text.category.allCopy(intlDate(dates[0], locale), intlDate(dates.at(-1)!, locale))}{" "}
+                {text.category.allCopy(intlDates(dates[0], dates.at(-1)!, locale))}{" "}
                 <Link to={`${p.about}#${text.brand.testMore[0]}`}>{text.brand.testMore[1]}</Link>
               </p>
             )}

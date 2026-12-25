@@ -6,6 +6,7 @@ import aboutJson from "./about.json";
 import marketsJson from "../markets.json";
 import marketLocales from "../market-locales.json";
 import { intlOffer } from "./offer.ts";
+import { intlText } from "./text.ts";
 import type { IntlLocale } from "./locales.ts";
 
 export type Test = {
@@ -14,7 +15,8 @@ export type Test = {
   currency: string;
   before: number;
   after: number;
-  works: string[];
+  works: string[]; // landen waar de code werkte in de winkel waar deze pagina naar linkt
+  everywhere?: string[]; // en in alle winkels van dit merk samen
   urls?: Record<string, string>; // eigen webshop per land, alleen als die afwijkt van url
   tested: string;
 };
@@ -28,7 +30,10 @@ export const inMarket = (brand: Pick<Brand, "name">, locale: IntlLocale) =>
 // De test telt alleen als het nog dezelfde code is als waarmee getest is.
 export function marketTest(brand: Brand, locale: IntlLocale): Test | null {
   const m = markets[slugify(brand.name)];
-  return m && m.code === brand.code && offerKind(brand.code) === "code" ? (m.locales[locale] ?? null) : null;
+  const test = m && m.code === brand.code && offerKind(brand.code) === "code" ? m.locales[locale] : undefined;
+  if (!test) return null;
+  const all = Object.values(m.locales).flatMap((t) => t.works);
+  return { ...test, everywhere: [...new Set([...test.works, ...all])] };
 }
 export const brandAbout = (brand: Brand, locale: IntlLocale) => about[slugify(brand.name)]?.[locale] ?? "";
 
@@ -52,9 +57,14 @@ export const worksIn = (brand: Brand, locale: IntlLocale, country: string) =>
 export function regionLabel(brand: Brand): string | null {
   const works = marketTest(brand, "en")?.works;
   if (!works) return null;
-  const eu = ["NL", "DE", "FR", "ES", "IE"].every((l) => works.includes(l)) ? "EU" : works.some((l) => l !== "US" && l !== "GB") && "parts of the EU";
-  const names = [works.includes("US") && "US", works.includes("GB") && "UK", eu].filter(Boolean);
-  return names.length === 1 && names[0] !== "parts of the EU" ? `${names[0]} only` : `Works in ${names.join(", ")}`;
+  // We testen niet alle 27 landen van de EU, dus staat er hoeveel het er wel zijn.
+  const eu = works.filter((l) => l !== "US" && l !== "GB");
+  const names = [
+    works.includes("US") && "US",
+    works.includes("GB") && "UK",
+    eu.length === 1 ? intlText.en.country[eu[0]] : eu.length > 1 && `${eu.length} EU countries`,
+  ].filter(Boolean);
+  return `Works in ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]}`;
 }
 // Land raden op basis van de tijdzone; de taal van de browser zegt te weinig (veel Nederlanders gebruiken en-US).
 export function guessCountry(zone: string): ShopCountry | "" {
