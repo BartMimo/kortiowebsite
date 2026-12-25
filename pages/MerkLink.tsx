@@ -11,7 +11,7 @@ import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { isCurrentBrand, safeWebURL, withClickRef } from "../lib/catalog";
 import { brandAlias, nameWithAlias } from "../lib/brand-aliases";
-import { brandAnswer } from "../lib/brand-answer";
+import { brandAnswer, lastTested } from "../lib/brand-answer";
 import { brandContent } from "../lib/brand-content";
 import {
   brandDescription,
@@ -83,20 +83,25 @@ export default function MerkLink() {
 
   // Korte feiten onder de korting op de bon. Alleen wat letterlijk uit de merkfeiten of de
   // testdatum volgt: "Gratis verzending" alleen als verzenden zonder voorwaarde gratis is.
-  // Geen retourfeit op de bon als de regel maar voor een deel van het aanbod geldt
-  // (bijvoorbeeld alleen ongeopende producten, of niet voor gepersonaliseerde cadeaus).
+  // Geen retourfeit op de bon als de regel maar voor een deel van het aanbod geldt (bijvoorbeeld alleen
+  // ongeopende producten, of niet voor gepersonaliseerde cadeaus), of als er niets terug te sturen is.
   const returnsText = content?.returns?.text ?? "";
-  const returnDays = /niet retourneren|niet terugsturen|ongeopend|alleen |diffuser/i.test(returnsText)
-    ? undefined
-    : returnsText.match(/(\d+) dagen/)?.[1];
+  const partly =
+    /niet retourneren|niet terugsturen|niet-gepersonaliseerd|ongeopend|alleen |diffuser|gedrukt boek|afgeprijsde artikelen heb je/i;
+  const nothingToReturn = /stuur je niet terug|jaarabonnement|alle pakketten/i;
+  const returnDays =
+    partly.test(returnsText) || nothingToReturn.test(returnsText)
+      ? undefined
+      : returnsText.match(/(\d+) dagen/)?.[1];
+  const tested = brand && lastTested(brand, evidence);
   const cardFacts = [
     content?.shipping && /^Verzenden is gratis\./.test(content.shipping.text)
       ? "Gratis verzending"
       : null,
     returnDays ? `Retour binnen ${returnDays} dagen` : null,
     // Gaf de laatste test geen korting, dan staat er geen vinkje "Getest" op de bon.
-    brand?.last_verified_at && !evidence?.paused && evidence?.result !== "none" && evidence?.result !== "untested"
-      ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(brand.last_verified_at, false)}`
+    tested && !evidence?.paused && evidence?.result !== "none" && evidence?.result !== "untested"
+      ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(tested, false)}`
       : null,
   ].filter((fact): fact is string => !!fact);
 

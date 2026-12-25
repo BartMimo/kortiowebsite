@@ -31,6 +31,10 @@ const asObject = (offer: string) => (/^gratis eerste/i.test(offer) ? `een ${offe
 // kortingssite). Daarom staat er wat wij hebben, en niet dat er geen code bestaat.
 export const NO_CODE = "Een losse kortingscode hebben we nu niet.";
 
+// De nieuwste testdatum telt: die uit de database of die van onze testuitslag.
+export const lastTested = (brand: Pick<Brand, "last_verified_at">, evidence: TestEvidence | null) =>
+  [brand.last_verified_at?.slice(0, 10), evidence?.tested].filter(Boolean).sort().at(-1);
+
 export function brandAnswer(
   brand: Brand,
   fullOffer: string,
@@ -45,7 +49,7 @@ function compose(brand: Brand, fullOffer: string, evidence: TestEvidence | null,
   const kind = offerKind(brand.code);
   const { name } = brand;
   const [offer, limit] = splitOffer(fullOffer);
-  const last = [brand.last_verified_at?.slice(0, 10), evidence?.tested].filter(Boolean).sort().at(-1);
+  const last = lastTested(brand, evidence);
   const verified = last ? dateNL(last) : null;
   const what = isPlainCode(brand.code) ? `de code ${brand.code!.trim()}` : "het aanbod";
   const code = isPlainCode(brand.code) ? `De kortingscode ${brand.code!.trim()}` : "Het aanbod";
