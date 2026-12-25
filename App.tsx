@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
-import type { ReactNode } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import type { ComponentType, ReactNode } from "react";
+import { matchPath, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import MerkenPage from "./pages/merken";
 import { ScrollManager } from "./components/ScrollManager";
 import { RequireAuth } from "./components/RequireAuth";
@@ -9,45 +9,97 @@ import { chrome } from "./lib/intl/chrome";
 import { intlLocales, locales, paths } from "./lib/intl/locales";
 import type { IntlLocale } from "./lib/intl/locales";
 
-const NotFound = lazy(() => import("./pages/NotFound"));
-const Login = lazy(() =>
-  import("./components/Login").then((m) => ({ default: m.Login })),
-);
-const Privacy = lazy(() => import("./pages/Privacy"));
-const Voorwaarden = lazy(() => import("./pages/Voorwaarden"));
-const MerkToevoegen = lazy(() => import("./pages/merk-toevoegen"));
-const LandingPage = lazy(() =>
+type Loader = () => Promise<{ default: ComponentType<any> }>;
+type LazyPage = ComponentType<any> & { preload: Loader };
+
+// Elke pagina zit in een eigen scriptdeel. index.tsx laadt het deel van de eerste pagina vóór React start
+// (preloadPage), zodat de gebouwde HTML blijft staan als dat mislukt. Bij doorklikken na een nieuwe versie
+// van de site bestaat het oude scriptdeel niet meer: de pagina verversen haalt dan de nieuwe versie op.
+function page(load: Loader): LazyPage {
+  let Ready: ComponentType<any> | null = null;
+  const preload: Loader = () =>
+    load().then((module) => {
+      Ready = module.default;
+      return module;
+    });
+  const Lazy = lazy(() =>
+    preload().catch((error) => {
+      if (typeof location === "undefined") throw error;
+      location.reload();
+      return new Promise<never>(() => undefined);
+    }),
+  );
+  const Page = (props: object) => (Ready ? <Ready {...props} /> : <Lazy {...props} />);
+  return Object.assign(Page, { preload });
+}
+
+const NotFound = page(() => import("./pages/NotFound"));
+const Login = page(() => import("./components/Login").then((m) => ({ default: m.Login })));
+const Privacy = page(() => import("./pages/Privacy"));
+const Voorwaarden = page(() => import("./pages/Voorwaarden"));
+const MerkToevoegen = page(() => import("./pages/merk-toevoegen"));
+const LandingPage = page(() =>
   import("./components/LandingPage").then((m) => ({ default: m.LandingPage })),
 );
-const CodeGuide = lazy(() => import("./pages/CodeGuide"));
-const MerkLink = lazy(() => import("./pages/MerkLink"));
-const CategoryPage = lazy(() => import("./pages/CategoryPage"));
-const OverKortio = lazy(() => import("./pages/OverKortio"));
-const IntlHome = lazy(() => import("./pages/intl/IntlHome"));
-const IntlBrand = lazy(() => import("./pages/intl/IntlBrand"));
-const IntlCategory = lazy(() => import("./pages/intl/IntlCategory"));
-const IntlArticle = lazy(() => import("./pages/intl/IntlArticle"));
-const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
+const CodeGuide = page(() => import("./pages/CodeGuide"));
+const MerkLink = page(() => import("./pages/MerkLink"));
+const CategoryPage = page(() => import("./pages/CategoryPage"));
+const OverKortio = page(() => import("./pages/OverKortio"));
+const IntlHome = page(() => import("./pages/intl/IntlHome"));
+const IntlBrand = page(() => import("./pages/intl/IntlBrand"));
+const IntlCategory = page(() => import("./pages/intl/IntlCategory"));
+const IntlArticle = page(() => import("./pages/intl/IntlArticle"));
+const AdminDashboard = page(() => import("./admin/AdminDashboard"));
+
+type PageRoute = { path: string; element: ReactNode; page?: LazyPage };
 
 // Alle pagina's in één andere taal, met de vaste adressen uit lib/intl/locales.ts.
-const intlRoutes = (locale: IntlLocale) => {
+const intlRoutes = (locale: IntlLocale): PageRoute[] => {
   const p = paths[locale];
-  const page = (path: string, element: ReactNode) => (
-    <Route
-      key={path}
-      path={path}
-      element={<LocaleContext.Provider value={locale}>{element}</LocaleContext.Provider>}
-    />
-  );
+  const route = (path: string, component: LazyPage, element: ReactNode): PageRoute => ({
+    path,
+    page: component,
+    element: <LocaleContext.Provider value={locale}>{element}</LocaleContext.Provider>,
+  });
   return [
-    page(p.home, <IntlHome locale={locale} />),
-    page(`${p.brand}/:slug`, <IntlBrand locale={locale} />),
-    page(`${p.category}/:slug`, <IntlCategory locale={locale} />),
-    page(p.guide, <IntlArticle locale={locale} page="guide" key="guide" />),
-    page(p.about, <IntlArticle locale={locale} page="about" key="about" />),
-    page(p.privacy, <IntlArticle locale={locale} page="privacy" key="privacy" />),
+    route(p.home, IntlHome, <IntlHome locale={locale} />),
+    route(`${p.brand}/:slug`, IntlBrand, <IntlBrand locale={locale} />),
+    route(`${p.category}/:slug`, IntlCategory, <IntlCategory locale={locale} />),
+    route(p.guide, IntlArticle, <IntlArticle locale={locale} page="guide" key="guide" />),
+    route(p.about, IntlArticle, <IntlArticle locale={locale} page="about" key="about" />),
+    route(p.privacy, IntlArticle, <IntlArticle locale={locale} page="privacy" key="privacy" />),
   ];
 };
+
+const routes: PageRoute[] = [
+  { path: "/", element: <MerkenPage /> },
+  { path: "/home", page: LandingPage, element: <LandingPage /> },
+  { path: "/login", page: Login, element: <Login /> },
+  { path: "/privacy", page: Privacy, element: <Privacy /> },
+  { path: "/voorwaarden", page: Voorwaarden, element: <Voorwaarden /> },
+  { path: "/merk-toevoegen", page: MerkToevoegen, element: <MerkToevoegen /> },
+  { path: "/merken", element: <Navigate to="/" replace /> },
+  { path: "/kortingscode-gebruiken", page: CodeGuide, element: <CodeGuide /> },
+  { path: "/m/:slug", page: MerkLink, element: <MerkLink /> },
+  { path: "/kortingscodes/:slug", page: CategoryPage, element: <CategoryPage /> },
+  { path: "/over-kortio", page: OverKortio, element: <OverKortio /> },
+  ...intlLocales.flatMap(intlRoutes),
+  {
+    path: "/admin",
+    page: AdminDashboard,
+    element: (
+      <RequireAuth>
+        <AdminDashboard />
+      </RequireAuth>
+    ),
+  },
+  { path: "*", page: NotFound, element: <NotFound /> },
+];
+
+// Laadt het scriptdeel van de pagina op dit adres (de homepage zit al in het hoofdscript).
+export async function preloadPage(pathname: string): Promise<void> {
+  await routes.find((r) => matchPath(r.path, pathname))?.page?.preload();
+}
 
 function App() {
   const { pathname } = useLocation();
@@ -63,27 +115,9 @@ function App() {
         }
       >
         <Routes>
-          <Route path="/" element={<MerkenPage />} />
-          <Route path="/home" element={<LandingPage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/voorwaarden" element={<Voorwaarden />} />
-          <Route path="/merk-toevoegen" element={<MerkToevoegen />} />
-          <Route path="/merken" element={<Navigate to="/" replace />} />
-          <Route path="/kortingscode-gebruiken" element={<CodeGuide />} />
-          <Route path="/m/:slug" element={<MerkLink />} />
-          <Route path="/kortingscodes/:slug" element={<CategoryPage />} />
-          <Route path="/over-kortio" element={<OverKortio />} />
-          {intlLocales.flatMap(intlRoutes)}
-          <Route
-            path="/admin"
-            element={
-              <RequireAuth>
-                <AdminDashboard />
-              </RequireAuth>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
+          {routes.map((r) => (
+            <Route key={r.path} path={r.path} element={r.element} />
+          ))}
         </Routes>
       </Suspense>
     </>

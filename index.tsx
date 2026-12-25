@@ -2,9 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import App from "./App";
+import App, { preloadPage } from "./App";
 import { CatalogContext } from "./components/CatalogProvider";
 import type { Catalog } from "./lib/catalog";
+import { onFirstInteraction } from "./lib/first-interaction";
 import "./index.css";
 
 const rootElement = document.getElementById("root");
@@ -33,6 +34,14 @@ const renderedDate = document.documentElement.dataset.renderedDate;
 const today = new Date().toLocaleDateString("sv-SE", {
   timeZone: "Europe/Amsterdam",
 });
-if (rootElement.hasChildNodes() && renderedDate === today)
-  ReactDOM.hydrateRoot(rootElement, app);
-else ReactDOM.createRoot(rootElement).render(app);
+const root = rootElement;
+function start() {
+  if (root.hasChildNodes() && renderedDate === today) ReactDOM.hydrateRoot(root, app);
+  else ReactDOM.createRoot(root).render(app);
+}
+// Lukt het laden van het scriptdeel niet, dan blijft de gebouwde HTML staan: beter een pagina zonder
+// knoppen dan een lege pagina. Een echte bezoeker krijgt bij de eerste aanraking een verse versie.
+preloadPage(location.pathname).then(start, () => {
+  if (root.hasChildNodes()) onFirstInteraction(() => location.reload());
+  else start();
+});

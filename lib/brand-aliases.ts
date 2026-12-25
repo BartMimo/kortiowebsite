@@ -26,8 +26,7 @@ const aliases: Record<string, string> = {
   sodastream: "Soda Stream",
   "hans-breuker-art": "Hans Breuker",
   powercure: "Power Cure",
-  "holland-barret": "Holland & Barrett",
-  "your-suprise": "YourSurprise",
+  "your-suprise": "Your Surprise",
   "my-protein-nl": "Myprotein",
   "ninja-kitchen": "SharkNinja",
   "athletic-bee": "Athletic Bees",
@@ -49,6 +48,15 @@ const aliases: Record<string, string> = {
   "shangrila-fashion": "Shangri-La",
   "jhp-fashion": "JHP",
 };
+
+// Merknamen die in de database verkeerd gespeld staan. De naam daar blijft zo, want de telefoonapps maken er
+// hun deellinks van; de website toont de naam zoals het merk hem zelf schrijft.
+const displayNames: Record<string, string> = {
+  "Holland & Barret": "Holland & Barrett",
+  "Your Suprise": "YourSurprise",
+  PicNic: "Picnic",
+};
+export const displayName = (name: string): string => displayNames[name.trim()] ?? name.trim();
 
 export function brandAlias(slug: string): string | null {
   return aliases[slug] ?? null;

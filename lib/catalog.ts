@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import { displayName } from "./brand-aliases";
 export { safeWebURL, isCurrentBrand, withClickRef } from "./brand-utils";
 export type Category = { id: string; name: string };
 export type Brand = {
@@ -14,13 +15,17 @@ export type Brand = {
   valid_until: string | null;
   url_image: string | null;
   last_verified_at?: string | null;
+  // Datum waarop het merk in Kortio kwam (alleen de dag). Nieuwe merken krijgen voorrang in de rijtjes
+  // met verwante merken, zodat Google ze sneller vindt (zie relatedBrands in brand-seo.ts).
+  created_at?: string | null;
   category_name: string | null;
   // Plaats in de lijst van meest gebruikte merken (1 = populairst), uit de databasefunctie
   // popular_brands: bezoekers die in de laatste 30 dagen een code van het merk onthulden.
   // Leeg bij merken zonder recente onthullingen, of als de functie niet bereikbaar is.
   popularity?: number | null;
 };
-export type Catalog = { brands: Brand[]; categories: Category[] };
+// complete: alle merken. De merk- en categoriepagina's krijgen uit de build alleen de merken die ze tonen.
+export type Catalog = { brands: Brand[]; categories: Category[]; complete?: boolean };
 let request: Promise<Catalog> | null = null;
 let cachedAt = 0;
 // Google bewaart databaseantwoorden soms dagenlang en bouwt de pagina dan op met een oude korting, of
@@ -51,7 +56,7 @@ export function loadCatalog(reload = false): Promise<Catalog> {
         supabase
           .from("brands")
           .select(
-            "id, name, discount_text, code, website_url, primary_category_id, is_featured, is_temporary, valid_from, valid_until, url_image, last_verified_at",
+            "id, name, discount_text, code, website_url, primary_category_id, is_featured, is_temporary, valid_from, valid_until, url_image, last_verified_at, created_at",
           )
           .eq("is_active", true)
           .neq("name", freshKey())
@@ -70,6 +75,8 @@ export function loadCatalog(reload = false): Promise<Catalog> {
       const ranks = new Map((await popularityRequest).map((r) => [r.brand_id, Number(r.rank)]));
       const brands = (brandsResult.data ?? []).map((b) => ({
         ...b,
+        name: displayName(b.name),
+        created_at: b.created_at?.slice(0, 10) ?? null,
         category_name: names.get(b.primary_category_id) ?? null,
         popularity: ranks.get(b.id) ?? null,
       })) as Brand[];

@@ -16,7 +16,7 @@ export { inMarket, relatedInMarket } from "./lib/intl/markets";
 
 export async function getPublicCatalog(): Promise<Catalog> {
   const catalog = await loadCatalog();
-  return { ...catalog, brands: catalog.brands.filter(isCurrentBrand) };
+  return { ...catalog, brands: catalog.brands.filter(isCurrentBrand), complete: true };
 }
 // Actieve merken waarvan de tijdelijke code is verlopen: hun pagina blijft bestaan (zonder code),
 // zodat de plek in Google niet verloren gaat tot er een nieuwe code is. Nog niet gestarte acties niet.
