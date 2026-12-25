@@ -27,6 +27,8 @@ const date = new Date().toLocaleDateString("sv-SE", {
 // lastmod in de sitemap: alleen een nieuwe datum als de gerenderde pagina echt anders is dan bij de
 // vorige build. De vorige stand staat op de live site (seo-state.json). Niet bereikbaar (eerste
 // build, offline): dan krijgt alles de datum van vandaag.
+// Het rijtje verwante merken telt niet mee: anders "wijzigt" een hele categorie als één merk een andere
+// korting krijgt, en Google negeert een lastmod die te vaak zonder reden verspringt.
 let previous = {};
 try {
   const res = await fetch(`${SITE}/seo-state.json`, { signal: AbortSignal.timeout(8000) });
@@ -37,10 +39,21 @@ try {
 }
 const state = {};
 const sitemapEntries = [];
-function track(path, html, head, indexable) {
-  const hash = createHash("sha1").update(head).update(html).digest("hex").slice(0, 16);
+const withoutRelated = (html) => html.replace(/<ul class="merk-related">[\s\S]*?<\/ul>/g, "");
+function track(path, html, head, indexable, brand) {
+  const hash = createHash("sha1").update(head).update(withoutRelated(html)).digest("hex").slice(0, 16);
   const lastmod = previous[path]?.hash === hash ? previous[path].lastmod : date;
   state[path] = { hash, lastmod };
+  // Sinds wanneer staat deze korting op de pagina? Zie scripts/google-aanvragen.mjs. Merken van vóór
+  // deze telling (wel een vorige stand, nog geen offer) krijgen geen datum.
+  if (brand) {
+    const before = previous[path];
+    const offer = brand.discount_text ?? "";
+    state[path].offer = offer;
+    state[path].offerSince =
+      before && (before.offer === undefined || before.offer === offer) ? (before.offerSince ?? null) : date;
+    state[path].rank = brand.popularity ?? 9999; // 1 = drukste merk
+  }
   if (indexable) sitemapEntries.push({ path, lastmod });
 }
 
@@ -79,7 +92,7 @@ async function brandPage(brand) {
   };
   const { html, head } = await render(path, snapshot);
   await writeFile(`dist/m/${slug}.html`, page(html, head, snapshot));
-  track(path, html, head, true);
+  track(path, html, head, true, brand);
   brandPaths.push(path);
 }
 for (const brand of catalog.brands) await brandPage(brand);
