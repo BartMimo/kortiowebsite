@@ -25,11 +25,12 @@ const date = new Date().toLocaleDateString("sv-SE", {
   timeZone: "Europe/Amsterdam",
 });
 
-// lastmod in de sitemap: alleen een nieuwe datum als de gerenderde pagina echt anders is dan bij de
-// vorige build. De vorige stand staat op de live site (seo-state.json). Niet bereikbaar (eerste
-// build, offline): dan krijgt alles de datum van vandaag.
-// Het rijtje verwante merken telt niet mee: anders "wijzigt" een hele categorie als één merk een andere
-// korting krijgt, en Google negeert een lastmod die te vaak zonder reden verspringt.
+// lastmod in de sitemap: alleen een nieuwe datum als de inhoud echt anders is dan bij de vorige build.
+// De vorige stand staat op de live site (seo-state.json). Niet bereikbaar (eerste build, offline): dan
+// krijgt alles de datum van vandaag. Google negeert een lastmod die te vaak zonder reden verspringt, dus
+// tellen alleen de hoofdtekst en de regels voor zoekmachines (robots, canonical, hreflang). Niet mee tellen:
+// - de titel en het jaartal in de voettekst: anders "wijzigen" op de 1e van de maand honderden pagina's;
+// - het rijtje verwante merken: anders wijzigt een hele categorie als één merk een andere korting krijgt.
 let previous = {};
 try {
   const res = await fetch(`${SITE}/seo-state.json`, { signal: AbortSignal.timeout(8000) });
@@ -40,9 +41,13 @@ try {
 }
 const state = {};
 const sitemapEntries = [];
-const withoutRelated = (html) => html.replace(/<ul class="merk-related">[\s\S]*?<\/ul>/g, "");
+const fingerprint = (html, head) =>
+  [
+    (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html).replace(/<ul class="merk-related">[\s\S]*?<\/ul>/g, ""),
+    ...(head.match(/<meta[^>]+name="robots"[^>]*>|<link[^>]+rel="(?:canonical|alternate)"[^>]*>/g) ?? []),
+  ].join("\n");
 function track(path, html, head, indexable, brand) {
-  const hash = createHash("sha1").update(head).update(withoutRelated(html)).digest("hex").slice(0, 16);
+  const hash = createHash("sha1").update(fingerprint(html, head)).digest("hex").slice(0, 16);
   const lastmod = previous[path]?.hash === hash ? previous[path].lastmod : date;
   state[path] = { hash, lastmod };
   // Sinds wanneer staat deze korting op de pagina? Zie scripts/google-aanvragen.mjs. Merken van vóór

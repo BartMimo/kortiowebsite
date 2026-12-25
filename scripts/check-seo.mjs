@@ -6,6 +6,8 @@ const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const robots = await readFile("dist/robots.txt", "utf8");
 const hosting = JSON.parse(await readFile("vercel.json", "utf8"));
 const titles = new Set();
+// "&amp;" telt voor Google als één teken.
+const plain = (text) => text?.replace(/&[a-z#0-9]+;/g, "&");
 for (const route of routes) {
   const page = await readFile(`dist/${route.file}`, "utf8");
   assert.equal(
@@ -125,12 +127,12 @@ for (const { dir, file } of dynamicPages.filter((p) => p.dir === "kortingscodes"
 for (const { dir, file } of dynamicPages) {
   const path = `/${dir}/${file.replace(/\.html$/, "")}`;
   const page = await readFile(`dist/${dir}/${file}`, "utf8");
-  const title = page.match(/<title[^>]*>(.*?)<\/title>/s)?.[1];
+  const title = plain(page.match(/<title[^>]*>(.*?)<\/title>/s)?.[1]);
   assert(title && title.length <= 66, `${path}: title present and short (${title})`);
   assert(!titles.has(title), `${path}: unique title`);
   titles.add(title);
-  const description = page.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1];
-  assert(description && description.length <= 170, `${path}: description present and short`);
+  const description = plain(page.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1]);
+  assert(description && description.length <= 160, `${path}: description present and short`);
   assert.equal((page.match(/<h1\b/g) ?? []).length, 1, `${path}: one H1`);
   const canonicals = [...page.matchAll(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/g)].map(
     (m) => m[1],
@@ -184,11 +186,11 @@ for (const lang of ["en", "de", "fr", "es"]) {
     intlPages += 1;
     assert(indexed.has(path), `${path}: indexable with own canonical`);
     assert(sitemap.includes(`<loc>https://www.kortio.app${path}</loc>`), `${path}: in sitemap`);
-    const title = html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1].replace(/&[a-z#0-9]+;/g, "&");
+    const title = plain(html.match(/<title[^>]*>(.*?)<\/title>/s)?.[1]);
     assert(title && title.length <= 66, `${path}: short title (${title})`);
     assert(!titles.has(title), `${path}: unique title (${title})`);
     titles.add(title);
-    const description = html.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1].replace(/&[a-z#0-9]+;/g, "&");
+    const description = plain(html.match(/<meta[^>]+name="description" content="([^"]*)"/)?.[1]);
     assert(description && description.length <= 170, `${path}: short description (${description?.length})`);
     assert(Object.keys(indexed.get(path)).length >= 3, `${path}: hreflang`);
     // Geen achtergebleven Nederlands: zichtbare tekst zonder merknamen en taalmenu.

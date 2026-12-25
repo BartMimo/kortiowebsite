@@ -1,5 +1,6 @@
-// Meldt gewijzigde pagina's bij IndexNow (Bing, Yandex, Seznam, Naver). Bing voedt ook DuckDuckGo,
-// Ecosia, Copilot en ChatGPT Search. Gewijzigd = lastmod in de live sitemap is vandaag (zie
+// Meldt gewijzigde pagina's bij IndexNow (Bing, Yandex, Seznam, Naver). Bing is ook de zoekmachine achter
+// Copilot en een van de bronnen van DuckDuckGo, Ecosia en ChatGPT; een plek in Bing garandeert daar niets
+// (gecontroleerd 25 december 2026). Gewijzigd = lastmod in de live sitemap is vandaag (zie
 // scripts/prerender.mjs). Draait na de dagelijkse build in GitHub Actions; met --all alles melden.
 const SITE = "https://www.kortio.app";
 const KEY = "c465398a74ad16963a033d9bbb36d531"; // openbaar by design: staat ook in /c465398a74ad16963a033d9bbb36d531.txt

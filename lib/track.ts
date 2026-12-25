@@ -28,18 +28,32 @@ function referrer(): string | null {
   }
 }
 
-// Herkomst van de sessie (google.com, instagram.com of leeg = direct), bewaard voor alle
+// ChatGPT stuurt vaak geen referrer mee maar wel ?utm_source=chatgpt.com. Alleen een kort, gewoon woord of
+// domein telt; de rest van het adres slaan we nooit op.
+function utmSource(): string | null {
+  try {
+    const value = (new URLSearchParams(location.search).get("utm_source") ?? "")
+      .trim()
+      .toLowerCase()
+      .replace(/^www\./, "");
+    return /^[a-z0-9.-]{2,60}$/.test(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+// Herkomst van de sessie (google.com, instagram.com, chatgpt.com of leeg = direct), bewaard voor alle
 // pagina's in die sessie zodat elke bezoeker bij precies één bron hoort.
 function sessionReferrer(): string | null {
   try {
     let value = sessionStorage.getItem("kortio-r");
     if (value === null) {
-      value = referrer() ?? "";
+      value = referrer() ?? utmSource() ?? "";
       sessionStorage.setItem("kortio-r", value);
     }
     return value || null;
   } catch {
-    return referrer();
+    return referrer() ?? utmSource();
   }
 }
 
