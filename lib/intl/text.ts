@@ -74,6 +74,9 @@ export type IntlText = {
     description: (n: number, topic: string, examples: string) => string;
     tipTitle: string;
     allTitle: string;
+    allCopy: (first: string, last: string) => string; // eerste en laatste testdatum in de tabel
+    tableHead: [string, string, string];
+    became: (before: string, after: string) => string;
     faqTitle: string;
     items: Record<string, CategoryText>;
   };
@@ -149,11 +152,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} discount codes for ${t}, including ${e}. Tested in a real basket, with date and amount. Free, no account needed.`,
       tipTitle: "What to look out for",
       allTitle: "All codes at a glance",
+      allCopy: (a, b) => `What each code did in our own test basket, ${a === b ? `on ${b}` : `between ${a} and ${b}`}.`,
+      tableHead: ["Shop", "Discount", "In our basket"],
+      became: (x, y) => `${x} became ${y}`,
       faqTitle: "Frequently asked questions",
       items: {
         Mode: {
           label: "Fashion", heading: "Fashion discount codes", titleTerm: "Fashion discount codes",
-          intro: "Discount codes for clothing, shoes, underwear and jewellery, from Dutch labels to other European brands that deliver abroad.",
+          intro: "Discount codes for clothing, shoes, underwear and jewellery, from Dutch labels to other European brands.",
           tip: "Fashion shops often exclude sale items, and welcome codes tend to work only on a first order. If you order from another country, check the delivery and return costs too: they can cancel out a small discount.",
           faq: [
             { q: "Can I use a fashion discount code on sale items?", a: "It depends on the shop. Many exclude reduced items. Enter the code and look at the total in your basket to be sure." },
@@ -297,11 +303,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} Gutscheincodes für ${t}, zum Beispiel ${e}. Für Deutschland im Warenkorb getestet. Kostenlos und ohne Konto.`,
       tipTitle: "Darauf solltest du achten",
       allTitle: "Alle Codes auf einen Blick",
+      allCopy: (a, b) => `Das hat jeder Code in unserem Testwarenkorb gebracht, ${a === b ? `am ${b}` : `zwischen dem ${a} und dem ${b}`}.`,
+      tableHead: ["Shop", "Rabatt", "Im Warenkorb"],
+      became: (x, y) => `statt ${x} nur ${y}`,
       faqTitle: "Häufige Fragen",
       items: {
         Mode: {
           label: "Mode", heading: "Gutscheincodes für Mode", titleTerm: "Mode Gutscheine",
-          intro: "Gutscheincodes für Kleidung, Schuhe, Unterwäsche und Schmuck, von niederländischen Labels bis zu anderen europäischen Marken, die nach Deutschland liefern.",
+          intro: "Gutscheincodes für Kleidung, Schuhe, Unterwäsche und Schmuck, von niederländischen Labels bis zu anderen europäischen Marken. In jedem Shop kannst du Deutschland als Land wählen.",
           tip: "Modeshops schließen reduzierte Ware oft aus, und Willkommenscodes gelten meist nur für die erste Bestellung. Sieh dir bei einem Shop im Ausland auch Versand- und Rücksendekosten an: Sie können einen kleinen Rabatt wieder auffressen.",
           faq: [
             { q: "Gelten Mode-Gutscheine auch im Sale?", a: "Das hängt vom Shop ab. Viele schließen reduzierte Ware aus. Gib den Code ein und sieh dir die Summe im Warenkorb an." },
@@ -436,11 +445,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} codes promo ${t}, dont ${e}. Testés dans un panier livré en France. Gratuit, sans compte.`,
       tipTitle: "Ce qu'il faut vérifier",
       allTitle: "Tous les codes en un coup d'œil",
+      allCopy: (a, b) => `Ce que chaque code a donné dans notre panier test, ${a === b ? `le ${b}` : `entre le ${a} et le ${b}`}.`,
+      tableHead: ["Boutique", "Réduction", "Dans notre panier"],
+      became: (x, y) => `${y} au lieu de ${x}`,
       faqTitle: "Questions fréquentes",
       items: {
         Mode: {
           label: "Mode", heading: "Codes promo mode", titleTerm: "Codes promo mode",
-          intro: "Des codes promo pour vêtements, chaussures, sous-vêtements et bijoux, chez des marques néerlandaises et européennes qui livrent en France.",
+          intro: "Des codes promo pour vêtements, chaussures, sous-vêtements et bijoux, chez des marques néerlandaises et européennes. Chaque boutique propose la France comme pays.",
           tip: "Les boutiques de mode excluent souvent les articles soldés, et les codes de bienvenue ne valent en général que pour la première commande. Pour une boutique à l'étranger, regardez aussi les frais de livraison et de retour : ils peuvent annuler une petite réduction.",
           faq: [
             { q: "Un code promo mode marche-t-il sur les soldes ?", a: "Cela dépend de la boutique. Beaucoup excluent les articles déjà remisés. Saisissez le code et regardez le total du panier." },
@@ -557,11 +569,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: (n, t, e) => `${n} códigos descuento de ${t}, como ${e}. Probados en una cesta con España como país. Gratis y sin cuenta.`,
       tipTitle: "En qué debes fijarte",
       allTitle: "Todos los códigos de un vistazo",
+      allCopy: (a, b) => `Esto hizo cada código en nuestra cesta de prueba, ${a === b ? `el ${b}` : `entre el ${a} y el ${b}`}.`,
+      tableHead: ["Tienda", "Descuento", "En nuestra cesta"],
+      became: (x, y) => `${y} en vez de ${x}`,
       faqTitle: "Preguntas frecuentes",
       items: {
         Mode: {
           label: "Moda", heading: "Códigos descuento de moda", titleTerm: "Códigos descuento moda",
-          intro: "Códigos descuento para ropa, zapatos y ropa interior de marcas neerlandesas y europeas que envían a España.",
+          intro: "Códigos descuento para ropa, zapatos y ropa interior de marcas neerlandesas y europeas. En todas las tiendas puedes elegir España como país.",
           tip: "Las tiendas de moda suelen excluir los artículos rebajados, y los códigos de bienvenida casi siempre valen solo para el primer pedido. Si la tienda está en otro país, mira también los gastos de envío y devolución: pueden comerse un descuento pequeño.",
           faq: [
             { q: "¿Valen los códigos de moda en rebajas?", a: "Depende de la tienda. Muchas excluyen los artículos ya rebajados. Introduce el código y mira el total de la cesta." },

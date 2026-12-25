@@ -1,0 +1,86 @@
+// Cijfers en tabelregels voor de categoriepagina's, rechtstreeks uit onze winkeltests. Verdwijnt het bewijs
+// van een merk (te oud of andere code), dan telt dat merk hier vanzelf niet meer mee.
+import type { Brand } from "./catalog.ts";
+import { dateNL, offerKind, offerText } from "./brand-seo.ts";
+import { amounts } from "./evidence.ts";
+import type { TestEvidence } from "./evidence.ts";
+import { slugify } from "./slug.ts";
+import { testEvidence } from "./test-evidence.ts";
+
+export type OverviewRow = { to: string; name: string; offer: string; result: string };
+export type CategoryOverview = {
+  direct: OverviewRow[]; // code zonder inschrijving
+  signup: OverviewRow[]; // korting via de nieuwsbrief of als student
+  seen: number; // hoeveel codes in onze winkelwagen korting gaven
+  text: string;
+};
+
+function result(e: TestEvidence | null): string {
+  const a = amounts(e);
+  switch (e?.result) {
+    case "discount":
+      return a ? `${a.before} werd ${a.after}` : "korting gekregen";
+    case "same":
+      return "deels ook zonder code";
+    case "none":
+      return "geen korting";
+    case "untested":
+      return "niet zelf te testen";
+    default:
+      return "nog geen uitslag";
+  }
+}
+
+// Gemeten percentage, alleen als het klopt met de beloofde korting ("50% op je 2e pizza" telt dus niet mee).
+function percent(brand: Brand, e: TestEvidence | null): number | null {
+  const promised = Number(brand.discount_text?.match(/^(\d+(?:[.,]\d+)?)%/)?.[1]?.replace(",", "."));
+  if (!promised || e?.result !== "discount" || !e.before || !e.after || e.mixed) return null;
+  return Math.abs((1 - e.after / e.before) * 100 - promised) <= 1 ? promised : null;
+}
+
+const list = (names: string[]) =>
+  names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} en ${names.at(-1)}`;
+
+export function categoryOverview(brands: Brand[], now = new Date()): CategoryOverview {
+  const all = [...brands]
+    .sort((a, b) => a.name.localeCompare(b.name, "nl"))
+    .map((brand) => ({ brand, kind: offerKind(brand.code), evidence: testEvidence(brand, now) }));
+  const row = ({ brand }: (typeof all)[number], text: string): OverviewRow => ({
+    to: `/m/${slugify(brand.name)}`,
+    name: brand.name,
+    offer: offerText(brand.discount_text, [brand.name]) || "korting",
+    result: text,
+  });
+  const direct = all.filter((x) => x.kind === "code");
+  const signup = all.filter((x) => x.kind !== "code");
+  const seen = direct.filter((x) => x.evidence?.result === "discount");
+  const dates = seen.map((x) => x.evidence!.tested).sort();
+  const measured = seen
+    .map((x) => ({ name: x.brand.name, value: percent(x.brand, x.evidence) }))
+    .filter((x): x is { name: string; value: number } => x.value !== null)
+    .sort((a, b) => a.value - b.value);
+  const top = measured.filter((x) => x.value === measured.at(-1)?.value);
+  const when =
+    dates.length === 0
+      ? ""
+      : dates[0] === dates.at(-1)
+        ? ` op ${dateNL(dates[0])}`
+        : ` tussen ${dateNL(dates[0], dates[0].slice(0, 4) !== dates.at(-1)!.slice(0, 4))} en ${dateNL(dates.at(-1)!)}`;
+  const text = [
+    `Bij ${direct.length === 1 ? "deze webshop" : `deze ${direct.length} webshops`} krijg je een code zonder je in te schrijven voor een nieuwsbrief.`,
+    seen.length > 0 &&
+      `${seen.length === direct.length ? (seen.length === 1 ? "Daar" : "Bij allemaal") : `Bij ${seen.length} daarvan`} zagen we de korting${when} zelf in de winkelwagen.`,
+    measured.length >= 5 &&
+      `De middelste korting was ${String(measured[measured.length >> 1].value).replace(".", ",")}%. De hoogste was ${String(top[0].value).replace(".", ",")}%, ${
+        top.length <= 3 ? `bij ${list(top.map((x) => x.name))}` : `bij ${top.length} webshops`
+      }.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return {
+    direct: direct.map((x) => row(x, result(x.evidence))),
+    signup: signup.map((x) => row(x, x.kind === "student" ? "met een studentenaccount" : "via de nieuwsbrief")),
+    seen: seen.length,
+    text,
+  };
+}

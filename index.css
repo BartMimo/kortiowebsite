@@ -2677,7 +2677,7 @@ img {
   height: 15px;
 }
 
-/* Categoriepagina: A-Z-lijst en vragen */
+/* Lijst met categorieën op de anderstalige startpagina */
 .privacy-content .category-brand-list {
   list-style: none;
   padding: 0;
@@ -2686,6 +2686,49 @@ img {
 }
 .privacy-content .category-brand-list li {
   break-inside: avoid;
+}
+
+/* Categoriepagina: overzicht met testuitslag, en vragen */
+.test-table {
+  width: 100%;
+  margin: 18px 0 8px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.test-table th,
+.test-table td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.test-table th:last-child,
+.test-table td:last-child {
+  padding-right: 0;
+}
+.test-table thead th {
+  padding-top: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.test-table tbody th {
+  width: 34%;
+  font-weight: 600;
+}
+.test-table td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .test-table {
+    font-size: 14px;
+  }
+  .test-table th,
+  .test-table td {
+    padding-right: 10px;
+  }
 }
 .privacy-content .category-faq-q {
   font-size: 15px;

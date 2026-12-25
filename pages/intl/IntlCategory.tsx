@@ -5,15 +5,16 @@ import { Footer } from "../../components/Footer";
 import { SEO } from "../../components/SEO";
 import { CTA } from "../../components/CTA";
 import { BrandCard } from "../../components/BrandCard";
+import { TestTable } from "../../components/TestTable";
 import { useChrome } from "../../components/LocaleContext";
 import { useCatalog } from "../../hooks/useCatalog";
 import { slugify } from "../../lib/slug";
 import { SITE_URL } from "../../lib/seo";
 import { categoryAlternates, intlCategorySlugs, paths } from "../../lib/intl/locales";
 import type { IntlLocale } from "../../lib/intl/locales";
-import { inMarket, localizeBrand } from "../../lib/intl/markets";
+import { inMarket, localizeBrand, marketTest } from "../../lib/intl/markets";
 import { intlText } from "../../lib/intl/text";
-import { intlYear } from "../../lib/intl/brand-page";
+import { intlDate, intlYear, testInfo } from "../../lib/intl/brand-page";
 
 export default function IntlCategory({ locale }: { locale: IntlLocale }) {
   const { slug = "" } = useParams();
@@ -28,6 +29,7 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
     .map((b) => localizeBrand(b, locale))
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
   const alternates = dbName ? categoryAlternates(dbName) : undefined;
+  const dates = list.map((b) => marketTest(b, locale)?.tested ?? "").filter(Boolean).sort();
   const examples = (n: number) => {
     const names = list.slice(0, n).map((b) => b.name);
     return n < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${text.and} ${names.at(-1)}`;
@@ -126,14 +128,24 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
             <h2>{text.category.tipTitle}</h2>
             <p>{page.tip}</p>
             <h2>{text.category.allTitle}</h2>
-            <ul className="category-brand-list">
-              {list.map((b) => (
-                <li key={b.id}>
-                  <Link to={`${p.brand}/${slugify(b.name)}`}>{text.brand.link(b.name)}</Link>
-                  {b.discount_text ? ` – ${b.discount_text}` : ""}
-                </li>
-              ))}
-            </ul>
+            {dates.length > 0 && (
+              <p>
+                {text.category.allCopy(intlDate(dates[0], locale), intlDate(dates.at(-1)!, locale))}{" "}
+                <Link to={`${p.about}#${text.brand.testMore[0]}`}>{text.brand.testMore[1]}</Link>
+              </p>
+            )}
+            <TestTable
+              head={text.category.tableHead}
+              rows={list.map((b) => {
+                const info = testInfo(marketTest(b, locale), locale);
+                return {
+                  to: `${p.brand}/${slugify(b.name)}`,
+                  name: b.name,
+                  offer: b.discount_text ?? "",
+                  result: info ? text.category.became(info.before, info.after) : "",
+                };
+              })}
+            />
             <h2>{text.category.faqTitle}</h2>
             {page.faq.map((f) => (
               <div key={f.q}>

@@ -7,9 +7,11 @@ import { SEO } from "../components/SEO";
 import { BrandCard } from "../components/BrandCard";
 import { CTA } from "../components/CTA";
 import { CategoryLinks } from "../components/CategoryLinks";
+import { TestTable } from "../components/TestTable";
 import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { categoryPages } from "../lib/categories";
+import { categoryOverview } from "../lib/category-test";
 import { SITE_URL } from "../lib/seo";
 import type { Brand } from "../lib/catalog";
 import NotFound from "./NotFound";
@@ -37,6 +39,7 @@ export default function CategoryPage() {
     ? brands.filter((b) => b.primary_category_id === dbCategory.id).sort(byFeatured)
     : [];
   const count = list.length;
+  const overview = categoryOverview(list);
   // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste.
   const rank = (b: Brand) => {
     const i = page.popular.indexOf(slugify(b.name));
@@ -58,20 +61,15 @@ export default function CategoryPage() {
   const title = titles.find((t) => t.length <= 62) ?? titles[titles.length - 1];
   // Max. 160 tekens: zo nodig minder voorbeeldmerken, daarna zonder slotzin.
   const lead = (n: number) =>
-    `${count ? `${count} kortingscodes` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
+    `${count ? `${count} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
+  const proof = overview.seen ? ` Bij ${overview.seen} zie je wat de code in onze winkelwagen opleverde.` : "";
   const descriptions = [3, 2, 1, 0].flatMap((n) => [
-    `${lead(n)} Tik op een code, kopieer hem en plak hem bij het afrekenen. Gratis, zonder account.`,
-    `${lead(n)} Tik op een code, kopieer hem en plak hem bij het afrekenen.`,
+    `${lead(n)}${proof} Gratis, zonder account.`,
+    `${lead(n)}${proof}`,
   ]);
   const description =
     descriptions.find((d) => d.length <= 160) ?? descriptions[descriptions.length - 1];
-  const faq = [
-    ...page.faq,
-    {
-      q: "Hoe gebruik ik een kortingscode?",
-      a: "Tik op de code om hem te zien; hij wordt meteen gekopieerd en de webshop opent. Plak de code bij het afrekenen in het veld voor de kortingscode, actiecode of promotiecode en controleer of de korting is verrekend voordat je betaalt.",
-    },
-  ];
+  const { faq } = page;
   const schema = [
     {
       "@type": "ItemList",
@@ -116,10 +114,17 @@ export default function CategoryPage() {
               <span>Kortingscodes {page.label.toLowerCase()}</span>
             </nav>
             <div className="section-label">
-              {count ? `${count} webshops met een kortingscode` : "Kortingscodes"}
+              {count ? `${count} webshops met een code of korting` : "Kortingscodes"}
             </div>
             <h1>{page.heading}</h1>
-            <p className="section-copy">{page.intro}</p>
+            <p className="section-copy">
+              {page.intro}{" "}
+              {overview.direct.length > 0 && (
+                <a href="#overzicht" className="underline">
+                  Of bekijk alles op een rij, met de uitslag van onze test.
+                </a>
+              )}
+            </p>
           </div>
         </section>
         <section className="catalog-body" aria-label={`Kortingscodes voor ${topic}`}>
@@ -159,23 +164,33 @@ export default function CategoryPage() {
         </section>
         <section className="section">
           <div className="site-container privacy-content">
-            <h2>Waar let je op bij kortingscodes voor {topic}?</h2>
-            <p>{page.tip}</p>
-            {list.length > 0 && (
+            {overview.direct.length > 0 && (
               <>
-                <h2>Alle kortingscodes voor {topic} op een rij</h2>
-                <ul className="category-brand-list">
-                  {[...list]
-                    .sort((a, b) => a.name.localeCompare(b.name, "nl"))
-                    .map((b) => (
-                      <li key={b.id}>
-                        <Link to={`/m/${slugify(b.name)}`}>{b.name} kortingscode</Link>
-                        {b.discount_text ? ` – ${b.discount_text}` : ""}
-                      </li>
-                    ))}
-                </ul>
+                <h2 id="overzicht">Kortingscodes voor {topic}, zonder nieuwsbrief</h2>
+                <p>
+                  {overview.text}{" "}
+                  <Link to="/over-kortio#testen">Zo testen we kortingscodes.</Link>
+                </p>
+                <TestTable
+                  head={["Merk", "Korting", "In onze winkelwagen"]}
+                  rows={overview.direct}
+                />
               </>
             )}
+            {overview.signup.length > 0 && (
+              <>
+                <h2>Korting via de nieuwsbrief of als student</h2>
+                <p>
+                  {overview.signup.length === 1
+                    ? "Bij deze webshop vonden we geen losse code die voor iedereen werkt."
+                    : `Bij deze ${overview.signup.length} webshops vonden we geen losse code die voor iedereen werkt.`}{" "}
+                  Je krijgt er wel korting op een andere manier.
+                </p>
+                <TestTable head={["Merk", "Korting", "Zo krijg je hem"]} rows={overview.signup} />
+              </>
+            )}
+            <h2>Waar let je op bij kortingscodes voor {topic}?</h2>
+            <p>{page.tip}</p>
             <h2>Veelgestelde vragen</h2>
             {faq.map((f) => (
               <div key={f.q}>
