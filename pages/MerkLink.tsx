@@ -276,13 +276,25 @@ export default function MerkLink() {
                       ? `Zo gebruik je de ${brand.name} kortingscode of actiecode`
                       : `Zo krijg je de korting van ${brand.name}`}
                   </h2>
-                  {kind !== "code" ? (
+                  {kind === "code" && evidence?.how ? (
+                    // Winkels waar het anders gaat dan met een veld bij het afrekenen, zoals een app.
+                    <ol className="merk-steps">
+                      <li>
+                        Tik hierboven op {isPlainCode(brand.code) ? "de code" : "het aanbod"}.{" "}
+                        {isPlainCode(brand.code) ? "Hij staat dan op je klembord en de" : "De"} site
+                        van {brand.name} opent in een nieuw tabblad.
+                      </li>
+                      <li>{evidence.how}</li>
+                      <li>Controleer of de korting is verrekend voordat je betaalt.</li>
+                    </ol>
+                  ) : kind !== "code" ? (
                     <ol className="merk-steps">
                       <li>Tik hierboven op de korting. De webshop opent in een nieuw tabblad.</li>
                       <li>
-                        {kind === "newsletter"
-                          ? "Schrijf je daar in voor de nieuwsbrief. Dat kan vaak onderaan de pagina of in een pop-up."
-                          : "Meld je met je studentenaccount aan bij UNiDAYS en haal je persoonlijke code op."}
+                        {evidence?.how ??
+                          (kind === "newsletter"
+                            ? "Schrijf je daar in voor de nieuwsbrief. Dat kan vaak onderaan de pagina of in een pop-up."
+                            : "Meld je met je studentenaccount aan bij UNiDAYS en haal je persoonlijke code op.")}
                       </li>
                       <li>
                         {kind === "newsletter"
@@ -303,7 +315,7 @@ export default function MerkLink() {
                     </li>
                   </ol>
                   )}
-                  {kind === "code" && (
+                  {kind === "code" && !evidence?.how && (
                   <p className="mt-3 text-sm">
                     Webshops geven dat veld verschillende namen, zoals kortingscode, actiecode,
                     promotiecode, kortingsbon of voucher; het is steeds hetzelfde veld. Meer uitleg:{" "}
