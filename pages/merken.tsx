@@ -68,7 +68,8 @@ export default function MerkenPage() {
     year: "numeric",
     timeZone: "Europe/Amsterdam",
   }).format(new Date());
-  const count = brands.length;
+  // Is de lijst nog niet compleet (bezig met laden of storing), dan noemen we geen aantal.
+  const count = loading || error ? 0 : brands.length;
   return (
     <>
       <SEO

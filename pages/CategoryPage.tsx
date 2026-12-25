@@ -54,14 +54,16 @@ export default function CategoryPage() {
     )
     .slice(0, 3)
     .map((b) => b.name);
+  // Is de lijst nog niet compleet (bezig met laden of storing), dan noemen we geen aantal.
+  const known = loading || error ? 0 : count;
   const titles = [
-    ...(count ? [`${page.titleTerm} ${year()}: ${count} webshops | Kortio`] : []),
+    ...(known ? [`${page.titleTerm} ${year()}: ${known} webshops | Kortio`] : []),
     `${page.titleTerm} ${year()} | Kortio`,
   ];
   const title = titles.find((t) => t.length <= 62) ?? titles[titles.length - 1];
   // Max. 160 tekens: zo nodig minder voorbeeldmerken, daarna zonder slotzin.
   const lead = (n: number) =>
-    `${count ? `${count} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
+    `${known ? `${known} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
   const proof = overview.seen ? ` Bij ${overview.seen} zie je wat de code in onze winkelwagen opleverde.` : "";
   const descriptions = [3, 2, 1, 0].flatMap((n) => [
     `${lead(n)}${proof} Gratis, zonder account.`,
