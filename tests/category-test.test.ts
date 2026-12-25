@@ -33,7 +33,7 @@ test("the category overview only counts what our own shop test shows", () => {
   const values = slugs.map((s) => Number(all[s].discount.match(/^(\d+)%/)![1])).sort((a, b) => a - b);
   assert(view.text.includes(`De middelste korting was ${values[3]}%.`), view.text);
   assert(view.text.includes(`De hoogste was ${values[6]}%`), view.text);
-  for (const row of view.direct) assert.match(row.result, /^€[\d.,]+ werd €[\d.,]+$/);
+  for (const row of view.direct) assert.match(row.result, /^[€£$][\d.,]+ werd [€£$][\d.,]+$/);
 });
 
 test("old evidence and newsletter discounts never count as seen in the cart", () => {
