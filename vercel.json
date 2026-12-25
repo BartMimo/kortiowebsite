@@ -175,6 +175,21 @@
       "permanent": true
     },
     {
+      "source": "/m/holland-barrett",
+      "destination": "/m/holland-barret",
+      "permanent": true
+    },
+    {
+      "source": "/m/yoursurprise",
+      "destination": "/m/your-suprise",
+      "permanent": true
+    },
+    {
+      "source": "/m/your-surprise",
+      "destination": "/m/your-suprise",
+      "permanent": true
+    },
+    {
       "source": "/kortingscodes",
       "destination": "/",
       "permanent": true

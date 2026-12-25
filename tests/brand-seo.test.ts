@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import {
   brandDescription,
   brandTitle,
-  mentionsFreeShipping,
+  isPlainCode,
   offerKind,
   offerText,
   relatedBrands,
+  shortOffers,
   titlePeriod,
 } from "../lib/brand-seo.ts";
 import { brandContent } from "../lib/brand-content.ts";
@@ -60,11 +61,27 @@ test("offer text keeps capitals that matter and lowercases the rest", () => {
   assert.equal(offerText(null), "");
 });
 
-test("free-shipping question only when the text is about free shipping", () => {
-  assert(mentionsFreeShipping("Verzenden kost €4,95; vanaf €60 is het gratis."));
-  assert(mentionsFreeShipping("Vanaf €150 is verzenden gratis."));
-  assert(!mentionsFreeShipping("Je kunt je bestelling gratis laten leveren in een Ulla Popken-winkel."));
-  assert(!mentionsFreeShipping("Verzenden kost €2,95."));
+test("a sentence or an offer is not a code to paste", () => {
+  assert(isPlainCode("WELKOM10"));
+  for (const code of [null, "", "Schrijf je in bij de nieuwsbrief", "VIA UNIDAYS", "Klik op Website voor de link"])
+    assert(!isPlainCode(code), String(code));
+});
+
+test("the short offer in a title keeps who or what the discount is for", () => {
+  const cases: [string, string, string[]][] = [
+    ["10% Korting", "X", ["10% korting"]],
+    ["10% Korting op je bestelling", "X", ["10% korting"]],
+    ["10% Korting op je eerste bestelling", "X", ["10% op 1e bestelling"]],
+    ["10% Korting voor nieuwe klanten", "X", ["10% voor nieuwe klanten"]],
+    ["15% Korting op je bestelling", "Schrijf je in bij de nieuwsbrief", ["15% via nieuwsbrief"]],
+    ["15% Studentenkorting", "VIA UNIDAYS", ["15% voor studenten"]],
+    ["20% Korting, niet op alle producten", "X", ["20%, niet op alles"]],
+    ["10% Korting op accessoires", "X", ["10% op accessoires"]],
+    ["10% Korting (alleen in de app)", "X", ["10%, alleen in de app"]],
+    ["15% Extra korting op geselecteerde ASICS", "X", ["15% extra op geselecteerde ASICS"]],
+    ["Gratis eerste proefdruk", "X", []],
+  ];
+  for (const [discount, code, expected] of cases) assert.deepEqual(shortOffers(discount, code), expected, discount);
 });
 
 test("month only in the title when the code was tested in the last 45 days (besluit Bart)", () => {
@@ -87,39 +104,63 @@ test("brand titles lead with the search term, stay short and keep conditions", (
   assert(happy.length <= 62, happy);
   assert.match(happy, /^Happy Size kortingscode 2026: 20% korting \(PLUS-members\)/);
   assert.match(brandTitle(brand({ name: "16/08", discount_text: "10% Korting" }), now), /^16\/08 \(1608\) kortingscode 2026/);
+  // Een korting via de nieuwsbrief is geen losse code; dat staat er dus bij.
+  assert.equal(
+    brandTitle(brand({ name: "Loavies", discount_text: "15% Korting", code: "Schrijf je in bij de nieuwsbrief" }), now),
+    "Loavies kortingscode 2026: 15% via nieuwsbrief | Kortio",
+  );
+  // Gaf de code bij de laatste test geen korting, dan belooft de titel die niet.
+  const none = { code: "X", discount: "€10 Korting", tested: "2026-11-25", result: "none" } as const;
+  assert.equal(
+    brandTitle(brand({ last_verified_at: "2026-11-25" }), now, none),
+    "Bamigo kortingscode november 2026 | Kortio",
+  );
   for (const name of ["Smartphonehoesjes.nl", "Hippe Geboortekaartjes", "All4running"])
     assert(
       brandTitle(brand({ name, discount_text: "15% Extra korting op geselecteerde ASICS" }), now)
-        .length <= 62,
+        .length <= 65,
     );
 });
 
-test("descriptions mention a recent test, a brand fact and fit in 160 characters", () => {
-  const d = brandDescription(
-    brand({ name: "AYBL", discount_text: "10% Korting", last_verified_at: "2026-11-20" }),
-    brandContent["aybl"],
-    now,
-  );
+test("descriptions show the test result, a brand fact and fit in 160 characters", () => {
+  const aybl = brand({ name: "AYBL", discount_text: "10% Korting", last_verified_at: "2026-11-20" });
+  const evidence = { code: "X", discount: "10% Korting", tested: "2026-11-20", result: "discount", before: 40, after: 36 } as const;
+  const d = brandDescription(aybl, brandContent["aybl"], now, evidence);
   assert(d.length <= 160, d);
-  assert.match(d, /^AYBL kortingscode voor 10% korting, door ons getest\./);
+  assert.match(d, /^AYBL kortingscode voor 10% korting, door ons getest: €40,00 werd €36,00\./);
   assert.doesNotMatch(d, /20\d\d/);
+  assert.match(brandDescription(aybl, undefined, now), /^AYBL kortingscode voor 10% korting, door ons getest\. /);
+  // Was de korting maar op een deel van de winkelwagen, dan geen los bedrag in Google.
+  assert.doesNotMatch(brandDescription(aybl, undefined, now, { ...evidence, mixed: true }), /werd/);
+  // Geen korting gezien of niet te testen: dat staat er eerlijk bij.
+  assert.doesNotMatch(brandDescription(aybl, undefined, now, { ...evidence, result: "none" }), /door ons getest/);
+  assert.doesNotMatch(brandDescription(aybl, undefined, now, { ...evidence, result: "untested" }), /door ons getest/);
   for (const [slug, content] of Object.entries(brandContent)) {
     const text = brandDescription(brand({ name: slug }), content, now);
     assert(text.length <= 160, `${slug}: ${text.length}`);
   }
 });
 
-test("related brands: same category, not itself, featured first, at most 8", () => {
-  const list = Array.from({ length: 12 }, (_, i) =>
-    brand({ id: String(i + 2), name: `Merk ${String.fromCharCode(65 + i)}`, is_featured: i === 11 }),
+test("related brands: same category, new brands first, and every brand gets links", () => {
+  const names = "Aap Beer Cavia Das Egel Fazant Geit Haas Inktvis Jakhals Kat Leeuw Mier Neushoorn Otter Panda".split(" ");
+  const list = names.map((name, i) =>
+    brand({ id: String(i), name, created_at: i === 5 ? "2026-11-20T10:00:00Z" : "2025-01-01T10:00:00Z" }),
   );
-  const other = brand({ id: "99", name: "Ander", primary_category_id: "sport" });
-  const self = brand();
-  const related = relatedBrands(self, [self, other, ...list]);
-  assert.equal(related.length, 8);
-  assert(!related.includes(self) && !related.includes(other));
-  assert.equal(related[0].name, "Merk L");
-  const loose = [brand({ id: "a", primary_category_id: null }), brand({ id: "b", primary_category_id: null })];
+  const other = brand({ id: "99", name: "Ander", category_name: "Sport" });
+  const all = [other, ...list];
+  const linked = new Set<string>();
+  for (const b of list) {
+    const related = relatedBrands(b, all, 8, now);
+    assert.equal(related.length, 8);
+    assert.equal(new Set(related.map((x) => x.id)).size, 8);
+    assert(!related.includes(b) && !related.includes(other));
+    if (b.name !== "Fazant") assert.equal(related[0].name, "Fazant", "net toegevoegd merk staat vooraan");
+    for (const x of related) linked.add(x.name);
+    // De gebouwde pagina kent alleen dit merk en zijn rijtje: daar moet hetzelfde uit komen.
+    assert.deepEqual(relatedBrands(b, [b, ...related], 8, now).map((x) => x.id), related.map((x) => x.id));
+  }
+  assert.equal(linked.size, names.length, "geen merk zonder links");
+  const loose = [brand({ id: "a", category_name: null }), brand({ id: "b", category_name: null })];
   assert.deepEqual(relatedBrands(loose[0], loose), []);
 });
 

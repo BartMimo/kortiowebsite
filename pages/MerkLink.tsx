@@ -5,26 +5,33 @@ import { brandAlternates } from "../lib/intl/locales";
 import marketLocales from "../lib/market-locales.json";
 import { SEO } from "../components/SEO";
 import { BrandCard } from "../components/BrandCard";
+import { TestReceipt } from "../components/TestReceipt";
 import { AppStoreButton, PlayStoreButton } from "../components/ui/AppStoreButton";
 import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { isCurrentBrand, safeWebURL, withClickRef } from "../lib/catalog";
 import { brandAlias, nameWithAlias } from "../lib/brand-aliases";
+import { brandAnswer } from "../lib/brand-answer";
 import { brandContent } from "../lib/brand-content";
 import {
   brandDescription,
   brandTitle,
   dateNL,
   expiredTitle,
-  mentionsFreeShipping,
+  isPlainCode,
   offerKind,
   offerText,
   relatedBrands,
 } from "../lib/brand-seo";
 import { categoryPageFor } from "../lib/categories";
+import { amounts, conditions } from "../lib/evidence";
+import { testEvidence } from "../lib/test-evidence";
 
 // Merkpagina op kortio.app/m/<merk>. Hier komt 98% van het Google-verkeer binnen
 // (zoekopdracht "<merk> kortingscode"), en ook de deellinks uit de app.
+// Zodra het merk bekend is, tonen we de pagina. Een storing bij het verversen mag de inhoud nooit weghalen.
+
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
 export default function MerkLink() {
   const { slug = "" } = useParams();
@@ -43,9 +50,22 @@ export default function MerkLink() {
   const content = brand ? brandContent[key] : undefined;
   const offer = brand ? offerText(brand.discount_text, [brand.name, alias]) : "";
   const kind = offerKind(brand?.code);
+  const evidence = brand ? testEvidence(brand) : null;
+  const answer = brand && !expired ? brandAnswer(brand, offer, evidence) : null;
+  const receipt = amounts(evidence);
   const related = brand ? relatedBrands(brand, brands) : [];
-  const verified = brand?.last_verified_at ? dateNL(brand.last_verified_at) : null;
   const until = brand?.is_temporary && brand.valid_until ? dateNL(brand.valid_until) : null;
+  const terms = answer
+    ? [
+        ...(answer.checked
+          ? [{ label: kind === "code" ? "Getest" : "Gecontroleerd", text: `Op ${answer.checked}.` }]
+          : []),
+        ...conditions(brand!, evidence, until),
+        ...(evidence?.result === "discount" && !until && !evidence.valid
+          ? [{ label: "Geldig", text: "We kennen geen einddatum." }]
+          : []),
+      ]
+    : [];
   const category = categoryPageFor(brand?.category_name);
   const sources = content
     ? [...new Set([content.shipping, content.returns, ...(content.savings ?? [])]
@@ -66,61 +86,26 @@ export default function MerkLink() {
       ? "Gratis verzending"
       : null,
     returnDays ? `Retour binnen ${returnDays} dagen` : null,
-    brand?.last_verified_at ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(brand.last_verified_at, false)}` : null,
+    // Gaf de laatste test geen korting, dan staat er geen vinkje "Getest" op de bon.
+    brand?.last_verified_at && evidence?.result !== "none" && evidence?.result !== "untested"
+      ? `${kind === "code" ? "Getest" : "Gecontroleerd"} op ${dateNL(brand.last_verified_at, false)}`
+      : null,
   ].filter((fact): fact is string => !!fact);
 
-  const faq = brand
-    ? [
-        {
-          q: `Werkt de ${alias ?? brand.name} kortingscode nog?`,
-          a: kind !== "code"
-            ? `${brand.name} geeft nu ${kind === "newsletter" ? "korting als je je inschrijft voor de nieuwsbrief" : "studentenkorting via UNiDAYS"}${offer ? `: ${offer}` : ""}.${verified ? ` We hebben dit aanbod op ${verified} gecontroleerd.` : ""} Een losse kortingscode hebben we nu niet.`
-            : verified
-            ? `We hebben deze code op ${verified} voor het laatst getest bij ${brand.name}.${until ? ` Hij is geldig tot en met ${until}.` : ""} Werkt hij bij jou niet, controleer dan of je aan de voorwaarden voldoet, zoals een minimum bestelbedrag.`
-            : `Deze code staat actief in Kortio.${until ? ` Hij is geldig tot en met ${until}.` : ""} Werkt hij bij jou niet, controleer dan de voorwaarden in de webshop, zoals een minimum bestelbedrag of uitgesloten artikelen.`,
+  // Dezelfde vraag en hetzelfde antwoord als op de pagina.
+  const schema = answer
+    ? {
+        "@type": "FAQPage",
+        mainEntity: {
+          "@type": "Question",
+          name: answer.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: [answer.text, ...terms.map((t) => `${t.label}: ${t.text}`)].join(" "),
+          },
         },
-        {
-          q: `Hoe gebruik ik de ${brand.name} actiecode?`,
-          a: kind === "newsletter"
-            ? `Schrijf je op de site van ${brand.name} in voor de nieuwsbrief. Je krijgt de korting per mail en gebruikt die bij het afrekenen. Kijk ook in je map met ongewenste mail.`
-            : kind === "student"
-            ? `Meld je met je studentenaccount aan bij UNiDAYS en haal daar je persoonlijke code voor ${brand.name} op. Vul die in bij het afrekenen.`
-            : `Tik op de code om hem te tonen; hij wordt dan meteen gekopieerd en de webshop van ${brand.name} opent in een nieuw tabblad. Leg daar je producten in je winkelwagen en plak de code bij het afrekenen in het veld voor de kortingscode, actiecode of promocode.`,
-        },
-        {
-          q: `Hoeveel korting geeft de ${brand.name} code?`,
-          a: offer
-            ? `${kind === "newsletter" ? "Met je inschrijving voor de nieuwsbrief" : kind === "student" ? "Als student" : "Met deze code"} krijg je ${offer} bij ${brand.name}. De precieze voorwaarden zie je in de winkelwagen van de webshop.`
-            : `De korting en voorwaarden zie je in de winkelwagen van ${brand.name} nadat je de code hebt ingevuld.`,
-        },
-        ...(content?.shipping && mentionsFreeShipping(content.shipping.text)
-          ? [{ q: `Heeft ${brand.name} gratis verzending?`, a: content.shipping.text }]
-          : []),
-        ...(content?.returns && /\d+ dagen/.test(content.returns.text)
-          ? [{ q: `Hoe lang kun je retourneren bij ${brand.name}?`, a: content.returns.text }]
-          : []),
-        ...(content?.savings?.length
-          ? [
-              {
-                q: `Kun je nog meer besparen bij ${brand.name}?`,
-                a: content.savings.map((s) => s.text).join(" "),
-              },
-            ]
-          : []),
-      ]
-    : [];
-
-  const faqSchema =
-    brand && !expired
-      ? {
-          "@type": "FAQPage",
-          mainEntity: faq.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }
-      : undefined;
+      }
+    : undefined;
 
   const facts =
     !!content && !!(content.about || content.shipping || content.returns || content.savings?.length);
@@ -129,13 +114,17 @@ export default function MerkLink() {
     <>
       <SEO
         title={
-          brand ? (expired ? expiredTitle(brand) : brandTitle(brand)) : "Kortingscode | Kortio"
+          brand
+            ? expired
+              ? expiredTitle(brand)
+              : brandTitle(brand, undefined, evidence)
+            : "Kortingscode | Kortio"
         }
         description={
           brand && expired
             ? `Er is nu geen geldige ${searchName} kortingscode; zodra we een nieuwe vinden, staat hij hier. Bekijk intussen andere kortingscodes${category ? ` voor ${category.label.toLowerCase()}` : ""}.`
             : brand
-              ? brandDescription(brand, content)
+              ? brandDescription(brand, content, undefined, evidence)
               : "Kortingscodes van je favoriete merken op één plek."
         }
         // Zonder (geladen) merk geen canonical en noindex: de terugvalpagina voor nieuwe merken en
@@ -144,7 +133,7 @@ export default function MerkLink() {
         canonical={brand ? `/m/${key}` : undefined}
         noindex={!brand}
         brandSuffix={false}
-        schema={faqSchema}
+        schema={schema}
         breadcrumbs={
           brand
             ? [
@@ -164,8 +153,8 @@ export default function MerkLink() {
       <Navbar alternates={alternates} />
       <div className="merk-bg">
       <main id="main-content" tabIndex={-1} className="merk-main">
-        {loading && <p role="status">Een momentje…</p>}
-        {!loading && error && (
+        {!brand && loading && <p role="status">Een momentje…</p>}
+        {!brand && !loading && error && (
           <p>
             Laden lukt niet.{" "}
             <button type="button" onClick={retry} className="underline">
@@ -173,7 +162,7 @@ export default function MerkLink() {
             </button>
           </p>
         )}
-        {!loading && !error && brand && (
+        {brand && (
           <>
             <nav className="mb-3 text-sm" aria-label="Kruimelpad">
               <Link to="/" className="underline">
@@ -223,9 +212,8 @@ export default function MerkLink() {
             ) : (
               <>
                 <p className="mb-4 text-sm" style={{ color: "var(--muted)" }}>
-                  {offer ? `${brand.discount_text} bij ${brand.name}` : `Actuele code voor ${brand.name}`}
-                  {verified ? ` · ${kind === "code" ? "getest" : "gecontroleerd"} op ${verified}` : ""}
-                  {until ? ` · geldig t/m ${until}` : ""}
+                  {answer!.lead}
+                  {until ? ` Geldig tot en met ${until}.` : ""}
                 </p>
                 {/* De bon staat direct onder de kop: de bezoeker komt voor de code, niet voor de tekst. */}
                 <BrandCard
@@ -239,15 +227,48 @@ export default function MerkLink() {
                   Kortio ontvangt mogelijk een vergoeding als je via onze link bestelt. Dat kost
                   jou niets extra.
                 </p>
-                {/* Mensen zoeken ook op "<merk> code", "korting" en "actiecode" (Search Console nov 2026). */}
-                <p className="mt-6">
-                  Op zoek naar korting bij {brand.name}? {kind === "newsletter"
-                    ? "Met een inschrijving voor de nieuwsbrief"
-                    : kind === "student"
-                      ? "Als student"
-                      : `Met deze ${brand.name} code (ook wel actiecode of promocode genoemd)`}{" "}
-                  {offer ? `krijg je ${offer}.` : "bespaar je bij het afrekenen."}
-                </p>
+
+                <section className="mt-10">
+                  <h2 className="mb-3 text-xl font-semibold">{answer!.question}</h2>
+                  <p className="mb-4">{answer!.text}</p>
+                  <TestReceipt
+                    amounts={
+                      receipt
+                        ? [
+                            ["Zonder code", receipt.before],
+                            ["Met de code", receipt.after],
+                            ["Je bespaart", receipt.saved],
+                          ]
+                        : []
+                    }
+                    terms={terms}
+                    refused={answer!.refused}
+                  />
+                  <p className="mt-3 text-sm">
+                    {isPlainCode(brand.code) && (
+                      <>
+                        Krijg je geen korting? Tik bij de code op “Nee”. Na drie meldingen testen we
+                        hem opnieuw.{" "}
+                      </>
+                    )}
+                    <Link to="/over-kortio#testen" className="underline">
+                      Zo testen we kortingscodes
+                    </Link>
+                    {evidence?.source && (
+                      <>
+                        {" · "}
+                        <a
+                          href={evidence.source}
+                          target="_blank"
+                          rel="nofollow noopener noreferrer"
+                          className="underline"
+                        >
+                          Voorwaarden op {host(evidence.source)}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </section>
 
                 <section className="mt-10">
                   <h2 className="mb-3 text-xl font-semibold">
@@ -337,7 +358,7 @@ export default function MerkLink() {
                 )}
                 {sources.length > 0 && (
                   <p className="mt-4 text-xs" style={{ color: "var(--muted)" }}>
-                    Bron: de website van {brand.name} (
+                    {sources.length > 1 ? "Bronnen" : "Bron"}:{" "}
                     {sources.map((src, i) => (
                       <span key={src}>
                         {i > 0 && ", "}
@@ -347,27 +368,16 @@ export default function MerkLink() {
                           rel="nofollow noopener noreferrer"
                           className="underline"
                         >
-                          {i + 1}
+                          {host(src)}
+                          {sources.filter((other) => host(other) === host(src)).length > 1 &&
+                            ` (${sources.filter((other) => host(other) === host(src)).indexOf(src) + 1})`}
                         </a>
                       </span>
                     ))}
-                    ), bekeken op {dateNL(content.checked)}. Voorwaarden kunnen veranderen;
-                    controleer ze in de webshop.
+                    . Bekeken op {dateNL(content.checked)}; voorwaarden kunnen veranderen.
                   </p>
                 )}
               </>
-            )}
-
-            {!expired && (
-              <section className="mt-10">
-                <h2 className="mb-3 text-xl font-semibold">Veelgestelde vragen over {brand.name}</h2>
-                {faq.map((f) => (
-                  <div key={f.q} className="merk-panel mb-3">
-                    <h3 className="font-semibold">{f.q}</h3>
-                    <p className="mt-1">{f.a}</p>
-                  </div>
-                ))}
-              </section>
             )}
             </div>
 
@@ -376,7 +386,7 @@ export default function MerkLink() {
               <section className="merk-panel">
                 <h2 className="mb-1 text-lg font-semibold">
                   Meer kortingscodes
-                  {brand.category_name ? ` voor ${brand.category_name.toLowerCase()}` : ""}
+                  {category ? ` voor ${category.label.toLowerCase()}` : ""}
                 </h2>
                 <ul className="merk-related">
                   {related.map((b) => (

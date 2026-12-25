@@ -3,36 +3,13 @@
 import type { Brand } from "./catalog.ts";
 import type { BrandContent } from "./brand-content.ts";
 import { brandAlias, nameWithAlias } from "./brand-aliases.ts";
+import { amsterdamDate, dateNL, daysSince, testedWithin } from "./dates.ts";
 import { slugify } from "./slug.ts";
+import { plainAmounts } from "./evidence.ts";
+import type { TestEvidence } from "./evidence.ts";
 
 const TZ = "Europe/Amsterdam";
-const DAY = 86400000;
-
-export function amsterdamDate(now = new Date()): string {
-  return now.toLocaleDateString("sv-SE", { timeZone: TZ });
-}
-
-const noon = (iso: string) => new Date(iso.slice(0, 10) + "T12:00:00Z").getTime();
-
-// Getest in de laatste `days` dagen (en niet in de toekomst).
-export function testedWithin(
-  iso: string | null | undefined,
-  days: number,
-  now = new Date(),
-): boolean {
-  if (!iso) return false;
-  const age = now.getTime() - noon(iso);
-  return age <= days * DAY && age >= -DAY;
-}
-
-export function dateNL(iso: string, withYear = true): string {
-  return new Intl.DateTimeFormat("nl-NL", {
-    day: "numeric",
-    month: "long",
-    ...(withYear ? { year: "numeric" } : {}),
-    timeZone: TZ,
-  }).format(new Date(noon(iso)));
-}
+export { amsterdamDate, dateNL, testedWithin };
 
 // Besluit Bart 27-11-2026: de maand ("november 2026") alleen in de titel als de code in de laatste
 // 45 dagen getest is, anders alleen het jaar. Zo klopt de datum altijd met een echte test.
@@ -52,7 +29,7 @@ export function titlePeriod(
 // "20% Korting (PLUS-members)" -> "20% korting (PLUS-members)". Alleen gewone woorden gaan naar kleine
 // letters; eigennamen ("Apple-accessoires", "L'Oréal Paris", "UNiDAYS") en de merknaam blijven staan.
 const COMMON_WORDS = new Set(
-  "korting extra alleen studentenkorting studenten gratis op tot vanaf je jouw eerste bestelling alles sale verzending voor bij de het een en met in nieuwe klanten welkomstkorting code app".split(
+  "korting extra alleen studentenkorting studenten gratis op tot vanaf je jouw eerste bestelling alles sale verzending voor bij de het een en met in nieuwe klanten welkomstkorting shoptegoed code app".split(
     " ",
   ),
 );
@@ -73,11 +50,6 @@ export function offerText(
     );
 }
 
-// Gaat de verzendtekst over gratis verzenden (en niet bijvoorbeeld over gratis afhalen)?
-export function mentionsFreeShipping(text: string | undefined): boolean {
-  return !!text && /verzend[^.]*gratis|gratis[^.]*verzend/i.test(text);
-}
-
 // Niet elk aanbod is een code om te plakken: soms krijg je de korting na inschrijving op de
 // nieuwsbrief ("Schrijf je in bij de nieuwsbrief") of als student ("VIA UNIDAYS").
 export type OfferKind = "code" | "newsletter" | "student";
@@ -86,23 +58,66 @@ export function offerKind(code: string | null | undefined): OfferKind {
   if (/^via\s+unidays$/i.test((code ?? "").trim())) return "student";
   return "code";
 }
+// Een echte code om te plakken. Bij Google AI staat er bijvoorbeeld een zin ("Klik op Website voor de link").
+export const isPlainCode = (code: string | null | undefined): code is string =>
+  !!code && offerKind(code) === "code" && !/\s/.test(code.trim());
 
-// Google kapt titels af rond 60 tekens: valt een optie te lang uit, dan de volgende.
-export function brandTitle(brand: Brand, now = new Date(), max = 62): string {
+// Korte versies van de korting voor de titel, als de volledige tekst niet past. Voor wie of waarvoor de
+// korting geldt blijft staan: "10% korting" mag alleen als er geen beperking is.
+export function shortOffers(discount: string | null | undefined, code: string | null | undefined): string[] {
+  const text = offerText(discount).replaceAll("€ ", "€"); // eigennamen (ASICS) houden hun hoofdletters
+  const amount = text.match(/^(?:tot )?(?:\d+(?:[.,]\d+)?%|€\d+(?:[.,]\d+)?)/i)?.[0];
+  if (!amount) return [];
+  const kind = offerKind(code);
+  if (kind === "newsletter") return [`${amount} via nieuwsbrief`];
+  if (kind === "student") return [`${amount} voor studenten`];
+  const rest = text.slice(amount.length).trim();
+  if (/^korting( op (je bestelling|alles|deelnemende producten)| met kortio-code)?$/i.test(rest) &&
+    (!/deelnemende/i.test(rest) || amount.startsWith("tot "))
+  )
+    return [`${amount} korting`];
+  if (/^korting op (je|jouw) eerste bestelling$/i.test(rest)) return [`${amount} op 1e bestelling`];
+  if (/^korting op je 2e pizza/i.test(rest)) return [`${amount} op je 2e pizza`];
+  if (/nieuwe klanten/i.test(rest)) return [`${amount} voor nieuwe klanten`];
+  if (/niet op sale/i.test(rest)) return [`${amount}, niet op sale`];
+  if (/niet op alle producten/i.test(rest)) return [`${amount}, niet op alles`];
+  // "10% korting op accessoires" -> "10% op accessoires", "10% korting (alleen in de app)" -> "10%, alleen in de app"
+  const plain = rest.replace(/ ?\bkorting\b/, "").trim();
+  const extra = plain.match(/^\((.*)\)$/)?.[1];
+  return [extra ? `${amount}, ${extra}` : `${amount}${plain.startsWith(",") ? "" : " "}${plain}`.trim()];
+}
+
+// Google kapt titels af rond 60 tekens: valt een optie te lang uit, dan de volgende. De korting gaat voor
+// de naam Kortio, want die zet Google zelf al boven het resultaat.
+export function brandTitle(
+  brand: Brand,
+  now = new Date(),
+  evidence: TestEvidence | null = null,
+  max = 62,
+): string {
   const slug = slugify(brand.name);
   const alias = brandAlias(slug);
-  const offer = offerText(brand.discount_text, [brand.name, alias]);
   const period = titlePeriod(brand, now);
   const head = (name: string) => `${name} kortingscode ${period}`;
-  const tail = offer ? `: ${offer}` : "";
-  const options = [
-    `${head(nameWithAlias(brand.name, slug))}${tail} | Kortio`,
-    `${head(brand.name)}${tail} | Kortio`,
-    ...(alias ? [`${head(alias)}${tail} | Kortio`] : []),
-    `${head(brand.name)}${tail}`,
-    `${head(brand.name)} | Kortio`,
+  const names = [...new Set([nameWithAlias(brand.name, slug), brand.name, ...(alias ? [alias] : [])])];
+  // Gaf de code bij de laatste test geen korting, dan beloven we die ook niet in de titel. Bij een
+  // nieuwsbrief- of studentenkorting staat er altijd bij dat het geen losse code is.
+  const none = evidence?.result === "none";
+  const full = !none && offerKind(brand.code) === "code" ? offerText(brand.discount_text, [brand.name, alias]) : "";
+  const short = none ? [] : shortOffers(brand.discount_text, brand.code);
+  const withOffer = (offer: string) => [
+    ...names.map((name) => `${head(name)}: ${offer} | Kortio`),
+    ...names.map((name) => `${head(name)}: ${offer}`),
   ];
-  return options.find((t) => t.length <= max) ?? options[options.length - 1];
+  return (
+    [...(full ? withOffer(full) : []), ...short.flatMap(withOffer)].find((t) => t.length <= max) ??
+    // Net te lang: liever een korting die Google misschien afkapt dan helemaal geen korting.
+    short.map((offer) => `${head(brand.name)}: ${offer}`).find((t) => t.length <= max + 3) ??
+    // Past de korting alleen zonder de maand, dan gaat de korting voor.
+    short.map((offer) => `${brand.name} kortingscode ${period.slice(-4)}: ${offer}`).find((t) => t.length <= max) ??
+    [...names.map((name) => `${head(name)} | Kortio`), head(brand.name)].find((t) => t.length <= max) ??
+    head(brand.name)
+  );
 }
 
 export function expiredTitle(brand: Brand, now = new Date()): string {
@@ -118,34 +133,48 @@ export function expiredTitle(brand: Brand, now = new Date()): string {
 
 const firstSentence = (text?: string) => text?.match(/^[^.]*\./)?.[0];
 
-// Meta-beschrijving: aanbod, "door ons getest" (als dat recent is) en één feit van het merk zelf, zoals
-// gratis verzending. Bewust zonder testdatum (Bart, 25-12-2026): Google toont soms wekenlang een oude
-// kopie en dan lijkt de code verouderd. De datum staat wel op de pagina zelf. Maximaal 160 tekens; wat niet past valt weg.
+// Meta-beschrijving: aanbod, de uitslag van onze test en één feit van het merk zelf, zoals gratis verzending.
+// Bewust zonder testdatum (Bart, 25-12-2026): Google toont soms wekenlang een oude kopie en dan lijkt de code
+// verouderd. De datum staat wel op de pagina zelf. Maximaal 160 tekens; wat niet past valt weg.
 export function brandDescription(
   brand: Brand,
   content?: BrandContent,
   now = new Date(),
+  evidence: TestEvidence | null = null,
 ): string {
   const name = nameWithAlias(brand.name, slugify(brand.name));
   const offer = offerText(brand.discount_text, [brand.name, brandAlias(slugify(brand.name))]);
   const kind = offerKind(brand.code);
-  const tested =
-    brand.last_verified_at && testedWithin(brand.last_verified_at, 90, now)
-      ? `, door ons ${kind === "code" ? "getest" : "gecontroleerd"}`
-      : "";
+  const recent = testedWithin(brand.last_verified_at, 90, now);
+  const cart = plainAmounts(evidence);
+  const refused = evidence?.refused?.length ?? 0;
   const shipping = firstSentence(content?.shipping?.text);
   const fact = shipping && shipping.length <= 70 ? shipping : undefined;
-  const parts = [
-    `${name} kortingscode${offer ? ` voor ${offer}` : ""}${tested}.`,
-    fact,
+  const lead = `${name} kortingscode${offer ? ` voor ${offer}` : ""}`;
+  const other = offer ? `${name} kortingscode: ${offer}` : `${name} kortingscode`;
+  const parts =
     kind === "newsletter"
-      ? "Schrijf je in voor de nieuwsbrief en krijg je korting per mail."
+      ? [
+          `${other}, via de nieuwsbrief.`,
+          refused > 2 ? `We probeerden ook ${refused} andere codes: die gaven geen korting.` : undefined,
+          "Schrijf je in en je krijgt de korting per mail.",
+          fact,
+        ]
       : kind === "student"
-        ? "Voor studenten, via UNiDAYS."
-        : "Tik op de code: hij wordt gekopieerd en de webshop opent.",
-    // Na "…is het gratis." geen tweede "Gratis".
-    fact && /gratis/i.test(fact) ? "Zonder account." : "Gratis, zonder account.",
-  ];
+        ? [`${other}${/unidays/i.test(offer) ? "" : ", via UNiDAYS"}.`, "Een losse code voor iedereen vonden we niet.", fact]
+        : [
+            evidence?.result === "none"
+              ? `${lead}. Bij onze laatste test gaf hij geen korting; je leest hier hoe dat zit.`
+              : evidence?.result === "untested"
+                ? `${lead}. We konden hem niet zelf testen; je leest hier waarom.`
+              : evidence?.result === "same"
+                ? `${lead}. Een deel van die korting krijg je ook zonder code; je leest hier hoe dat zit.`
+                : `${lead}${recent ? `, door ons getest${cart ? `: ${cart.before} werd ${cart.after}` : ""}` : ""}.`,
+            fact,
+            "Tik op de code: hij wordt gekopieerd en de webshop opent.",
+            // Na "…is het gratis." geen tweede "Gratis".
+            fact && /gratis/i.test(fact) ? "Zonder account." : "Gratis, zonder account.",
+          ];
   let out = "";
   for (const part of parts) {
     if (!part) continue;
@@ -155,16 +184,36 @@ export function brandDescription(
   return out;
 }
 
-// Merken uit dezelfde categorie, uitgelicht eerst. Pagina en build moeten exact hetzelfde
-// rijtje opleveren (de build stopt alleen deze merken in de HTML-snapshot).
-export function relatedBrands(brand: Brand, brands: Brand[], count = 8): Brand[] {
+// Het rijtje "Meer kortingscodes" op de merkpagina. De merken van een categorie staan in een vaste kring en elke
+// pagina linkt naar de volgende merken in die kring. Zo krijgt elk merk links van andere merkpagina's; tot
+// 25-12-2026 wezen alle pagina's naar dezelfde acht en kregen 160 van de 223 merken er geen een.
+// Merken die net in Kortio staan gaan voor (hoogstens vier), want die moet Google nog vinden.
+// Pagina en build moeten exact hetzelfde rijtje opleveren, ook als de pagina alleen deze merken kent.
+const RELATED_NEW_DAYS = 60;
+// Kleine categorieën zonder eigen pagina: aanvullen vanuit de categorie die er het dichtst bij ligt.
+const RELATED_GROUP: Record<string, string> = { Kinderen: "Wonen", Reizen: "Wonen" };
+// Met de hand gekozen: wie geboortekaartjes zoekt, zoekt ook cadeaus en babykleding.
+const RELATED_FIRST: Record<string, string[]> = {
+  "hippe-geboortekaartjes": ["liewood", "little-z", "kinderkleding-nl", "your-suprise", "it-s-a-present", "mijn-snoepgoed"],
+};
+const ringPosition = (slug: string) => [...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
+
+export function relatedBrands(brand: Brand, brands: Brand[], count = 8, now = new Date()): Brand[] {
+  const group = (b: Brand) => RELATED_GROUP[b.category_name ?? ""] ?? b.category_name;
+  const own = slugify(brand.name);
+  const start = ringPosition(own);
+  const distance = (b: Brand) => (ringPosition(slugify(b.name)) - start + 9973) % 9973;
+  const picked = (RELATED_FIRST[own] ?? [])
+    .map((slug) => brands.find((b) => slugify(b.name) === slug))
+    .filter((b): b is Brand => !!b);
   // Zonder categorie zijn merken niet aan elkaar verwant (anders telt null === null als match).
-  if (!brand.primary_category_id) return [];
-  return brands
-    .filter((b) => b.id !== brand.id && b.primary_category_id === brand.primary_category_id)
-    .sort(
-      (a, b) =>
-        Number(b.is_featured) - Number(a.is_featured) || a.name.localeCompare(b.name, "nl"),
-    )
-    .slice(0, count);
+  const others = group(brand)
+    ? brands
+        .filter((b) => b.id !== brand.id && group(b) === group(brand) && !picked.includes(b))
+        .sort((a, b) => distance(a) - distance(b) || a.name.localeCompare(b.name, "nl"))
+    : [];
+  const recent = others
+    .filter((b) => b.created_at && daysSince(b.created_at, now) <= RELATED_NEW_DAYS)
+    .slice(0, 4);
+  return [...picked, ...recent, ...others.filter((b) => !recent.includes(b))].slice(0, count);
 }

@@ -3300,7 +3300,53 @@ img {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-top: 16px;
+}
+/* Uitslag van de winkeltest als kassabon: bedragen, voorwaarden en codes die niet werkten. */
+.merk-test {
+  padding: 0;
+}
+.merk-test > * {
+  margin: 0;
+  padding: 16px 20px;
+}
+.merk-test > * + * {
+  border-top: 1px dashed #c9d3e2;
+}
+.merk-terms {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.merk-terms > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+}
+.merk-terms dt {
+  color: var(--muted);
+}
+.merk-refused {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.merk-refused ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.merk-refused code {
+  display: block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f1f4f9;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: line-through;
+  text-decoration-color: #c0392b;
 }
 .test-result dt {
   font-size: 13px;
