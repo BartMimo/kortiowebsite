@@ -45,24 +45,24 @@ export type IntlText = {
     titleHead: (name: string, period: string) => string;
     h1: (name: string) => string;
     link: (name: string) => string;
-    description: (name: string, offer: string, tested: boolean) => string; // zonder testdatum, zie brandDescription
+    description: (name: string, offer: string, t: TestInfo | null) => string; // zonder testdatum, zie brandDescription
     descriptionTail: string[];
-    sub: (offer: string, name: string) => string;
-    testedOn: (date: string) => string;
+    lead: (offer: string, name: string, t: TestInfo | null) => string;
     factTested: (date: string) => string;
     factCountry: (country: string) => string;
-    intro: (name: string, offer: string) => string;
     testTitle: (name: string) => string;
-    testCopy: (name: string, t: TestInfo) => string;
-    testAlso: (list: string) => string;
+    yes: [recent: string, older: string]; // begin van het antwoord: net getest, of al langer geleden
+    testCopy: (name: string, code: string, offer: string, t: TestInfo) => string; // zonder datum, zie brand-answer.ts
     testRows: [string, string, string];
+    testedRow: [label: string, text: (date: string) => string];
+    countryRow: [label: string, text: (list: string) => string];
+    refused: (n: number) => string;
+    testMore: [anchor: string, label: string]; // anchor = id van het kopje op de pagina about
     aboutTitle: (name: string) => string;
     howTitle: (name: string) => string;
     how: (name: string) => string[];
     howMore: string;
     howMoreLink: string;
-    faqTitle: (name: string) => string;
-    faq: (name: string, offer: string, t: TestInfo | null, also: string) => QA[];
     related: string;
     goneTitle: string;
     goneCopy: string;
@@ -120,28 +120,24 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `${n} discount code ${p}`,
       h1: (n) => `${n} discount code`,
       link: (n) => `${n} discount code`,
-      description: (n, o, t) => `${n} discount code${o ? `: ${o}` : ""}${t ? ", tested by us" : ""}.`,
+      description: (n, o, t) => `${n} discount code${o ? `: ${o}` : ""}${t ? `, tested by us (${t.before} became ${t.after})` : ""}.`,
       descriptionTail: ["Tap the code: we copy it and open the shop.", "Free, no account needed."],
-      sub: (o, n) => `${o} at ${n}`,
-      testedOn: (d) => `tested on ${d}`,
+      lead: (o, n, t) => `${o || "Discount"} at ${n}.${t ? ` Tested by us: a basket of ${t.before} went down to ${t.after}.` : ""}`,
       factTested: (d) => `Tested on ${d}`,
       factCountry: (c) => `Works in ${c}`,
-      intro: (n, o) => `Looking for a ${n} promo code or voucher? With this code you get ${o}.`,
-      testTitle: (n) => `Does the ${n} code work?`,
-      testCopy: (n, t) => `Yes, it did when we tried it. On ${t.date} we filled a ${n} basket for delivery to ${t.country} and entered the code. The total dropped from ${t.before} to ${t.after}, a saving of ${t.saved}.`,
-      testAlso: (l) => `The same code also gave a discount for ${l}.`,
+      testTitle: (n) => `Does the ${n} discount code work?`,
+      yes: ["Yes.", "It did in our latest test."],
+      testCopy: (n, c, o, t) => `The discount code ${c} gave ${o || "a discount"} at ${n} in our test: with ${t.country} set as the country, a basket of ${t.before} went down to ${t.after}.`,
       testRows: ["Without the code", "With the code", "You save"],
+      testedRow: ["Tested", (d) => `On ${d}, by Kortio.`],
+      countryRow: ["Works in", (l) => `${l}. We haven't confirmed other countries.`],
+      refused: (n) => (n === 1 ? "We also tried this code in the Dutch shop, but it gave no discount:" : "We also tried these codes in the Dutch shop, but they gave no discount:"),
+      testMore: ["testing", "How we test discount codes"],
       aboutTitle: (n) => `About ${n}`,
       howTitle: (n) => `How to use your ${n} promo code`,
       how: (n) => [`Tap the code above. We copy it and open the ${n} shop in a new tab.`, "Add what you want to your basket.", "Paste the code in the discount box at the checkout and check that the total goes down before you pay."],
       howMore: "Is the code not accepted?",
       howMoreLink: "See what you can do",
-      faqTitle: (n) => `Questions about ${n} discount codes`,
-      faq: (n, o, t, also) => [
-        { q: `How much do I save at ${n}?`, a: `The code gives you ${o}.${t ? ` In our test basket that was ${t.saved} on ${t.before}.` : ""} Some products or sale items may be excluded; the shop shows the discount in your basket.` },
-        ...(t ? [{ q: `In which countries does the ${n} code work?`, a: `We tested it for ${t.country}${also ? `, and it also worked for ${also}` : ""}. We haven't confirmed other countries.` }] : []),
-        { q: `Why is my ${n} code not working?`, a: "Check that you pasted the whole code without spaces, that you meet any minimum spend and that no other offer is active in your basket. Welcome codes often work only on a first order." },
-      ],
       related: "More discount codes",
       goneTitle: "We have no active code for this brand",
       goneCopy: "The code has expired or no longer passes our test.",
@@ -215,7 +211,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       intro: "Kortio is a website and app from the Netherlands with discount codes for online shops. It is free and you don't need an account.",
       sections: [
         { id: "sources", h: "Where the codes come from", p: ["We collect codes from brands themselves, through affiliate programmes and from public sources such as newsletters, social media and the shops' own websites."] },
-        { id: "testing", h: "How we test codes", p: ["For the English pages we put a product in the basket, choose the delivery country and compare the total with and without the code. We also try a made-up code, which has to be refused, so we know the test means something. We never place the order.", "The brand page shows the test date, the country and the amounts. If a page shows no test, we haven't checked the current code for your country yet."] },
+        { id: "testing", h: "How we test codes", p: ["For the English pages we put a product in the basket, set the shop to the country and compare the total with and without the code. We also try a made-up code, which has to be refused, so we know the test means something. We never place the order, so check the delivery options in the shop yourself.", "The brand page shows the test date, the country and the amounts. If a page shows no test, we haven't checked the current code for your country yet."] },
         { id: "money", h: "How Kortio makes money", p: ["Some links to shops are affiliate links. If you order through one, we may receive a commission from the shop. You pay the same price."] },
         { id: "who", h: "Who is behind Kortio", p: ["Kortio is a product of Bartio, the sole proprietorship of Bart van Gemert in the Netherlands, registered with the Dutch Chamber of Commerce (KvK) under number 42025522. Questions, or a code that doesn't work? Email info@kortio.app."] },
       ],
@@ -264,7 +260,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       faqTitle: "Häufige Fragen",
       faq: [
         { q: "Ist Kortio kostenlos?", a: "Ja. Du zahlst nichts und brauchst kein Konto. Bei einigen Shops erhalten wir eine Provision, wenn du über unseren Link bestellst. Dein Preis bleibt gleich." },
-        { q: "Funktionieren die Codes in Deutschland?", a: "Die Codes auf dieser Seite haben in einem Warenkorb mit Lieferung nach Deutschland Rabatt gebracht. Auf der Markenseite steht auch, ob der Code für Österreich funktioniert hat." },
+        { q: "Funktionieren die Codes in Deutschland?", a: "Die Codes auf dieser Seite haben Rabatt gebracht, als wir im Warenkorb Deutschland als Land eingestellt haben. Auf der Markenseite steht auch, ob der Code für Österreich funktioniert hat." },
         { q: "Was ist der Unterschied zwischen Gutscheincode und Rabattcode?", a: "Es gibt keinen. Shops nennen ihn Gutscheincode, Rabattcode, Aktionscode oder Promo-Code. Du gibst ihn immer im selben Feld im Warenkorb oder an der Kasse ein." },
       ],
     },
@@ -272,28 +268,24 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `${n} Gutscheincode ${p}`,
       h1: (n) => `${n} Gutscheincode`,
       link: (n) => `${n} Gutscheincode`,
-      description: (n, o, t) => `${n} Gutscheincode${o ? `: ${o}` : ""}${t ? ", von uns getestet" : ""}.`,
+      description: (n, o, t) => `${n} Gutscheincode${o ? `: ${o}` : ""}${t ? `, von uns getestet (aus ${t.before} wurden ${t.after})` : ""}.`,
       descriptionTail: ["Code antippen, er wird kopiert und der Shop öffnet sich.", "Kostenlos, ohne Konto."],
-      sub: (o, n) => `${o} bei ${n}`,
-      testedOn: (d) => `getestet am ${d}`,
+      lead: (o, n, t) => `${o || "Rabatt"} bei ${n}.${t ? ` Von uns getestet: Ein Warenkorb von ${t.before} kostete mit dem Code ${t.after}.` : ""}`,
       factTested: (d) => `Getestet am ${d}`,
       factCountry: (c) => `Gilt für ${c}`,
-      intro: (n, o) => `Du suchst einen Rabattcode für ${n}? Mit diesem Code bekommst du ${o}.`,
-      testTitle: (n) => `Funktioniert der ${n} Gutschein?`,
-      testCopy: (n, t) => `Ja, in unserem Test hat er funktioniert. Am ${t.date} haben wir bei ${n} einen Warenkorb mit Lieferung nach ${t.country} gefüllt und den Code eingegeben. Die Summe sank von ${t.before} auf ${t.after}. Das sind ${t.saved} weniger.`,
-      testAlso: (l) => `Derselbe Code brachte auch in diesen Ländern Rabatt: ${l}.`,
+      testTitle: (n) => `Funktioniert der ${n} Gutscheincode?`,
+      yes: ["Ja.", "Bei unserem letzten Test ja."],
+      testCopy: (n, c, o, t) => `Der Gutscheincode ${c} brachte in unserem Test ${o || "einen Rabatt"} bei ${n}: Mit ${t.country} als Land im Shop kostete ein Warenkorb von ${t.before} danach ${t.after}.`,
       testRows: ["Ohne Code", "Mit Code", "Ersparnis"],
+      testedRow: ["Getestet", (d) => `Am ${d}, von Kortio.`],
+      countryRow: ["Länder", (l) => `${l}. Andere Länder haben wir nicht bestätigt.`],
+      refused: (n) => (n === 1 ? "Diesen Code haben wir im niederländischen Shop auch probiert, er brachte aber keinen Rabatt:" : "Diese Codes haben wir im niederländischen Shop auch probiert, sie brachten aber keinen Rabatt:"),
+      testMore: ["test", "So testen wir Gutscheincodes"],
       aboutTitle: (n) => `Über ${n}`,
       howTitle: (n) => `So löst du den ${n} Rabattcode ein`,
       how: (n) => [`Tippe oben auf den Code. Er wird kopiert und der Shop von ${n} öffnet sich in einem neuen Tab.`, "Leg deine Produkte in den Warenkorb.", "Füge den Code im Gutscheinfeld ein und prüfe vor dem Bezahlen, ob die Summe sinkt."],
       howMore: "Der Code wird nicht angenommen?",
       howMoreLink: "Das kannst du tun",
-      faqTitle: (n) => `Fragen zu ${n} Gutscheinen`,
-      faq: (n, o, t, also) => [
-        { q: `Wie viel spare ich bei ${n}?`, a: `Der Code bringt dir ${o}.${t ? ` In unserem Testwarenkorb waren das ${t.saved} bei ${t.before}.` : ""} Einzelne Produkte oder reduzierte Ware können ausgeschlossen sein. Der Shop zeigt den Rabatt im Warenkorb.` },
-        ...(t ? [{ q: `Gilt der ${n} Code auch außerhalb von Deutschland?`, a: also ? `In unserem Test hat er auch in diesen Ländern funktioniert: ${also}. Andere Länder haben wir nicht bestätigt.` : "Wir haben den Code nur für Deutschland bestätigt." }] : []),
-        { q: `Warum funktioniert mein ${n} Gutscheincode nicht?`, a: "Prüfe, ob du den ganzen Code ohne Leerzeichen eingefügt hast, ob du den Mindestbestellwert erreichst und ob schon eine andere Aktion aktiv ist. Willkommenscodes gelten oft nur für die erste Bestellung." },
-      ],
       related: "Weitere Gutscheincodes",
       goneTitle: "Für diese Marke haben wir gerade keinen Code",
       goneCopy: "Der Code ist abgelaufen oder hat unseren Test nicht mehr bestanden.",
@@ -358,7 +350,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       intro: "Kortio ist eine Website und App aus den Niederlanden mit Gutscheincodes für Onlineshops. Kostenlos und ohne Konto.",
       sections: [
         { id: "quellen", h: "Woher die Codes kommen", p: ["Wir sammeln Codes direkt von Marken, über Partnerprogramme und aus öffentlichen Quellen wie Newslettern, sozialen Medien und den Websites der Shops."] },
-        { id: "test", h: "So testen wir", p: ["Für die deutschen Seiten legen wir ein Produkt in den Warenkorb, wählen Deutschland als Lieferland und vergleichen die Summe mit und ohne Code. Wir probieren auch einen erfundenen Code. Er muss abgelehnt werden, sonst sagt der Test nichts aus. Eine Bestellung geben wir nicht auf.", "Auf der Markenseite stehen Testdatum, Land und Beträge. Steht dort kein Test, haben wir den aktuellen Code noch nicht für Deutschland geprüft."] },
+        { id: "test", h: "So testen wir", p: ["Für die deutschen Seiten legen wir ein Produkt in den Warenkorb, stellen im Shop Deutschland als Land ein und vergleichen die Summe mit und ohne Code. Wir probieren auch einen erfundenen Code. Er muss abgelehnt werden, sonst sagt der Test nichts aus. Eine Bestellung geben wir nicht auf. Sieh deshalb im Shop nach, ob er zu dir liefert.", "Auf der Markenseite stehen Testdatum, Land und Beträge. Steht dort kein Test, haben wir den aktuellen Code noch nicht für Deutschland geprüft."] },
         { id: "geld", h: "So verdient Kortio Geld", p: ["Einige Links zu Shops sind Werbelinks. Bestellst du darüber, erhalten wir eventuell eine Provision vom Shop. Du zahlst denselben Preis."] },
         { id: "wer", h: "Wer hinter Kortio steht", p: ["Kortio ist ein Produkt von Bartio, dem Einzelunternehmen von Bart van Gemert in den Niederlanden, eingetragen bei der niederländischen Handelskammer (KvK) unter der Nummer 42025522. Fragen, oder ein Code funktioniert nicht? Schreib an info@kortio.app."] },
       ],
@@ -407,7 +399,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       faqTitle: "Questions fréquentes",
       faq: [
         { q: "Kortio est-il gratuit ?", a: "Oui. Vous ne payez rien et vous n'avez pas besoin de compte. Pour certaines boutiques, nous touchons une commission si vous commandez via notre lien ; votre prix reste le même." },
-        { q: "Ces codes fonctionnent-ils en France ?", a: "Les codes de cette page ont donné une réduction dans un panier avec livraison en France. La page de la marque précise aussi si le code a fonctionné pour la Belgique." },
+        { q: "Ces codes fonctionnent-ils en France ?", a: "Les codes de cette page ont donné une réduction dans un panier avec la France comme pays. La page de la marque précise aussi si le code a fonctionné pour la Belgique." },
         { q: "Code promo, code de réduction, bon de réduction : quelle différence ?", a: "Aucune en pratique. Les boutiques utilisent plusieurs noms, mais vous saisissez le code dans la même case, dans le panier ou au moment de payer." },
       ],
     },
@@ -415,28 +407,24 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `Code promo ${n} ${p}`,
       h1: (n) => `Code promo ${n}`,
       link: (n) => `Code promo ${n}`,
-      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? ", testé par nos soins" : ""}.`,
+      description: (n, o, t) => `Code promo ${n}${o ? ` : ${o}` : ""}${t ? `, testé par nos soins (${t.before} ramené à ${t.after})` : ""}.`,
       descriptionTail: ["Touchez le code : il est copié et la boutique s'ouvre.", "Gratuit, sans compte."],
-      sub: (o, n) => `${o} chez ${n}`,
-      testedOn: (d) => `testé le ${d}`,
+      lead: (o, n, t) => `${o || "Réduction"} chez ${n}.${t ? ` Testé par nos soins : un panier de ${t.before} est passé à ${t.after}.` : ""}`,
       factTested: (d) => `Testé le ${d}`,
       factCountry: () => "Valable en France",
-      intro: (n, o) => `Vous cherchez un code de réduction ${n} ? Avec ce code, vous obtenez ${o}.`,
       testTitle: (n) => `Le code promo ${n} fonctionne-t-il ?`,
-      testCopy: (n, t) => `Oui, il a fonctionné lors de notre test. Le ${t.date}, nous avons rempli un panier ${n} avec livraison en France et saisi le code. Le total est passé de ${t.before} à ${t.after}, soit ${t.saved} de moins.`,
-      testAlso: (l) => `Le même code a aussi donné une réduction pour ${l}.`,
+      yes: ["Oui.", "Oui, lors de notre dernier test."],
+      testCopy: (n, c, o, t) => `Le code promo ${c} a donné ${o || "une réduction"} chez ${n} lors de notre test : avec la France comme pays, un panier de ${t.before} est passé à ${t.after}.`,
       testRows: ["Sans le code", "Avec le code", "Économie"],
+      testedRow: ["Testé", (d) => `Le ${d}, par Kortio.`],
+      countryRow: ["Pays", (l) => `${l}. Nous n'avons pas confirmé d'autres pays.`],
+      refused: (n) => (n === 1 ? "Nous avons aussi essayé ce code dans la boutique néerlandaise, sans obtenir de réduction :" : "Nous avons aussi essayé ces codes dans la boutique néerlandaise, sans obtenir de réduction :"),
+      testMore: ["tests", "Comment nous testons les codes promo"],
       aboutTitle: (n) => `À propos de ${n}`,
       howTitle: (n) => `Comment utiliser le code ${n}`,
       how: (n) => [`Touchez le code ci-dessus. Il est copié et la boutique ${n} s'ouvre dans un nouvel onglet.`, "Ajoutez vos articles au panier.", "Collez le code dans la case prévue et vérifiez que le total baisse avant de payer."],
       howMore: "Le code est refusé ?",
       howMoreLink: "Voici ce que vous pouvez faire",
-      faqTitle: (n) => `Questions sur les codes promo ${n}`,
-      faq: (n, o, t, also) => [
-        { q: `Combien peut-on économiser chez ${n} ?`, a: `Le code donne ${o}.${t ? ` Dans notre panier test, cela représentait ${t.saved} sur ${t.before}.` : ""} Certains articles ou produits soldés peuvent être exclus ; la réduction s'affiche dans le panier.` },
-        ...(t ? [{ q: `Le code ${n} est-il valable hors de France ?`, a: also ? `Lors de notre test, il a aussi fonctionné pour ${also}. Nous n'avons pas confirmé d'autres pays.` : "Nous l'avons confirmé uniquement pour la France." }] : []),
-        { q: `Pourquoi mon code ${n} ne marche-t-il pas ?`, a: "Vérifiez que vous avez collé le code entier, sans espace, que vous atteignez le minimum d'achat et qu'aucune autre offre n'est active. Les codes de bienvenue ne valent souvent que pour la première commande." },
-      ],
       related: "Autres codes promo",
       goneTitle: "Pas de code actif pour cette marque",
       goneCopy: "Le code a expiré ou ne passe plus notre test.",
@@ -483,7 +471,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       intro: "Kortio est un site et une application des Pays-Bas qui rassemblent des codes promo de boutiques en ligne. C'est gratuit et sans compte.",
       sections: [
         { id: "sources", h: "D'où viennent les codes", p: ["Nous recueillons des codes auprès des marques, via des programmes d'affiliation et dans des sources publiques : newsletters, réseaux sociaux et sites des boutiques."] },
-        { id: "tests", h: "Comment nous testons", p: ["Pour les pages en français, nous mettons un article au panier, choisissons la France comme pays de livraison et comparons le total avec et sans le code. Nous essayons aussi un code inventé, qui doit être refusé ; sinon le test ne prouve rien. Nous ne passons jamais la commande.", "La page de la marque affiche la date, le pays et les montants. Sans test affiché, nous n'avons pas encore vérifié le code actuel pour la France."] },
+        { id: "tests", h: "Comment nous testons", p: ["Pour les pages en français, nous mettons un article au panier, choisissons la France comme pays dans la boutique et comparons le total avec et sans le code. Nous essayons aussi un code inventé, qui doit être refusé ; sinon le test ne prouve rien. Nous ne passons jamais la commande : vérifiez donc les options de livraison dans la boutique.", "La page de la marque affiche la date, le pays et les montants. Sans test affiché, nous n'avons pas encore vérifié le code actuel pour la France."] },
         { id: "revenus", h: "Comment Kortio gagne de l'argent", p: ["Certains liens vers les boutiques sont des liens d'affiliation. Si vous commandez par ce biais, la boutique peut nous verser une commission. Vous payez le même prix."] },
         { id: "qui", h: "Qui est derrière Kortio", p: ["Kortio est un produit de Bartio, l'entreprise individuelle de Bart van Gemert aux Pays-Bas, inscrite à la chambre de commerce néerlandaise (KvK) sous le numéro 42025522. Une question, ou un code qui ne marche pas ? Écrivez à info@kortio.app."] },
       ],
@@ -525,14 +513,14 @@ export const intlText: Record<IntlLocale, IntlText> = {
       noteLink: "Mira cómo usar un código descuento.",
       whyTitle: "Cómo elegimos estos códigos",
       why: [
-        "Kortio nació en los Países Bajos, así que aquí verás muchas marcas neerlandesas y de otros países europeos. Una tienda solo entra en esta lista si tiene versión en español o en inglés y si su código dio un descuento real en una cesta con envío a España.",
+        "Kortio nació en los Países Bajos, así que aquí verás muchas marcas neerlandesas y de otros países europeos. Una tienda solo entra en esta lista si tiene versión en español o en inglés y si su código dio un descuento real en una cesta con España como país.",
         "En la página de cada marca ves cuándo probamos el código y cuánto costaba la cesta antes y después. Las tiendas pueden cambiar un código en cualquier momento: revisa el total antes de pagar.",
       ],
       byCategory: "Códigos descuento por categoría",
       faqTitle: "Preguntas frecuentes",
       faq: [
         { q: "¿Kortio es gratis?", a: "Sí. No pagas nada y no necesitas cuenta. Con algunas tiendas recibimos una comisión si compras a través de nuestro enlace; tu precio es el mismo." },
-        { q: "¿Funcionan estos códigos en España?", a: "Los códigos de esta página dieron un descuento en una cesta con envío a España. En la página de cada marca verás también en qué otros países funcionó." },
+        { q: "¿Funcionan estos códigos en España?", a: "Los códigos de esta página dieron un descuento en una cesta con España como país. En la página de cada marca verás también en qué otros países funcionó." },
         { q: "¿Es lo mismo un cupón que un código descuento?", a: "Sí. Las tiendas lo llaman código descuento, código promocional o cupón. Siempre lo escribes en la misma casilla, en la cesta o al pagar." },
       ],
     },
@@ -540,28 +528,24 @@ export const intlText: Record<IntlLocale, IntlText> = {
       titleHead: (n, p) => `Código descuento ${n} ${p}`,
       h1: (n) => `Código descuento ${n}`,
       link: (n) => `Código descuento ${n}`,
-      description: (n, o, t) => `Código descuento ${n}${o ? `: ${o}` : ""}${t ? ", probado por nosotros" : ""}.`,
+      description: (n, o, t) => `Código descuento ${n}${o ? `: ${o}` : ""}${t ? `, probado por nosotros (de ${t.before} a ${t.after})` : ""}.`,
       descriptionTail: ["Toca el código: lo copiamos y se abre la tienda.", "Gratis y sin cuenta."],
-      sub: (o, n) => `${o} en ${n}`,
-      testedOn: (d) => `probado el ${d}`,
+      lead: (o, n, t) => `${o || "Descuento"} en ${n}.${t ? ` Probado por nosotros: una cesta de ${t.before} bajó a ${t.after}.` : ""}`,
       factTested: (d) => `Probado el ${d}`,
       factCountry: (c) => `Funciona en ${c}`,
-      intro: (n, o) => `¿Buscas un cupón o código promocional de ${n}? Con este código consigues ${o}.`,
-      testTitle: (n) => `¿Funciona el código de ${n}?`,
-      testCopy: (n, t) => `Sí, funcionó cuando lo probamos. El ${t.date} llenamos una cesta de ${n} con envío a ${t.country} e introdujimos el código. El total bajó de ${t.before} a ${t.after}: ${t.saved} menos.`,
-      testAlso: (l) => `El mismo código también dio descuento para ${l}.`,
+      testTitle: (n) => `¿Funciona el código descuento de ${n}?`,
+      yes: ["Sí.", "En nuestra última prueba, sí."],
+      testCopy: (n, c, o, t) => `El código ${c} dio ${o || "un descuento"} en ${n} en nuestra prueba: con ${t.country} como país, una cesta de ${t.before} bajó a ${t.after}.`,
       testRows: ["Sin código", "Con código", "Ahorras"],
+      testedRow: ["Probado", (d) => `El ${d}, por Kortio.`],
+      countryRow: ["Países", (l) => `${l}. No hemos confirmado otros países.`],
+      refused: (n) => (n === 1 ? "También probamos este código en la tienda neerlandesa, pero no dio descuento:" : "También probamos estos códigos en la tienda neerlandesa, pero no dieron descuento:"),
+      testMore: ["pruebas", "Así probamos los códigos descuento"],
       aboutTitle: (n) => `Sobre ${n}`,
       howTitle: (n) => `Cómo usar el cupón de ${n}`,
       how: (n) => [`Toca el código de arriba. Lo copiamos y la tienda de ${n} se abre en una pestaña nueva.`, "Añade tus productos a la cesta.", "Pega el código en la casilla de descuento y comprueba que baja el total antes de pagar."],
       howMore: "¿No aceptan el código?",
       howMoreLink: "Mira qué puedes hacer",
-      faqTitle: (n) => `Preguntas sobre los códigos de ${n}`,
-      faq: (n, o, t, also) => [
-        { q: `¿Cuánto ahorro en ${n}?`, a: `El código te da ${o}.${t ? ` En nuestra cesta de prueba fueron ${t.saved} sobre ${t.before}.` : ""} Puede que algunos productos o artículos rebajados no entren; la tienda muestra el descuento en la cesta.` },
-        ...(t ? [{ q: `¿Vale el código de ${n} fuera de España?`, a: also ? `En nuestra prueba también funcionó para ${also}. No hemos confirmado otros países.` : "Solo lo hemos confirmado para España." }] : []),
-        { q: `¿Por qué no funciona mi código de ${n}?`, a: "Comprueba que has pegado el código entero y sin espacios, que llegas al pedido mínimo y que no hay otra oferta activa. Los códigos de bienvenida suelen valer solo para el primer pedido." },
-      ],
       related: "Más códigos descuento",
       goneTitle: "Ahora no tenemos código para esta marca",
       goneCopy: "El código ha caducado o ya no pasa nuestra prueba.",
@@ -570,7 +554,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
     category: {
       count: (n) => `${n} tiendas con código descuento`,
       title: (t, y, n) => `${t} ${y}: ${n} tiendas | Kortio`,
-      description: (n, t, e) => `${n} códigos descuento de ${t}, como ${e}. Probados en una cesta con envío a España. Gratis y sin cuenta.`,
+      description: (n, t, e) => `${n} códigos descuento de ${t}, como ${e}. Probados en una cesta con España como país. Gratis y sin cuenta.`,
       tipTitle: "En qué debes fijarte",
       allTitle: "Todos los códigos de un vistazo",
       faqTitle: "Preguntas frecuentes",
@@ -608,7 +592,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       intro: "Kortio es una web y una app de los Países Bajos con códigos descuento de tiendas online. Es gratis y no necesitas cuenta.",
       sections: [
         { id: "fuentes", h: "De dónde salen los códigos", p: ["Reunimos códigos de las propias marcas, de programas de afiliación y de fuentes públicas como boletines, redes sociales y las webs de las tiendas."] },
-        { id: "pruebas", h: "Cómo los probamos", p: ["Para las páginas en español ponemos un producto en la cesta, elegimos España como país de envío y comparamos el total con y sin código. También probamos un código inventado, que debe ser rechazado; si no, la prueba no sirve. Nunca hacemos el pedido.", "La página de la marca muestra la fecha, el país y los importes. Si no aparece ninguna prueba, todavía no hemos comprobado el código actual para España."] },
+        { id: "pruebas", h: "Cómo los probamos", p: ["Para las páginas en español ponemos un producto en la cesta, elegimos España como país en la tienda y comparamos el total con y sin código. También probamos un código inventado, que debe ser rechazado; si no, la prueba no sirve. Nunca hacemos el pedido, así que mira en la tienda las opciones de envío.", "La página de la marca muestra la fecha, el país y los importes. Si no aparece ninguna prueba, todavía no hemos comprobado el código actual para España."] },
         { id: "ingresos", h: "Cómo gana dinero Kortio", p: ["Algunos enlaces a tiendas son enlaces de afiliado. Si compras a través de ellos, la tienda puede pagarnos una comisión. Tú pagas el mismo precio."] },
         { id: "quien", h: "Quién está detrás", p: ["Kortio es un producto de Bartio, la empresa individual de Bart van Gemert en los Países Bajos, inscrita en la Cámara de Comercio neerlandesa (KvK) con el número 42025522. ¿Preguntas, o un código que no funciona? Escribe a info@kortio.app."] },
       ],

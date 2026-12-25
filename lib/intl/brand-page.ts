@@ -2,6 +2,7 @@
 // de maand staat alleen in de titel als de code in de laatste 45 dagen in dat land is getest.
 import type { Brand } from "../catalog.ts";
 import { MONTH_IF_TESTED_WITHIN, testedWithin } from "../brand-seo.ts";
+import type { Condition, TestEvidence } from "../evidence.ts";
 import { intlTag } from "./locales.ts";
 import type { IntlLocale } from "./locales.ts";
 import { intlText } from "./text.ts";
@@ -28,11 +29,49 @@ export function testInfo(test: Test | null, locale: IntlLocale): TestInfo | null
     saved: money(test.before - test.after, test.currency, locale),
   };
 }
-export function alsoWorks(test: Test | null, locale: IntlLocale): string {
-  const names = (test?.works ?? []).filter((c) => c !== test?.country).map((c) => intlText[locale].country[c]);
-  return names.length < 2
-    ? names.join("")
-    : `${names.slice(0, -1).join(", ")} ${intlText[locale].and} ${names.at(-1)}`;
+// "Germany, Austria and the Netherlands": het geteste land eerst, daarna waar de code ook werkte.
+export function testedCountries(test: Test, locale: IntlLocale): string {
+  const { country, and } = intlText[locale];
+  const names = [test.country, ...test.works.filter((c) => c !== test.country)].map((c) => country[c]);
+  const list = names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${and} ${names.at(-1)}`;
+  return list.charAt(0).toUpperCase() + list.slice(1);
+}
+
+// Zelfde opzet als brandAnswer voor de Nederlandse pagina: één hele zin met code, korting, merk en bedragen,
+// de testdatum in een eigen regel. Geweigerde codes komen uit onze test in de Nederlandse winkel.
+export type IntlAnswer = {
+  question: string;
+  text: string;
+  amounts: [label: string, amount: string][];
+  terms: Condition[];
+  refused: { intro: string; codes: string[] } | null;
+};
+export function intlAnswer(
+  brand: Pick<Brand, "name" | "code">,
+  offer: string,
+  test: Test | null,
+  dutchTest: TestEvidence | null,
+  locale: IntlLocale,
+  now = new Date(),
+): IntlAnswer | null {
+  const info = testInfo(test, locale);
+  if (!test || !info) return null;
+  const t = intlText[locale].brand;
+  const codes = dutchTest?.refused ?? [];
+  return {
+    question: t.testTitle(brand.name),
+    text: `${t.yes[testedWithin(test.tested, MONTH_IF_TESTED_WITHIN, now) ? 0 : 1]} ${t.testCopy(brand.name, brand.code?.trim() ?? "", offer, info)}`,
+    amounts: [
+      [t.testRows[0], info.before],
+      [t.testRows[1], info.after],
+      [t.testRows[2], info.saved],
+    ],
+    terms: [
+      { label: t.testedRow[0], text: t.testedRow[1](info.date) },
+      { label: t.countryRow[0], text: t.countryRow[1](testedCountries(test, locale)) },
+    ],
+    refused: codes.length ? { intro: t.refused(codes.length), codes } : null,
+  };
 }
 export function intlBrandTitle(brand: Brand, short: string, test: Test | null, locale: IntlLocale, now = new Date()): string {
   const t = intlText[locale].brand;
@@ -57,7 +96,7 @@ export function intlBrandTitle(brand: Brand, short: string, test: Test | null, l
 }
 export function intlBrandDescription(brand: Brand, offer: string, info: TestInfo | null, about: string, locale: IntlLocale): string {
   const t = intlText[locale].brand;
-  let out = t.description(brand.name, offer, !!info);
+  let out = t.description(brand.name, offer, info);
   for (const part of [...t.descriptionTail, about])
     if (part && `${out} ${part}`.length <= 158) out = `${out} ${part}`;
   return out;

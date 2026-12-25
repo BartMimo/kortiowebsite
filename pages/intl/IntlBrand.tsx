@@ -3,6 +3,7 @@ import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { SEO } from "../../components/SEO";
 import { BrandCard } from "../../components/BrandCard";
+import { TestReceipt } from "../../components/TestReceipt";
 import { CTA } from "../../components/CTA";
 import { useChrome } from "../../components/LocaleContext";
 import { useCatalog } from "../../hooks/useCatalog";
@@ -13,7 +14,8 @@ import { brandAbout, inMarket, localizeBrand, marketTest, relatedInMarket } from
 import marketLocales from "../../lib/market-locales.json";
 import { intlOfferShort } from "../../lib/intl/offer";
 import { intlText } from "../../lib/intl/text";
-import { alsoWorks, intlBrandDescription, intlBrandTitle, testInfo } from "../../lib/intl/brand-page";
+import { intlAnswer, intlBrandDescription, intlBrandTitle, testInfo } from "../../lib/intl/brand-page";
+import { testEvidence } from "../../lib/test-evidence";
 
 // Merkpagina in een andere taal. Bestaat alleen als de code in een winkelwagen voor dat land korting gaf.
 export default function IntlBrand({ locale }: { locale: IntlLocale }) {
@@ -28,8 +30,8 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
   const brand = source ? localizeBrand(source, locale) : null;
   const test = source ? marketTest(source, locale) : null;
   const info = testInfo(test, locale);
-  const also = alsoWorks(test, locale);
   const offer = brand?.discount_text ?? "";
+  const answer = source ? intlAnswer(source, offer, test, testEvidence(source), locale) : null;
   const about = source ? brandAbout(source, locale) : "";
   const related = source ? relatedInMarket(source, brands, locale) : [];
   const categoryTo = categoryPath(source?.category_name, locale);
@@ -37,7 +39,6 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
   const alternates = source
     ? brandAlternates(key, (marketLocales as Record<string, string>)[key])
     : undefined;
-  const faq = brand ? t.faq(brand.name, offer, info, also) : [];
   return (
     <>
       <SEO
@@ -48,14 +49,17 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
         brandSuffix={false}
         alternates={alternates}
         schema={
-          brand
+          answer
             ? {
                 "@type": "FAQPage",
-                mainEntity: faq.map((f) => ({
+                mainEntity: {
                   "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
+                  name: answer.question,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: [answer.text, ...answer.terms.map((row) => `${row.label}: ${row.text}`)].join(" "),
+                  },
+                },
               }
             : undefined
         }
@@ -71,8 +75,8 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
       <Navbar alternates={alternates} />
       <div className="merk-bg">
         <main id="main-content" tabIndex={-1} className="merk-main">
-          {loading && <p role="status">{c.loading}</p>}
-          {!loading && error && (
+          {!brand && loading && <p role="status">{c.loading}</p>}
+          {!brand && !loading && error && (
             <p>
               {text.home.errorCopy}{" "}
               <button type="button" onClick={retry} className="underline">
@@ -80,7 +84,7 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
               </button>
             </p>
           )}
-          {!loading && !error && brand && (
+          {brand && (
             <>
               <nav className="mb-3 text-sm" aria-label="Breadcrumb">
                 <Link to={p.home} className="underline">
@@ -99,8 +103,7 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
               <div className="merk-layout">
                 <div className="merk-content">
                   <p className="mb-4 text-sm" style={{ color: "var(--muted)" }}>
-                    {offer ? t.sub(offer, brand.name) : brand.name}
-                    {info ? ` · ${t.testedOn(info.date)}` : ""}
+                    {t.lead(offer, brand.name, info)}
                   </p>
                   <BrandCard
                     brand={brand}
@@ -113,21 +116,17 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
                   <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
                     {c.disclosure}
                   </p>
-                  {offer && <p className="mt-6">{t.intro(brand.name, offer)}</p>}
 
-                  {info && (
+                  {answer && (
                     <section className="mt-10">
-                      <h2 className="mb-3 text-xl font-semibold">{t.testTitle(brand.name)}</h2>
-                      <p>{t.testCopy(brand.name, info)}</p>
-                      <dl className="test-result merk-panel">
-                        {[info.before, info.after, info.saved].map((amount, i) => (
-                          <div key={t.testRows[i]}>
-                            <dt>{t.testRows[i]}</dt>
-                            <dd>{amount}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                      {also && <p className="mt-3">{t.testAlso(also)}</p>}
+                      <h2 className="mb-3 text-xl font-semibold">{answer.question}</h2>
+                      <p className="mb-4">{answer.text}</p>
+                      <TestReceipt amounts={answer.amounts} terms={answer.terms} refused={answer.refused} />
+                      <p className="mt-3 text-sm">
+                        <Link to={`${p.about}#${t.testMore[0]}`} className="underline">
+                          {t.testMore[1]}
+                        </Link>
+                      </p>
                     </section>
                   )}
                   {about && (
@@ -150,15 +149,6 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
                       </Link>
                       .
                     </p>
-                  </section>
-                  <section className="mt-10">
-                    <h2 className="mb-3 text-xl font-semibold">{t.faqTitle(brand.name)}</h2>
-                    {faq.map((f) => (
-                      <div key={f.q} className="merk-panel mb-3">
-                        <h3 className="font-semibold">{f.q}</h3>
-                        <p className="mt-1">{f.a}</p>
-                      </div>
-                    ))}
                   </section>
                 </div>
                 <aside className="merk-aside">
