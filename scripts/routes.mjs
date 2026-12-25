@@ -9,6 +9,11 @@ export const routes = [
     indexable: true,
   },
   { path: "/over-kortio", file: "over-kortio.html", indexable: true },
+  {
+    path: "/onderzoek/werken-kortingscodes",
+    file: "onderzoek/werken-kortingscodes.html",
+    indexable: true,
+  },
   { path: "/privacy", file: "privacy.html", indexable: false },
   { path: "/voorwaarden", file: "voorwaarden.html", indexable: false },
   { path: "/login", file: "login.html", indexable: false },

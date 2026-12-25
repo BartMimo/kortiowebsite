@@ -45,6 +45,7 @@ const CodeGuide = page(() => import("./pages/CodeGuide"));
 const MerkLink = page(() => import("./pages/MerkLink"));
 const CategoryPage = page(() => import("./pages/CategoryPage"));
 const OverKortio = page(() => import("./pages/OverKortio"));
+const Onderzoek = page(() => import("./pages/Onderzoek"));
 const IntlHome = page(() => import("./pages/intl/IntlHome"));
 const IntlBrand = page(() => import("./pages/intl/IntlBrand"));
 const IntlCategory = page(() => import("./pages/intl/IntlCategory"));
@@ -83,6 +84,7 @@ const routes: PageRoute[] = [
   { path: "/m/:slug", page: MerkLink, element: <MerkLink /> },
   { path: "/kortingscodes/:slug", page: CategoryPage, element: <CategoryPage /> },
   { path: "/over-kortio", page: OverKortio, element: <OverKortio /> },
+  { path: "/onderzoek/werken-kortingscodes", page: Onderzoek, element: <Onderzoek /> },
   ...intlLocales.flatMap(intlRoutes),
   {
     path: "/admin",

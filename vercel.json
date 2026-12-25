@@ -26,6 +26,10 @@
       "destination": "/over-kortio.html"
     },
     {
+      "source": "/onderzoek/werken-kortingscodes",
+      "destination": "/onderzoek/werken-kortingscodes.html"
+    },
+    {
       "source": "/login",
       "destination": "/login.html"
     },
@@ -193,6 +197,11 @@
       "source": "/kortingscodes",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/onderzoek",
+      "destination": "/onderzoek/werken-kortingscodes",
+      "permanent": false
     },
     {
       "source": "/en/discount-code",

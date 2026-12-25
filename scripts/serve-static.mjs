@@ -11,6 +11,7 @@ const types = {
   ".json": "application/json",
   ".xml": "application/xml",
   ".txt": "text/plain",
+  ".csv": "text/csv; charset=utf-8",
   ".webp": "image/webp",
   ".png": "image/png",
   ".ico": "image/x-icon",

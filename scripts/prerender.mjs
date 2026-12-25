@@ -1,5 +1,6 @@
 import { readFile, writeFile, rm, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { dirname } from "node:path";
 import { routes } from "./routes.mjs";
 
 process.env.NODE_ENV = "production";
@@ -80,6 +81,7 @@ function page(html, head, snapshot, lang = "nl") {
 for (const route of routes) {
   const initial = route.catalog ? catalog : null;
   const { html, head } = await render(route.path, initial);
+  await mkdir(dirname(`dist/${route.file}`), { recursive: true });
   await writeFile(`dist/${route.file}`, page(html, head, initial));
   if (route.indexable) track(route.path, html, head, true);
 }
