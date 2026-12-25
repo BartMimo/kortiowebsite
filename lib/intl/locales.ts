@@ -96,6 +96,13 @@ export function brandAlternates(slug: string, available: string | undefined): Al
 }
 // Voor bezoekers met een andere taal: Engels als dat er is, anders Nederlands.
 export const xDefault = (a: Alternates) => a.en ?? a.nl;
-// Is de Kortio-app in de winkels van deze landen te downloaden? Op 24 december 2026 gaf Apple alleen in
-// Nederland een resultaat. Zet een taal op true zodra de app daar live staat: dan verschijnen de appknoppen.
-export const appAvailable: Record<Locale, boolean> = { nl: true, en: false, de: false, fr: false, es: false };
+// In welke winkel is de app in de landen van deze taal te downloaden? Alleen dan verschijnt die appknop.
+// Google Play: 4.1.0 live in alle acht landen (gecontroleerd 25 december 2026). Apple: 4.1.0 wacht nog op
+// goedkeuring; zet ios per taal op true zodra de app daar in de App Store staat.
+export const appAvailable: Record<Locale, { ios: boolean; android: boolean }> = {
+  nl: { ios: true, android: true },
+  en: { ios: false, android: true },
+  de: { ios: false, android: true },
+  fr: { ios: false, android: true },
+  es: { ios: false, android: true },
+};

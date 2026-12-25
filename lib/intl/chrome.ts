@@ -26,6 +26,20 @@ export type Chrome = {
   contact: string;
   rights: string;
   signature: string;
+  app: Record<
+    | "title1"
+    | "title2"
+    | "copy"
+    | "captionBoth"
+    | "captionAndroid"
+    | "iosSmall"
+    | "androidSmall"
+    | "iosAria"
+    | "androidAria"
+    | "promoLead"
+    | "promo",
+    string
+  >;
   card: {
     noOffer: string;
     featured: string;
@@ -83,6 +97,19 @@ export const chrome: Record<Locale, Chrome> = {
     contact: "Contact",
     rights: "Alle rechten voorbehouden.",
     signature: "Gemaakt voor een fijn voordeel.",
+    app: {
+      title1: "Je volgende korting.",
+      title2: "Binnen handbereik.",
+      copy: "Download Kortio en vind je favoriete merken met voordeel.",
+      captionBoth: "Gratis voor iPhone en Android",
+      captionAndroid: "Gratis voor Android",
+      iosSmall: "Download in de",
+      androidSmall: "Ontdek het op",
+      iosAria: "Download Kortio in de App Store",
+      androidAria: "Download Kortio op Google Play",
+      promoLead: "Nooit meer zoeken?",
+      promo: "Download de gratis Kortio-app",
+    },
     card: {
       noOffer: "Bekijk het aanbod bij dit merk.",
       featured: "Uitgelicht",
@@ -143,6 +170,19 @@ export const chrome: Record<Locale, Chrome> = {
     contact: "Contact",
     rights: "All rights reserved.",
     signature: "Made for people who like a good deal.",
+    app: {
+      title1: "Your next discount.",
+      title2: "Always in your pocket.",
+      copy: "Get the Kortio app and save your favourite brands and your own codes.",
+      captionBoth: "Free for iPhone and Android in the UK and Ireland",
+      captionAndroid: "Free for Android in the UK and Ireland",
+      iosSmall: "Download on the",
+      androidSmall: "Get it on",
+      iosAria: "Download Kortio on the App Store",
+      androidAria: "Get Kortio on Google Play",
+      promoLead: "Want your codes at hand?",
+      promo: "Get the free Kortio app",
+    },
     card: {
       noOffer: "See the current offer in the shop.",
       featured: "Featured",
@@ -202,6 +242,19 @@ export const chrome: Record<Locale, Chrome> = {
     contact: "Kontakt",
     rights: "Alle Rechte vorbehalten.",
     signature: "Für alle, die gern sparen.",
+    app: {
+      title1: "Dein nächster Rabatt.",
+      title2: "Immer griffbereit.",
+      copy: "Hol dir die Kortio-App und speichere deine Lieblingsmarken und eigene Codes.",
+      captionBoth: "Kostenlos für iPhone und Android in Deutschland und Österreich",
+      captionAndroid: "Kostenlos für Android in Deutschland und Österreich",
+      iosSmall: "Laden im",
+      androidSmall: "Jetzt bei",
+      iosAria: "Kortio im App Store laden",
+      androidAria: "Kortio bei Google Play laden",
+      promoLead: "Codes immer dabei?",
+      promo: "Hol dir die kostenlose Kortio-App",
+    },
     card: {
       noOffer: "Aktuelles Angebot im Shop ansehen.",
       featured: "Empfohlen",
@@ -261,6 +314,19 @@ export const chrome: Record<Locale, Chrome> = {
     contact: "Contact",
     rights: "Tous droits réservés.",
     signature: "Pour celles et ceux qui aiment les bonnes affaires.",
+    app: {
+      title1: "Votre prochaine réduction.",
+      title2: "Toujours à portée de main.",
+      copy: "Téléchargez l'application Kortio pour enregistrer vos marques préférées et vos propres codes.",
+      captionBoth: "Gratuit sur iPhone et Android en France et en Belgique",
+      captionAndroid: "Gratuit sur Android en France et en Belgique",
+      iosSmall: "Télécharger dans l'",
+      androidSmall: "Disponible sur",
+      iosAria: "Télécharger Kortio dans l'App Store",
+      androidAria: "Télécharger Kortio sur Google Play",
+      promoLead: "Vos codes toujours avec vous ?",
+      promo: "Téléchargez l'application Kortio gratuite",
+    },
     card: {
       noOffer: "Voir l'offre du moment sur la boutique.",
       featured: "À la une",
@@ -320,6 +386,19 @@ export const chrome: Record<Locale, Chrome> = {
     contact: "Contacto",
     rights: "Todos los derechos reservados.",
     signature: "Para quienes disfrutan ahorrando.",
+    app: {
+      title1: "Tu próximo descuento.",
+      title2: "Siempre a mano.",
+      copy: "Descarga la app de Kortio y guarda tus marcas favoritas y tus propios códigos.",
+      captionBoth: "Gratis para iPhone y Android en España",
+      captionAndroid: "Gratis para Android en España",
+      iosSmall: "Descárgala en el",
+      androidSmall: "Disponible en",
+      iosAria: "Descargar Kortio en el App Store",
+      androidAria: "Descargar Kortio en Google Play",
+      promoLead: "¿Tus códigos siempre a mano?",
+      promo: "Descarga gratis la app de Kortio",
+    },
     card: {
       noOffer: "Mira la oferta actual en la tienda.",
       featured: "Destacado",

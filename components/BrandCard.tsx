@@ -33,7 +33,8 @@ export function BrandCard({
   categoryLabel?: string;
 }) {
   const locale = useLocale();
-  const t = useChrome().card;
+  const chromeText = useChrome();
+  const t = chromeText.card;
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -127,10 +128,12 @@ export function BrandCard({
       window.open(website, "_blank", "noopener");
       track("shop", brand.id);
     }
-    if (appAvailable[locale] && window.matchMedia("(pointer: coarse)").matches) {
+    if (window.matchMedia("(pointer: coarse)").matches) {
       const ua = navigator.userAgent;
-      if (/iPhone|iPad|iPod/i.test(ua)) setAppLink(APP_STORE_URL);
-      else if (/Android/i.test(ua)) setAppLink(PLAY_STORE_URL);
+      const available = appAvailable[locale];
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        if (available.ios) setAppLink(locale === "nl" ? APP_STORE_URL : "https://apps.apple.com/app/id6758350707");
+      } else if (available.android && /Android/i.test(ua)) setAppLink(PLAY_STORE_URL);
     }
     setTimeout(() => {
       setRevealed(true);
@@ -319,7 +322,7 @@ export function BrandCard({
           target="_blank"
           rel="noopener noreferrer"
         >
-          Nooit meer zoeken? <strong>Download de gratis Kortio-app</strong>
+          {chromeText.app.promoLead} <strong>{chromeText.app.promo}</strong>
         </a>
       )}
       {failed && (

@@ -3,11 +3,11 @@ import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { SEO } from "../../components/SEO";
 import { BrandCard } from "../../components/BrandCard";
-import { AppStoreButton, PlayStoreButton } from "../../components/ui/AppStoreButton";
+import { CTA } from "../../components/CTA";
 import { useChrome } from "../../components/LocaleContext";
 import { useCatalog } from "../../hooks/useCatalog";
 import { slugify } from "../../lib/slug";
-import { appAvailable, brandAlternates, categoryPath, paths } from "../../lib/intl/locales";
+import { brandAlternates, categoryPath, paths } from "../../lib/intl/locales";
 import type { IntlLocale } from "../../lib/intl/locales";
 import { brandAbout, inMarket, localizeBrand, marketTest, relatedInMarket } from "../../lib/intl/markets";
 import marketLocales from "../../lib/market-locales.json";
@@ -190,14 +190,9 @@ export default function IntlBrand({ locale }: { locale: IntlLocale }) {
               </p>
             </>
           )}
-          {appAvailable[locale] && (
-            <div className="mt-10 flex flex-wrap gap-3">
-              <AppStoreButton />
-              <PlayStoreButton />
-            </div>
-          )}
         </main>
       </div>
+      <CTA />
       <Footer alternates={alternates} />
     </>
   );

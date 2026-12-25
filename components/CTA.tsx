@@ -1,16 +1,21 @@
+import { appAvailable } from "../lib/intl/locales";
+import { useChrome, useLocale } from "./LocaleContext";
 import { AppStoreButton, PlayStoreButton } from "./ui/AppStoreButton";
 export function CTA() {
+  const t = useChrome().app;
+  const { ios, android } = appAvailable[useLocale()];
+  if (!ios && !android) return null;
   return (
     <section className="download-section" id="download">
       <div className="site-container">
         <div className="download-panel">
           <div>
             <h2>
-              Je volgende korting.
+              {t.title1}
               <br />
-              Binnen handbereik.
+              {t.title2}
             </h2>
-            <p>Download Kortio en vind je favoriete merken met voordeel.</p>
+            <p>{t.copy}</p>
           </div>
           <div>
             <div className="download-buttons">
@@ -18,7 +23,7 @@ export function CTA() {
               <PlayStoreButton />
             </div>
             <p className="download-caption">
-              Gratis voor iPhone en Android
+              {ios ? t.captionBoth : t.captionAndroid}
             </p>
           </div>
         </div>

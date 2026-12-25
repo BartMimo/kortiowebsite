@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 import { Footer } from "../../components/Footer";
 import { SEO } from "../../components/SEO";
+import { CTA } from "../../components/CTA";
 import { BrandCard } from "../../components/BrandCard";
 import { useChrome } from "../../components/LocaleContext";
 import { useCatalog } from "../../hooks/useCatalog";
@@ -145,6 +146,7 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
             </p>
           </div>
         </section>
+        <CTA />
       </main>
       <Footer alternates={alternates} />
     </>
