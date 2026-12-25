@@ -39,3 +39,11 @@ test("/kortingscodes without a category leads to the overview", () => {
   assert.equal(r?.destination, "/");
   assert.equal(r?.permanent, true);
 });
+
+test("only files with a content hash in their name are cached for a year", () => {
+  const yearly = hosting.headers.filter((h: any) =>
+    h.headers.some((x: any) => x.key === "Cache-Control" && /immutable/.test(x.value)),
+  );
+  // Vite zet in /assets/ alleen bestanden met een kenmerk van de inhoud in de naam. Lettertypen hebben dat niet.
+  assert.deepEqual(yearly.map((h: any) => h.source), ["/assets/(.*)"]);
+});
