@@ -2606,7 +2606,6 @@ img {
 
 .footer-brand p.footer-disclosure {
   margin-top: 12px;
-  font-size: 13px;
 }
 
 .brand-card .app-promo {
@@ -2755,10 +2754,11 @@ img {
     padding-right: 8px;
   }
 }
+/* Op de smalste telefoons breken lange woorden af. Geen overflow-wrap: die knipt ook bedragen als €137,90 doormidden. */
 @media (max-width: 340px) {
   .test-table th,
   .test-table td {
-    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }
 /* Een eigen regel voor deze link: zo verspringen de kaarten eronder niet als het lettertype later laadt. */

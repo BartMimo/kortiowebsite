@@ -19,13 +19,15 @@ const sameCode = (a: string | null | undefined, b: string | null | undefined) =>
 const numbers = (text: string | null | undefined) => (text?.match(/\d+(?:[.,]\d+)?/g) ?? []).join(" ");
 
 // Het bewijs telt alleen voor de code en de korting waarmee we testten. Wijzigt een van de twee in de
-// database, dan verdwijnt het bewijs tot er een nieuwe test in test-evidence.json staat.
+// database, dan verdwijnt het bewijs tot er een nieuwe test in test-evidence.json staat. Staat er in de database een
+// latere geslaagde test, dan vervalt ook een blijvende uitslag als "geen korting".
 export function testEvidence(
-  brand: Pick<Brand, "name" | "code" | "discount_text">,
+  brand: Pick<Brand, "name" | "code" | "discount_text" | "last_verified_at">,
   now = new Date(),
 ): TestEvidence | null {
   const found = evidence[slugify(brand.name)];
   if (!found || !(lasting(found) || testedWithin(found.tested, EVIDENCE_DAYS, now))) return null;
+  if (lasting(found) && (brand.last_verified_at ?? "").slice(0, 10) > (found.paused ?? found.tested)) return null;
   if (!sameCode(found.code, brand.code)) return null;
   if (numbers(found.discount) !== numbers(brand.discount_text)) return null;
   return found;

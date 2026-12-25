@@ -14,9 +14,9 @@ for (const brand of brands) {
   const slug = slugify(brand.name);
   const e = saved[slug];
   if (!e) lists.missing.push(slug);
-  else if (age(e.tested) <= EVIDENCE_DAYS && !testEvidence(brand)) lists.changed.push(slug);
-  // Een uitslag "niet te testen" of "gaf geen korting" hoort geen nieuwere testdatum in de database te hebben.
+  // Een uitslag "niet te testen" of "gaf geen korting" vervalt zodra de database een nieuwere testdatum heeft.
   else if (brand.last_verified_at?.slice(0, 10) > e.tested) lists.retested.push(slug);
+  else if (age(e.tested) <= EVIDENCE_DAYS && !testEvidence(brand)) lists.changed.push(slug);
   if (e && age(e.tested) > WARN_DAYS) lists.old.push(`${slug} (${age(e.tested)} dagen)`);
 }
 const online = new Set(brands.map((b) => slugify(b.name)));

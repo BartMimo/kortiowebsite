@@ -95,7 +95,7 @@ export default function Onderzoek() {
         description={description}
         canonical={t.path}
         ogImage={`${SITE_URL}${t.image}`}
-        ogImageAlt={`Grafiek: van ${t.tested} geteste kortingscodes gaven er ${t.worked} korting.`}
+        ogImageAlt={`Grafiek: aandeel kortingscodes dat op ${dateNL(t.date)} korting gaf. Laatste geslaagde test hoogstens 30 dagen ervoor: ${share(t.lastTest.month)}%. Ongeveer twee maanden ervoor: ${share(t.lastTest.twoMonths)}%. Geen eerdere geslaagde test bekend: ${share(t.lastTest.never)}%.`}
         schema={schema}
         breadcrumbs={[{ name: "Werken kortingscodes echt?" }]}
       />

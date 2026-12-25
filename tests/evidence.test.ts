@@ -70,6 +70,8 @@ test("a result without a discount stays until the next test, so an old promise n
     assert(testEvidence(brand, later), slug);
     const answer = brandAnswer(brand, offerText(all[slug].discount), testEvidence(brand, later), later);
     assert.doesNotMatch(answer.text, /^Ja|Bij onze laatste test wel/, slug);
+    // Is de code daarna wel geslaagd en alleen in de database bijgewerkt, dan mag "geen korting" niet blijven staan.
+    assert.equal(testEvidence({ ...brand, last_verified_at: "2027-03-01T09:00:00+00:00" }, later), null, slug);
   }
 });
 
@@ -202,5 +204,12 @@ test("a brand that stays online without a working offer always says so on its ca
     const { warning } = siteOffer({ name: slug, code: e.code, discount_text: e.discount });
     assert.equal(!!warning, e.result === "none" || !!e.paused, `${slug}: ${warning}`);
     assert.equal(siteOffer({ name: slug, code: "NIEUWECODE", discount_text: e.discount }).warning, undefined);
+    if (!warning) continue;
+    // De melding vervalt pas door een test na de dag van onze laatste controle.
+    const day = e.paused ?? e.tested;
+    const next = new Date(Date.parse(day) + 86400000).toISOString();
+    const row = { name: slug, code: e.code, discount_text: e.discount };
+    assert.equal(siteOffer({ ...row, last_verified_at: `${day}T20:00:00+00:00` }).warning, warning, slug);
+    assert.equal(siteOffer({ ...row, last_verified_at: next }).warning, undefined, slug);
   }
 });

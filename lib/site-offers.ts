@@ -18,24 +18,27 @@ const offers: Record<string, [string, string]> = {
 };
 // Studentenkorting die niet via UNiDAYS loopt.
 const codes: Record<string, [string, string]> = { nike: ["VIA UNIDAYS", "VIA SHEERID"] };
-// Merken die online blijven terwijl de korting bij onze laatste controle niet lukte: [code, melding]. Staat op elke
-// kaart en in elk rijtje. tests/evidence.test.ts bewaakt dat dit gelijk loopt met test-evidence.json.
-const warnings: Record<string, [string, string]> = {
-  "mim-amsterdam": ["MAUDX20X", "Gaf bij onze laatste test geen korting"],
-  geurwolkje: ["EMILY60253", "Gaf bij onze laatste test geen korting"],
-  rituals: ["VIA UNIDAYS", "Liep niet toen we keken"],
+// Merken die online blijven terwijl de korting bij onze laatste controle niet lukte: [code, melding, datum van die
+// controle]. Staat op elke kaart en in elk rijtje, tot er in de database een latere geslaagde test staat.
+// tests/evidence.test.ts bewaakt dat dit gelijk loopt met test-evidence.json.
+const warnings: Record<string, [string, string, string]> = {
+  "mim-amsterdam": ["MAUDX20X", "Gaf bij onze laatste test geen korting", "2026-12-24"],
+  geurwolkje: ["EMILY60253", "Gaf bij onze laatste test geen korting", "2026-12-24"],
+  rituals: ["VIA UNIDAYS", "Liep niet toen we keken", "2026-12-25"],
 };
 
 const pick = (table: Record<string, [string, string]>, slug: string, value: string | null) =>
   table[slug]?.[0] === value?.trim() ? table[slug]?.[1] : undefined;
 
-type Row = { name: string; code: string | null; discount_text: string | null };
+type Row = { name: string; code: string | null; discount_text: string | null; last_verified_at?: string | null };
 export function siteOffer<T extends Row>(row: T): T & { warning?: string } {
   const slug = slugify(row.name);
+  const [code, warning, checked] = warnings[slug] ?? [];
+  const current = !!code && code === row.code?.trim() && !((row.last_verified_at ?? "").slice(0, 10) > checked);
   return {
     ...row,
     discount_text: pick(offers, slug, row.discount_text) ?? row.discount_text,
     code: pick(codes, slug, row.code) ?? row.code,
-    warning: pick(warnings, slug, row.code),
+    warning: current ? warning : undefined,
   };
 }
