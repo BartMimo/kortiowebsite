@@ -51,3 +51,15 @@ test("no file is cached for long enough to keep a mistake", () => {
     assert.ok(Number(value.match(/max-age=(\d+)/)?.[1] ?? 0) <= 30 * 86400, source);
   }
 });
+
+test("an English brand page that was taken down leads to the Dutch one, and no live page is redirected away", () => {
+  const locales = JSON.parse(readFileSync(new URL("../lib/market-locales.json", import.meta.url), "utf8"));
+  const gone = hosting.redirects.filter((r: any) => r.source.startsWith("/en/discount-code/"));
+  assert(gone.length >= 9);
+  for (const { source, destination } of gone) {
+    const slug = source.split("/").at(-1);
+    assert.equal(destination, `/m/${slug}`);
+    // Komt de pagina terug omdat de code later wel in een Engelstalig land werkt, haal dan de doorverwijzing weg.
+    assert(!(locales[slug] ?? "").split(" ").includes("en"), `${slug}: doorverwijzing weghalen uit vercel.json`);
+  }
+});

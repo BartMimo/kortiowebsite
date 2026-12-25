@@ -164,6 +164,51 @@
   ],
   "redirects": [
     {
+      "source": "/en/discount-code/bamboo-basics",
+      "destination": "/m/bamboo-basics",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/de-sieraden-concurrent",
+      "destination": "/m/de-sieraden-concurrent",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/dreaver",
+      "destination": "/m/dreaver",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/earkings",
+      "destination": "/m/earkings",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/florafy",
+      "destination": "/m/florafy",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/formula-plus",
+      "destination": "/m/formula-plus",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/lakkie-gellak",
+      "destination": "/m/lakkie-gellak",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/nukus",
+      "destination": "/m/nukus",
+      "permanent": true
+    },
+    {
+      "source": "/en/discount-code/wonderjeans",
+      "destination": "/m/wonderjeans",
+      "permanent": true
+    },
+    {
       "source": "/downloads/Kortioapp.apk",
       "destination": "https://play.google.com/store/apps/details?id=kortio.kortio",
       "permanent": false

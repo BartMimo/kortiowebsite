@@ -180,13 +180,8 @@ test("conditions read at the shop are full sentences with a source", () => {
 
 test("texts that differ from the database match the test evidence, and expire when the database changes", () => {
   const db: [name: string, code: string, discount: string][] = [
-    ["Air Up", "WELCOME15", "15% Korting"],
-    ["Donnay", "NB2026", "15% Korting (nieuwsbriefcode, niet op sale-artikelen)"],
-    ["Hairgivers", "WELKOM10", "10% Korting, niet op afgeprijsde sets"],
-    ["Marley Spoon", "NLMSAFFAWIN107M26", "Tot €107 korting"],
-    ["Narwal", "WELCOME5", "5% Korting op robotstofzuigers"],
-    ["Parfumdreams", "Schrijf je in bij de nieuwsbrief", "Tot €15 Korting vanaf €69 (nieuwe inschrijvers)"],
-    ["Nike", "VIA UNIDAYS", "10% Studentenkorting (Alleen studenten)"],
+    ["Nike", "Klik op Website voor de studentenkorting", "10% Studentenkorting (Alleen studenten)"],
+    ["Rituals", "Klik op Website voor de app", "10% Korting op je eerste bestelling via de Rituals-app"],
   ];
   for (const [name, code, discount_text] of db) {
     const shown = siteOffer({ name, code, discount_text });
@@ -200,15 +195,18 @@ test("texts that differ from the database match the test evidence, and expire wh
 });
 
 test("a brand that stays online without a working offer always says so on its card", () => {
+  // Bij Rituals staat in de database een andere tekst dan de code uit de test (zie site-offers.ts).
+  const inDatabase: Record<string, string> = { rituals: "Klik op Website voor de app" };
   for (const [slug, e] of Object.entries(all)) {
-    const { warning } = siteOffer({ name: slug, code: e.code, discount_text: e.discount });
+    const code = inDatabase[slug] ?? e.code;
+    const { warning } = siteOffer({ name: slug, code, discount_text: e.discount });
     assert.equal(!!warning, e.result === "none" || !!e.paused, `${slug}: ${warning}`);
     assert.equal(siteOffer({ name: slug, code: "NIEUWECODE", discount_text: e.discount }).warning, undefined);
     if (!warning) continue;
     // De melding vervalt pas door een test na de dag van onze laatste controle.
     const day = e.paused ?? e.tested;
     const next = new Date(Date.parse(day) + 86400000).toISOString();
-    const row = { name: slug, code: e.code, discount_text: e.discount };
+    const row = { name: slug, code, discount_text: e.discount };
     assert.equal(siteOffer({ ...row, last_verified_at: `${day}T20:00:00+00:00` }).warning, warning, slug);
     assert.equal(siteOffer({ ...row, last_verified_at: next }).warning, undefined, slug);
   }

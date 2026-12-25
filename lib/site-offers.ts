@@ -1,30 +1,26 @@
 // Waar de website iets anders laat zien dan in de database staat, omdat onze test of de winkel iets anders uitwees.
-// De database blijft zoals hij is, want de telefoonapps tonen die tekst ook. De eerste waarde is steeds de tekst of
+// Kan de tekst ook voor de telefoonapps, pas dan de database aan in plaats van dit bestand. De eerste waarde is steeds de tekst of
 // code uit de database: wijzigt die, dan vervalt de regel hier vanzelf.
 import { slugify } from "./slug.ts";
 
 // Kortingstekst: [in de database, op de site].
 const offers: Record<string, [string, string]> = {
-  "air-up": ["15% Korting", "15% Korting op losse pods"],
-  donnay: ["15% Korting (nieuwsbriefcode, niet op sale-artikelen)", "15% Korting (niet op sale)"],
-  hairgivers: ["10% Korting, niet op afgeprijsde sets", "10% Korting, niet op alle producten"],
-  licentie2go: [
-    "10% Korting (nieuwe klanten, o.a. Norton, McAfee, NordVPN)",
-    "10% Korting (nieuwe klanten, op onder meer Norton, McAfee en NordVPN)",
-  ],
-  "marley-spoon": ["Tot €107 korting", "12 boxen gratis verzending en 20% Korting op je eerste box"],
-  narwal: ["5% Korting op robotstofzuigers", "5% Korting"],
-  parfumdreams: ["Tot €15 Korting vanaf €69 (nieuwe inschrijvers)", "€10 Korting vanaf €69 (nieuwe inschrijvers)"],
+  // De app toont alleen wat nu te krijgen is; de merkpagina vertelt ook dat de studentenkorting niet liep.
+  rituals: ["10% Korting op je eerste bestelling via de Rituals-app", "15% Studentenkorting via UNiDAYS"],
 };
-// Studentenkorting die niet via UNiDAYS loopt.
-const codes: Record<string, [string, string]> = { nike: ["VIA UNIDAYS", "VIA SHEERID"] };
+// De apps kennen alleen UNiDAYS als studentendienst en zouden "VIA SHEERID" als code laten kopiëren. In de database
+// staat daarom een "Klik op Website"-tekst; de site noemt de dienst wel.
+const codes: Record<string, [string, string]> = {
+  nike: ["Klik op Website voor de studentenkorting", "VIA SHEERID"],
+  rituals: ["Klik op Website voor de app", "VIA UNIDAYS"],
+};
 // Merken die online blijven terwijl de korting bij onze laatste controle niet lukte: [code, melding, datum van die
 // controle]. Staat op elke kaart en in elk rijtje, tot er in de database een latere geslaagde test staat.
 // tests/evidence.test.ts bewaakt dat dit gelijk loopt met test-evidence.json.
 const warnings: Record<string, [string, string, string]> = {
   "mim-amsterdam": ["MAUDX20X", "Gaf bij onze laatste test geen korting", "2026-12-24"],
   geurwolkje: ["EMILY60253", "Gaf bij onze laatste test geen korting", "2026-12-24"],
-  rituals: ["VIA UNIDAYS", "Liep niet toen we keken", "2026-12-25"],
+  rituals: ["Klik op Website voor de app", "Liep niet toen we keken", "2026-12-25"],
 };
 
 // Uitleg op de bon na het openen, als "plak de code bij het afrekenen in de webshop" bij dit merk niet klopt:
