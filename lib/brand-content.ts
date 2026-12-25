@@ -782,7 +782,7 @@ export const brandContent: Record<string, BrandContent> = {
         source: "https://nl.doonails.com/pages/doonails-club",
       },
       {
-        text: "Voor een aanmelding op de nieuwsbrief geeft Doonails 10% korting op je eerste bestelling vanaf €49. Kijk eerst of de code op deze pagina je meer oplevert.",
+        text: "Met een aanmelding voor de nieuwsbrief krijg je 10% korting op je eerste bestelling vanaf €49. Kijk eerst of de code op deze pagina je meer oplevert.",
         source: "https://nl.doonails.com/pages/doonails-rabattcodes",
       },
     ],
@@ -2373,8 +2373,8 @@ export const brandContent: Record<string, BrandContent> = {
     savings: [
       {
         text:
-          "Ben je al klant, dan kun je je eigen vriendenkortingscode delen. Gebruikt een nieuwe klant die bij de eerste bestelling, dan krijg je de dag na de bezorging zelf een kortingscode per e-mail.",
-        source: "https://picnic.app/nl/algemene-voorwaarden/",
+          "Ben je al klant, dan vind je je eigen vriendencode in de app, bij je profiel onder ‘Vriendenkorting’. Gebruikt een nieuwe klant die bij de eerste bestelling, dan krijgen jullie allebei €10 korting. Die van jou komt de dag na de bezorging per e-mail.",
+        source: "https://picnic.app/nl/online-supermarkt/kortingscodes/",
       },
       {
         text:
@@ -2383,7 +2383,7 @@ export const brandContent: Record<string, BrandContent> = {
       },
       {
         text:
-          "Met het betaalde abonnement Family krijg je 10% korting op vers fruit, verse groente en producten die Picnic uitkiest. De eerste 30 dagen zijn gratis als je Family nog niet eerder had; daarna loopt het betaald door als je niet opzegt.",
+          "Met het betaalde abonnement Family krijg je 10% korting op vers fruit, verse groente en producten die Picnic uitkiest. Na je eerste bezorging kun je het volgens Picnic 2 maanden gratis proberen. De gewone proefperiode duurt 30 dagen en krijg je één keer per account. Zeg je dan niet op, dan loopt het abonnement betaald door.",
         source: "https://picnic.app/nl/algemene-voorwaarden/",
       },
       {

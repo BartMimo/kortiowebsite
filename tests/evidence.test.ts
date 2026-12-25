@@ -218,6 +218,7 @@ test("a code that belongs in an app or on an offer page says where to enter it, 
   for (const slug of ["picnic", "fashion-musthaves", "new-york-pizza"]) {
     const row = { name: slug, code: all[slug].code, discount_text: all[slug].discount };
     assert.match(siteOffer(row).hint ?? "", /^Vul .*\.$/, slug);
+    assert(siteOffer({ ...row, code: ` ${row.code} ` }).hint, slug);
     assert.equal(siteOffer({ ...row, code: "NIEUWECODE" }).hint, undefined, slug);
   }
   assert.equal(siteOffer({ name: "Donnay", code: "NB2026", discount_text: "15% Korting" }).hint, undefined);
