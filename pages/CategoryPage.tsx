@@ -12,6 +12,7 @@ import { useCatalog } from "../hooks/useCatalog";
 import { slugify } from "../lib/slug";
 import { categoryPages } from "../lib/categories";
 import { categoryOverview } from "../lib/category-test";
+import { testEvidence } from "../lib/test-evidence";
 import { SITE_URL } from "../lib/seo";
 import type { Brand } from "../lib/catalog";
 import NotFound from "./NotFound";
@@ -41,12 +42,14 @@ export default function CategoryPage() {
   const count = list.length;
   // Vanaf een merkpagina kent deze pagina eerst maar een paar merken; dan nog geen tabel of aantal.
   const overview = categoryOverview(loading || error ? [] : list);
-  // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste.
+  // Voorbeelden in de beschrijving: eerst bekende merken, dan recent geteste. Een code die bij onze laatste
+  // test geen korting gaf, is geen goed voorbeeld.
   const rank = (b: Brand) => {
     const i = page.popular.indexOf(slugify(b.name));
     return i === -1 ? 99 : i;
   };
-  const examples = [...list]
+  const examples = list
+    .filter((b) => testEvidence(b)?.result !== "none")
     .sort(
       (a, b) =>
         rank(a) - rank(b) ||
@@ -66,7 +69,7 @@ export default function CategoryPage() {
   const lead = (n: number) =>
     `${known ? `${known} webshops met een kortingscode of korting` : "Kortingscodes"} voor ${topic}${n ? `, zoals ${listNL(examples.slice(0, n))}` : ""}.`;
   const proof = overview.seen
-    ? ` Bij ${overview.seen === count ? "alle " : ""}${overview.seen} zie je wat de code in onze winkelwagen opleverde.`
+    ? ` Bij ${overview.seen === count ? "alle " : ""}${overview.seen} zie je wat de code in onze test opleverde.`
     : "";
   const descriptions = [3, 2, 1, 0].flatMap((n) => [
     `${lead(n)}${proof} Kortio is gratis en zonder account.`,
@@ -177,7 +180,7 @@ export default function CategoryPage() {
                   <Link to="/over-kortio#testen">Zo testen we kortingscodes.</Link>
                 </p>
                 <TestTable
-                  head={["Merk", "Korting", "In onze winkelwagen"]}
+                  head={["Merk", "Korting", "In onze test"]}
                   rows={overview.direct}
                 />
               </>

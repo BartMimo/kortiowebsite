@@ -14,7 +14,7 @@ export type CategoryOverview = {
   direct: OverviewRow[]; // code zonder inschrijving
   signup: OverviewRow[]; // korting via de nieuwsbrief, als student of via een link
   ways: string; // "via de nieuwsbrief of als student", voor de kop boven die tabel
-  seen: number; // hoeveel codes in onze winkelwagen korting gaven
+  seen: number; // hoeveel codes in onze test korting gaven
   text: string;
 };
 
@@ -69,15 +69,23 @@ export function categoryOverview(brands: Brand[], now = new Date()): CategoryOve
     .filter((x): x is { name: string; value: number } => x.value !== null)
     .sort((a, b) => a.value - b.value);
   const top = measured.filter((x) => x.value === measured.at(-1)?.value);
+  // Codes met een hoger percentage dat maar voor een deel van de bestelling geldt, zoals "50% op je 2e pizza".
+  const higher = seen
+    .filter((x) => !measured.some((m) => m.name === x.brand.name))
+    .filter((x) => Number(x.brand.discount_text?.match(/(\d+(?:[.,]\d+)?)%/)?.[1]?.replace(",", ".")) > (top[0]?.value ?? 0))
+    .map((x) => `bij ${x.brand.name} krijg je ${offerText(x.brand.discount_text, [x.brand.name])}`);
   const when = dates.length ? ` ${datesNL(dates[0], dates.at(-1)!)}` : "";
   const text = [
     `Bij ${direct.length === 1 ? "deze webshop" : `deze ${direct.length} webshops`} krijg je een code zonder je in te schrijven voor een nieuwsbrief.`,
     seen.length > 0 &&
-      `${seen.length === direct.length ? (seen.length === 1 ? "Daar" : "Bij allemaal") : `Bij ${seen.length} daarvan`} zagen we de korting${when} zelf in de winkelwagen.`,
+      `${seen.length === direct.length ? (seen.length === 1 ? "Daar" : "Bij allemaal") : `Bij ${seen.length} daarvan`} zagen we de korting${when} zelf in de winkelwagen of bij het afrekenen.`,
     measured.length >= 5 &&
       `Bij codes die in onze test een vast percentage van de hele winkelwagen afhaalden, was de middelste korting ${String(measured[measured.length >> 1].value).replace(".", ",")}% en de hoogste ${String(top[0].value).replace(".", ",")}%, ${
         top.length <= 3 ? `bij ${list(top.map((x) => x.name))}` : `bij ${top.length} webshops`
       }.`,
+    measured.length >= 5 &&
+      higher.length > 0 &&
+      `Hoger kan ook, maar niet over je hele winkelwagen: ${list(higher)}.`,
   ]
     .filter(Boolean)
     .join(" ");
