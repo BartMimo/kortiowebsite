@@ -721,6 +721,11 @@ export const brandContent: Record<string, BrandContent> = {
           "Standaard witte enveloppen kosten vanaf €0,35 per stuk, gekleurde vanaf €0,45.",
         source: "https://hippe-geboortekaartjes.nl/enveloppen-info",
       },
+      {
+        text:
+          "Met de winactie De Glazen Bol voorspel je minstens zes weken vooruit de geboortedatum. Klopt je voorspelling precies, dan krijg je je geld voor de kaartjes terug, tot €300. Je bestelt eerst een proefdruk, vraagt het geld binnen drie maanden na de geboorte aan en meldt je met je deelname ook aan voor de nieuwsbrief.",
+        source: "https://hippe-geboortekaartjes.nl/glazen-bol",
+      },
     ],
     checked: "2026-12-25",
   },
@@ -760,7 +765,7 @@ export const brandContent: Record<string, BrandContent> = {
     about:
       "Doonails verkoopt nagelproducten voor thuis, zoals soft gel press-ons en UV-gelstrips, ook voor je teennagels, plus accessoires en nagelverzorging.",
     shipping: {
-      text: "Verzenden kost €6,95 (€9,95 bij bestellingen tot €19,99); vanaf €59 is het gratis. De levertijd is 3 tot 5 werkdagen.",
+      text: "Verzenden kost €6,95 (€9,95 bij bestellingen tot €19,99); vanaf €59 is het gratis. Versturen duurt meestal 1 tot 2 werkdagen en bezorgen daarna 3 tot 5 werkdagen.",
       source: "https://nl.doonails.com/policies/shipping-policy",
     },
     returns: {
@@ -776,8 +781,12 @@ export const brandContent: Record<string, BrandContent> = {
         text: "Breng je een vriend aan, dan krijgen jullie allebei €15 korting op een bestelling vanaf €60.",
         source: "https://nl.doonails.com/pages/doonails-club",
       },
+      {
+        text: "Voor een aanmelding op de nieuwsbrief geeft Doonails 10% korting op je eerste bestelling vanaf €49. Kijk eerst of de code op deze pagina je meer oplevert.",
+        source: "https://nl.doonails.com/pages/doonails-rabattcodes",
+      },
     ],
-    checked,
+    checked: "2026-12-25",
   },
   radero: {
     about:
