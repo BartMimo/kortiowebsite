@@ -28,6 +28,8 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
     .filter((b) => b.category_name === dbName && inMarket(b, locale))
     .map((b) => localizeBrand(b, locale))
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
+  // Vanaf een merkpagina kent deze pagina eerst maar een paar merken; dan nog geen aantal en geen tabel.
+  const complete = !loading && !error;
   const alternates = dbName ? categoryAlternates(dbName) : undefined;
   const dates = list.map((b) => marketTest(b, locale)?.tested ?? "").filter(Boolean).sort();
   const examples = (n: number) => {
@@ -53,8 +55,12 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
   return (
     <>
       <SEO
-        title={text.category.title(page.titleTerm, intlYear(), list.length)}
-        description={descriptions.find((d) => d.length <= 160) ?? descriptions[2]}
+        title={
+          complete
+            ? text.category.title(page.titleTerm, intlYear(), list.length)
+            : `${page.titleTerm} ${intlYear()} | Kortio`
+        }
+        description={complete ? (descriptions.find((d) => d.length <= 160) ?? descriptions[2]) : page.intro}
         canonical={`${p.category}/${slug}`}
         alternates={alternates}
         noindex={!loading && !error && list.length === 0}
@@ -91,7 +97,7 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
               <ChevronRight aria-hidden="true" />
               <span>{page.label}</span>
             </nav>
-            <div className="section-label">{text.category.count(list.length)}</div>
+            <div className="section-label">{complete ? text.category.count(list.length) : page.label}</div>
             <h1>{page.heading}</h1>
             <p className="section-copy">{page.intro}</p>
           </div>
@@ -127,25 +133,29 @@ export default function IntlCategory({ locale }: { locale: IntlLocale }) {
           <div className="site-container privacy-content">
             <h2>{text.category.tipTitle}</h2>
             <p>{page.tip}</p>
-            <h2>{text.category.allTitle}</h2>
-            {dates.length > 0 && (
-              <p>
-                {text.category.allCopy(intlDates(dates[0], dates.at(-1)!, locale))}{" "}
-                <Link to={`${p.about}#${text.brand.testMore[0]}`}>{text.brand.testMore[1]}</Link>
-              </p>
+            {complete && (
+              <>
+                <h2>{text.category.allTitle}</h2>
+                {dates.length > 0 && (
+                  <p>
+                    {text.category.allCopy(intlDates(dates[0], dates.at(-1)!, locale))}{" "}
+                    <Link to={`${p.about}#${text.brand.testMore[0]}`}>{text.brand.testMore[1]}</Link>
+                  </p>
+                )}
+                <TestTable
+                  head={text.category.tableHead}
+                  rows={list.map((b) => {
+                    const info = testInfo(marketTest(b, locale), locale);
+                    return {
+                      to: `${p.brand}/${slugify(b.name)}`,
+                      name: b.name,
+                      offer: b.discount_text ?? "",
+                      result: info ? text.category.became(info.before, info.after) : "",
+                    };
+                  })}
+                />
+              </>
             )}
-            <TestTable
-              head={text.category.tableHead}
-              rows={list.map((b) => {
-                const info = testInfo(marketTest(b, locale), locale);
-                return {
-                  to: `${p.brand}/${slugify(b.name)}`,
-                  name: b.name,
-                  offer: b.discount_text ?? "",
-                  result: info ? text.category.became(info.before, info.after) : "",
-                };
-              })}
-            />
             <h2>{text.category.faqTitle}</h2>
             {page.faq.map((f) => (
               <div key={f.q}>
