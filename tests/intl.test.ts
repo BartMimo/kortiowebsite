@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { intlOffer, intlOfferShort } from "../lib/intl/offer.ts";
 import { intlLocales, paths } from "../lib/intl/locales.ts";
-import { intlAnswer, intlDates } from "../lib/intl/brand-page.ts";
+import { intlAnswer, intlDates, withoutTestSentence } from "../lib/intl/brand-page.ts";
+import { intlText } from "../lib/intl/text.ts";
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const evidence = read("lib/test-evidence.json");
@@ -85,4 +86,21 @@ test("the answer shows the other countries, and where the code gave no discount"
   assert.equal(row("No discount in"), "The UK. We tried the code there too.");
   assert.match(answer.text, /10% extra off sale items at Superdry in our test/);
   assert.match(row("Works in")!, /^The US, /);
+});
+
+test("a sentence about our own test disappears from the brand text when the code changes", () => {
+  const ourTest = /\bour (?:Dutch )?test\b|unserem Test|notre test|nuestra prueba/;
+  const texts = Object.values(read("lib/intl/about.json")).flatMap((row) => Object.values(row as Record<string, string>));
+  assert(texts.some((text) => ourTest.test(text)));
+  for (const text of texts) {
+    const rest = withoutTestSentence(text);
+    assert.doesNotMatch(rest, ourTest);
+    assert.match(rest, /\.$/);
+    if (!ourTest.test(text)) assert.equal(rest, text);
+  }
+});
+test("the French heading uses d' before a vowel sound, but not before Yo-Gaya", () => {
+  const { aboutTitle } = intlText.fr.brand;
+  assert.equal(aboutTitle("Air Up"), "À propos d'Air Up");
+  assert.equal(aboutTitle("Yo-Gaya"), "À propos de Yo-Gaya");
 });

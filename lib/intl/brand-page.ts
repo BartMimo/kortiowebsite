@@ -129,6 +129,9 @@ export function intlBrandTitle(brand: Brand, short: string, test: Test | null, l
     plain[2]
   );
 }
+// Een zin over onze test in about.json hoort bij de geteste code. Krijgt een merk een andere code, dan vervalt hij.
+export const withoutTestSentence = (about: string) =>
+  about.replace(/ (?:In our (?:Dutch )?test|In unserem Test|Dans notre test|En nuestra prueba)[^.]*\./, "");
 export function intlBrandDescription(brand: Brand, offer: string, info: TestInfo | null, about: string, locale: IntlLocale): string {
   const t = intlText[locale].brand;
   let out = onePoint(t.description(brand.name, offer, info));

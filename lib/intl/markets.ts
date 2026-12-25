@@ -6,6 +6,7 @@ import aboutJson from "./about.json";
 import marketsJson from "../markets.json";
 import marketLocales from "../market-locales.json";
 import { intlOffer } from "./offer.ts";
+import { withoutTestSentence } from "./brand-page.ts";
 import { intlText } from "./text.ts";
 import type { IntlLocale } from "./locales.ts";
 
@@ -35,7 +36,11 @@ export function marketTest(brand: Brand, locale: IntlLocale): Test | null {
   const all = Object.values(m.locales).flatMap((t) => t.works);
   return { ...test, everywhere: [...new Set([...test.works, ...all])] };
 }
-export const brandAbout = (brand: Brand, locale: IntlLocale) => about[slugify(brand.name)]?.[locale] ?? "";
+export const brandAbout = (brand: Pick<Brand, "name" | "code">, locale: IntlLocale) => {
+  const key = slugify(brand.name);
+  const text = about[key]?.[locale] ?? "";
+  return markets[key]?.code === brand.code ? text : withoutTestSentence(text);
+};
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 // Affiliatelink (Awin): alleen de bestemming aanpassen, en alleen binnen dezelfde webshop. Een ander domein
