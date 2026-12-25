@@ -172,8 +172,8 @@ export default function Onderzoek() {
               <h2 id="testdatum">Kijk wanneer een code voor het laatst is getest</h2>
               <p>
                 Daar zat het grootste verschil. Codes die wij in de 30 dagen ervoor nog zagen werken,
-                gaven bijna allemaal korting. Bij codes zonder bekende test was dat maar een klein
-                deel.
+                gaven bijna allemaal korting. Bij codes zonder eerdere geslaagde test was dat maar een
+                klein deel.
               </p>
               <BarTable
                 track
@@ -182,7 +182,7 @@ export default function Onderzoek() {
                 rows={[
                   ["Hoogstens 30 dagen ervoor", t.lastTest.month] as const,
                   ["Ongeveer twee maanden ervoor", t.lastTest.twoMonths] as const,
-                  ["Geen eerdere test bekend", t.lastTest.never] as const,
+                  ["Geen eerdere geslaagde test bekend", t.lastTest.never] as const,
                 ].map(([label, group]) => ({
                   label,
                   note: `${of(group)} codes`,
@@ -223,8 +223,12 @@ export default function Onderzoek() {
                 eerste groep en {t.later.december.margin.join(" tot ")}% bij de tweede.
               </p>
               <p>
-                Drie van de {t.later.october.of} codes uit oktober vielen al eerder af. Twee werden op
-                4 december geweigerd en één liep volgens de webshop op 31 oktober af.
+                Van de {t.later.october.of} codes uit oktober probeerden we er{" "}
+                {t.later.october.retried} opnieuw. De andere drie waren toen al weg: twee werden op 4
+                december geweigerd en één liep volgens de webshop op 31 oktober af. Ze tellen mee als codes
+                die niet meer werken. Van drie van de{" "}
+                {t.later.october.of} codes wisten we in oktober al dat ze in oktober of november zouden
+                aflopen.
               </p>
 
               <h2 id="hoeveel">Een werkende code gaf meestal 10% korting</h2>
@@ -246,19 +250,23 @@ export default function Onderzoek() {
               <p>
                 We probeerden ook {t.guesses.of} codes op goed geluk, bij {t.guesses.shops} webshops.
                 Denk aan WELKOM10, KERST10 of de naam van het merk met 10 erachter. Daarvan gaven er{" "}
-                {t.guesses.part} korting, {share(t.guesses)}% dus. WELKOM10 of WELCOME10 werkte bij{" "}
-                {t.guesses.welcome.part} van de {t.guesses.welcome.of} webshops waar we die
-                probeerden.
+                {t.guesses.part} korting, {share(t.guesses)}% dus. Bij {t.guesses.brokenShops} van die{" "}
+                {t.guesses.shops} webshops was onze eigen code net afgekeurd. Bij andere webshops kan de
+                kans groter zijn.
               </p>
               <p>
-                Bij {t.guesses.brokenShops} van die {t.guesses.shops} webshops was onze eigen code
-                net afgekeurd. Bij andere webshops kan de kans groter zijn.
+                WELKOM10 of WELCOME10 werkte op goed geluk bij {t.guesses.welcome.part} van de{" "}
+                {t.guesses.welcome.of} webshops waar we die probeerden. Bij {t.ownWelcome.of} webshops
+                stond WELKOM10 of WELCOME10 al als code op Kortio, en daar gaf hij{" "}
+                {t.ownWelcome.part} keer korting.
               </p>
 
               <h2 id="belgie">Werkt een Nederlandse code ook in België?</h2>
               <p>
                 Meestal wel. Bij {t.countries[0][2]} van de {t.countries[0][3]} webshops waar je
-                België als land kunt kiezen, gaf dezelfde code daar ook korting.
+                België als land kunt kiezen, gaf dezelfde code daar ook korting. De ene uitzondering is
+                een merk waarvan de Nederlandse webshop niet in België bezorgt. De internationale
+                webshop van dat merk weigerde de code.
               </p>
               <Numbers
                 head={["Land", "Code gaf ook korting", "Aandeel"]}
@@ -307,10 +315,10 @@ export default function Onderzoek() {
                 niets besteld.
               </p>
               <p>
-                {t.method.script} codes gaven korting in een automatische test. De andere{" "}
-                {t.method.browser} zijn getest in een browser of via de winkelwagen van de webshop,
-                met hulp van een AI-assistent. Weigerde de automatische test een code, dan keken we er
-                nog een keer naar. Bij {t.method.fakeRefused} van de {t.tested} webshops legden we vast
+                {t.method.script} codes zijn getest door een script. Weigerde de webshop de code, dan
+                probeerde het script hem op twee tot vier producten. De andere {t.method.browser} zijn
+                getest in een browser of via de winkelwagen van de webshop, met hulp van een
+                AI-assistent. Bij {t.method.fakeRefused} van de {t.tested} webshops legden we vast
                 dat een verzonnen code werd geweigerd. Daar weten we dus dat de webshop niet zomaar
                 elke code goedkeurt.
               </p>

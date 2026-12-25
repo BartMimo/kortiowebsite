@@ -35,7 +35,8 @@ export default function Voorwaarden() {
             </div>
             <div className="section-label">Goed om te weten</div>
             <h1>
-              Servicevoorwaarden.
+              {/* Op een smalle telefoon past dit woord niet op één regel. */}
+              Service&shy;voorwaarden.
               <br />
               <span>Kort en duidelijk.</span>
             </h1>
@@ -49,7 +50,7 @@ export default function Voorwaarden() {
               je gegevens omgaan, lees je in ons{" "}
               <Link to="/privacy">privacybeleid</Link>.
             </p>
-            <p className="privacy-date">Laatst bijgewerkt: 25 november 2026</p>
+            <p className="privacy-date">Laatst bijgewerkt: 25 december 2026</p>
           </div>
         </section>
         <section className="section">
@@ -114,6 +115,11 @@ export default function Voorwaarden() {
                 </li>
                 <li>valse meldingen of misleidende merkaanmeldingen te doen.</li>
               </ul>
+              <p>
+                De cijfers, tabellen en grafiek van onze{" "}
+                <Link to="/onderzoek/werken-kortingscodes">kortingscodetest</Link> mag je wel
+                overnemen, als je Kortio als bron noemt.
+              </p>
               <h2 id="privacy-6">6. Merkaanmeldingen</h2>
               <p>
                 Meld je een merk of kortingscode aan, dan verklaar je dat je de
