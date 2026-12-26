@@ -2,11 +2,9 @@
 // Alleen toevoegen als de zoekterm echt anders is dan de naam in Kortio (bijv. "1608" voor "16/08"):
 // de slug en dus de URL blijven gelijk.
 const aliases: Record<string, string> = {
-  "db-journey": "Db",
   "aura-faith": "Aura and Faith",
   "flowfit": "Flowfit Activewear",
   "robotime": "Rolife",
-  "glas-eyewear": "GLAS",
   "waran-wear": "Waranwear",
   "lichtendirect": "Lichten Direct",
   "good-for-you": "Goodforyou",
