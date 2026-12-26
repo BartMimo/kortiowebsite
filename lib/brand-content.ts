@@ -2134,8 +2134,8 @@ export const brandContent: Record<string, BrandContent> = {
   },
   "lounge-underwear": {
     about:
-      "Lounge verkoopt ondergoed, lingerie en loungekleding, vooral voor vrouwen.",
-    checked: "2026-11-30",
+      "Lounge is een Brits merk dat ondergoed, lingerie en loungekleding verkoopt, vooral voor vrouwen.",
+    checked: "2026-12-26",
   },
   malelions: {
     about:
@@ -2285,10 +2285,27 @@ export const brandContent: Record<string, BrandContent> = {
       "Ninja verkoopt keukenapparaten, zoals airfryers, blenders en multicookers.",
     checked: "2026-11-30",
   },
+  kuyichi: {
+    about:
+      "Kuyichi is een kledingmerk met jeans, truien en T-shirts voor dames en heren, gemaakt van onder meer biologisch katoen en gerecyclede stoffen.",
+    shipping: {
+      text: "Verzenden binnen Nederland kost €4,95; vanaf €100 is het gratis.",
+      source: "https://kuyichi.com/nl/verzending-retourneren/",
+    },
+    returns: {
+      text: "Je kunt binnen 30 dagen na ontvangst retourneren. Een retour vanuit Nederland kost €6.",
+      source: "https://kuyichi.com/nl/verzending-retourneren/",
+    },
+    checked: "2026-12-26",
+  },
   nordvpn: {
     about:
-      "NordVPN verkoopt abonnementen op een VPN-dienst voor online privacy en beveiliging.",
-    checked: "2026-11-30",
+      "NordVPN is een VPN-dienst die je internetverkeer versleutelt en je IP-adres verbergt. Je kiest uit de pakketten Basic, Complete en Ultimate Max en gebruikt één account op 10 apparaten tegelijk.",
+    returns: {
+      text: "Je kunt je geld binnen 30 dagen terugvragen.",
+      source: "https://order.nordvpn.com/nl/payment/",
+    },
+    checked: "2026-12-26",
   },
   notino: {
     about:

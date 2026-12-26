@@ -60,9 +60,9 @@ export function offerKind(code: string | null | undefined): OfferKind {
   return "code";
 }
 // De dienst waarmee je laat zien dat je student bent.
-export function studentService(code: string | null | undefined): "UNiDAYS" | "SheerID" | null {
-  const service = code?.trim().match(/^via\s+(unidays|sheerid)$/i)?.[1]?.toLowerCase();
-  return service === "unidays" ? "UNiDAYS" : service === "sheerid" ? "SheerID" : null;
+export function studentService(code: string | null | undefined): "UNiDAYS" | "SheerID" | "Student Beans" | null {
+  const service = code?.trim().match(/^via\s+(unidays|sheerid|student beans)$/i)?.[1]?.toLowerCase();
+  return service === "unidays" ? "UNiDAYS" : service === "sheerid" ? "SheerID" : service ? "Student Beans" : null;
 }
 // "De studentenkorting van 15% via UNiDAYS liep niet toen we keken."
 export function pausedOffer(code: string | null | undefined, offer = ""): string {
@@ -96,6 +96,9 @@ export function shortOffers(discount: string | null | undefined, code: string | 
   // "12 boxen gratis verzending en 20% korting op je eerste box": het eerste deel past nog in een titel.
   const free = text.match(/^\d+ \p{L}+ gratis verzending/u)?.[0];
   if (free) return [free];
+  // "1 extra maand gratis (alleen bij 2 jaar)": bij een abonnement is de korting soms een langere looptijd.
+  const months = text.match(/^\d+ extra maand(?:en)? gratis/i)?.[0];
+  if (months) return [months];
   const amount = text.match(/^(?:tot )?(?:\d+(?:[.,]\d+)?%|€\d+(?:[.,]\d+)?)/i)?.[0];
   if (!amount) return [];
   const kind = offerKind(code);

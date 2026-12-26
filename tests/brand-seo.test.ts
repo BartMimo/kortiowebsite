@@ -192,6 +192,7 @@ test("an invitation link is not a code, and a student offer names the right serv
   assert.equal(isPlainCode("Klik op Website voor de link"), false);
   assert.equal(studentService("VIA SHEERID"), "SheerID");
   assert.equal(studentService("VIA UNIDAYS"), "UNiDAYS");
+  assert.equal(studentService("VIA STUDENT BEANS"), "Student Beans");
   assert.equal(studentService("UNIDAYS_NL26"), null);
   const nike = brandDescription(brand({ name: "Nike", code: "VIA SHEERID", discount_text: "10% Studentenkorting (Alleen studenten)" }), undefined, now);
   assert.match(nike, /^Nike kortingscode: 10% studentenkorting, via SheerID\./);

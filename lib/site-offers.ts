@@ -8,9 +8,10 @@ const offers: Record<string, [string, string]> = {
   // De app toont alleen wat nu te krijgen is; de merkpagina vertelt ook dat de studentenkorting niet liep.
   rituals: ["10% Korting op je eerste bestelling via de Rituals-app", "15% Studentenkorting via UNiDAYS"],
 };
-// De apps kennen alleen UNiDAYS als studentendienst en zouden "VIA SHEERID" als code laten kopiëren. In de database
+// De apps kennen alleen UNiDAYS als studentendienst en zouden "VIA SHEERID" of "VIA STUDENT BEANS" als code laten kopiëren. In de database
 // staat daarom een "Klik op Website"-tekst; de site noemt de dienst wel.
 const codes: Record<string, [string, string]> = {
+  "emma-sleep": ["Klik op Website voor de studentenkorting", "VIA STUDENT BEANS"],
   nike: ["Klik op Website voor de studentenkorting", "VIA SHEERID"],
   rituals: ["Klik op Website voor de app", "VIA UNIDAYS"],
 };
