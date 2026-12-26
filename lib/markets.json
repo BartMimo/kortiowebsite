@@ -2782,7 +2782,7 @@
   "locales": {
    "en": {
     "url": "https://goodforyouonline.nl/en",
-    "country": "US",
+    "country": "IE",
     "currency": "EUR",
     "before": 64.95,
     "after": 58.46,
@@ -2793,9 +2793,7 @@
      "AT",
      "FR",
      "ES",
-     "IE",
-     "GB",
-     "US"
+     "IE"
     ],
     "tested": "2026-12-26"
    },
@@ -2812,9 +2810,7 @@
      "AT",
      "FR",
      "ES",
-     "IE",
-     "GB",
-     "US"
+     "IE"
     ],
     "tested": "2026-12-26"
    }
