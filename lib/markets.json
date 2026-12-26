@@ -424,6 +424,90 @@
    }
   }
  },
+ "aura-faith": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://aurafaith.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 84.0,
+    "after": 75.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://aurafaith.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://aurafaith.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://aurafaith.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "axis-y": {
   "code": "WELCOME20",
   "locales": {
@@ -1015,6 +1099,90 @@
    }
   }
  },
+ "comics-kingdom": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://shop.comicskingdom.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 89.0,
+    "after": 80.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://shop.comicskingdom.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 84.4,
+    "after": 75.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://shop.comicskingdom.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 84.4,
+    "after": 75.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://shop.comicskingdom.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 84.4,
+    "after": 75.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "cycleur-de-luxe": {
   "code": "WELCOME10",
   "locales": {
@@ -1036,6 +1204,90 @@
      "US"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "db-journey": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://dbjourney.com/en-us",
+    "country": "US",
+    "currency": "USD",
+    "before": 17.0,
+    "after": 15.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://dbjourney.com/en-eu",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 19.0,
+    "after": 17.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://dbjourney.com/en-eu",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 19.0,
+    "after": 17.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://dbjourney.com/en-eu",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 19.0,
+    "after": 17.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
    }
   }
  },
@@ -1672,6 +1924,90 @@
    }
   }
  },
+ "flowfit": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://flowfitactivewear.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 76.0,
+    "after": 68.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://flowfitactivewear.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 70.95,
+    "after": 63.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://flowfitactivewear.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 70.95,
+    "after": 63.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://flowfitactivewear.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 70.95,
+    "after": 63.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "flowsteam": {
   "code": "STEAM",
   "locales": {
@@ -2193,6 +2529,89 @@
    }
   }
  },
+ "glas-eyewear": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.glaseyewear.se/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 25.0,
+    "after": 22.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://www.glaseyewear.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://www.glaseyewear.se/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 25.0,
+    "after": 22.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://www.glaseyewear.se/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 25.0,
+    "after": 22.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "gloverall": {
   "code": "WELCOME10",
   "locales": {
@@ -2355,6 +2774,49 @@
     ],
     "shop": "en",
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "good-for-you": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://goodforyouonline.nl/en",
+    "country": "US",
+    "currency": "EUR",
+    "before": 64.95,
+    "after": 58.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://goodforyouonline.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 64.95,
+    "after": 58.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
    }
   }
  },
@@ -3397,6 +3859,37 @@
      "US"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "lichtendirect": {
+  "code": "WELKOM10",
+  "locales": {
+   "en": {
+    "url": "https://lichtendirect.nl/en",
+    "country": "NL",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 80.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://lichtendirect.nl/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.95,
+    "after": 80.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE"
+    ],
+    "tested": "2026-12-26"
    }
   }
  },
@@ -4452,6 +4945,171 @@
    }
   }
  },
+ "retzo": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.retzo.pt/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 105.0,
+    "after": 94.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://www.retzo.pt/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 91.71,
+    "after": 82.54,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://www.retzo.pt/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 91.71,
+    "after": 82.54,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://www.retzo.pt/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 83.74,
+    "after": 75.37,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   }
+  }
+ },
+ "robotime": {
+  "code": "NEW10",
+  "locales": {
+   "en": {
+    "url": "https://www.robotimeonline.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 78.99,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://www.robotimeonline.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 72.95,
+    "after": 65.66,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://www.robotimeonline.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 72.95,
+    "after": 65.66,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://www.robotimeonline.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 72.95,
+    "after": 65.66,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "ryderwear": {
   "code": "WELCOME10",
   "locales": {
@@ -5475,6 +6133,79 @@
    }
   }
  },
+ "vanille-desire": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://vanilledesire.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 80.9,
+    "after": 72.81,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://vanilledesire.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.9,
+    "after": 72.81,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://vanilledesire.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.9,
+    "after": 72.81,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://vanilledesire.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.9,
+    "after": 72.81,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-26"
+   }
+  }
+ },
  "vedder-vedder": {
   "code": "VEDDER15",
   "locales": {
@@ -5544,6 +6275,171 @@
      "FR"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "waran-wear": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://waranwear.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 69.0,
+    "after": 62.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://waranwear.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 61.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://waranwear.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 61.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://waranwear.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 61.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   }
+  }
+ },
+ "wild-england": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://wildengland.uk/",
+    "country": "US",
+    "currency": "USD",
+    "before": 81.0,
+    "after": 72.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-26"
+   },
+   "de": {
+    "url": "https://wildengland.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "fr": {
+    "url": "https://wildengland.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
+   },
+   "es": {
+    "url": "https://wildengland.uk/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.95,
+    "after": 68.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-26"
    }
   }
  },
