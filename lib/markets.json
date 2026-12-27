@@ -1123,6 +1123,27 @@
    }
   }
  },
+ "clearwipe": {
+  "code": "BARTVANGEMERT",
+  "locales": {
+   "de": {
+    "url": "https://clearwipe.nl/de-de?ref=hsfvjosu",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 77.95,
+    "after": 70.16,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "colorful-standard": {
   "code": "WELCOME10",
   "locales": {

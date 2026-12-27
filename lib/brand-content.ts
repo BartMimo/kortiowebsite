@@ -3418,4 +3418,10 @@ export const brandContent: Record<string, BrandContent> = {
     returns: { text: "Je kunt binnen 30 dagen na ontvangst een retour aanvragen. Is er niets mis met de fiets, dan rekent de winkel €200 per e-bike en €100 per accu.", source: "https://engwe-bikes-eu.com/policies/refund-policy" },
     checked: "2026-12-27",
   },
+  "clearwipe": {
+    about: "Clearwipe verkoopt droogdoeken van microvezel en andere schoonmaakspullen voor de badkamer, keuken en ramen. De winkel is van het Amerikaanse Ecomvest LLC.",
+    shipping: { text: "Houd rekening met invoerkosten: je bestelling komt rechtstreeks van een leverancier in het buitenland en volgens de winkel betaal jij eventuele invoer-btw, douanerechten en inklaringskosten. Verzending is gratis boven €25 en duurt gemiddeld 6 tot 10 werkdagen.", source: "https://clearwipe.nl/policies/shipping-policy" },
+    returns: { text: "Je kunt ongebruikte producten binnen 30 dagen na aankoop terugsturen in de originele verpakking. De winkel betaalt de retourzending; vraag eerst per e-mail een retourlabel aan.", source: "https://clearwipe.nl/policies/refund-policy" },
+    checked: "2026-12-27",
+  },
 };
