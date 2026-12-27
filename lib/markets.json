@@ -97,6 +97,68 @@
    }
   }
  },
+ "aesthetic-posters": {
+  "code": "BARTVANGEMERT10",
+  "locales": {
+   "de": {
+    "url": "https://aesthetic-posters.de/?ref=zlcbkoow",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 109.98,
+    "after": 98.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://aesthetic-posters.fr/?ref=zlcbkoow",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 109.98,
+    "after": 98.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://aesthetic-posters.es/?ref=zlcbkoow",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 109.98,
+    "after": 98.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "air-up": {
   "code": "WELCOME15",
   "locales": {
@@ -707,6 +769,28 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "bima-nails": {
+  "code": "BARTVANGEMERT",
+  "locales": {
+   "de": {
+    "url": "https://bimanails.de/?ref=azkitsgb",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 65.85,
+    "after": 59.27,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
    }
   }
  },
@@ -1616,6 +1700,83 @@
      "FR"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "engwe": {
+  "code": "BARTVANGEMERT",
+  "locales": {
+   "en": {
+    "url": "https://engwe-bikes-eu.com/?ref=nzgwvttd",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 599.0,
+    "after": 539.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://engwe-bikes-eu.com/de?ref=nzgwvttd",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 599.0,
+    "after": 539.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://engwe-bikes-eu.com/fr?ref=nzgwvttd",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 599.0,
+    "after": 539.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://engwe-bikes-eu.com/es?ref=nzgwvttd",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 599.0,
+    "after": 539.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-27"
    }
   }
  },
@@ -3578,11 +3739,11 @@
   "code": "KORTING10",
   "locales": {
    "en": {
-    "url": "https://kinderkleding.nl/en",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 60.0,
-    "after": 54.0,
+    "url": "https://kinderkleding.nl/en?ref=lbnflrgo",
+    "country": "US",
+    "currency": "USD",
+    "before": 77.0,
+    "after": 69.3,
     "works": [
      "NL",
      "BE",
@@ -3591,12 +3752,13 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-27"
    },
    "de": {
-    "url": "https://kinderkleding.nl/de",
+    "url": "https://kinderkleding.nl/de?ref=lbnflrgo",
     "country": "DE",
     "currency": "EUR",
     "before": 69.99,
@@ -3609,12 +3771,13 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-27"
    },
    "es": {
-    "url": "https://kinderkleding.nl/es",
+    "url": "https://kinderkleding.nl/es?ref=lbnflrgo",
     "country": "ES",
     "currency": "EUR",
     "before": 69.99,
@@ -3627,9 +3790,10 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-27"
    }
   }
  },
@@ -4539,7 +4703,7 @@
   "code": "WELKOM10",
   "locales": {
    "en": {
-    "url": "https://nolimithair.nl/en",
+    "url": "https://nolimithair.nl/en?ref=udinkecr",
     "country": "US",
     "currency": "USD",
     "before": 88.0,
@@ -4555,10 +4719,10 @@
      "GB",
      "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-27"
    },
    "de": {
-    "url": "https://nolimithair.nl/de",
+    "url": "https://nolimithair.nl/de?ref=udinkecr",
     "country": "DE",
     "currency": "EUR",
     "before": 66.12,
@@ -4571,9 +4735,10 @@
      "FR",
      "ES",
      "IE",
-     "GB"
+     "GB",
+     "US"
     ],
-    "tested": "2026-12-24"
+    "tested": "2026-12-27"
    }
   }
  },
@@ -5279,6 +5444,79 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "santa-s-light-shop": {
+  "code": "BARTVANGEMERT",
+  "locales": {
+   "en": {
+    "url": "https://santaslightshop.eu/?ref=qzqxjemi",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://santaslightshop.de/?ref=qzqxjemi",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://santaslightshop.fr/?ref=qzqxjemi",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://santaslightshop.es/?ref=qzqxjemi",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
    }
   }
  },

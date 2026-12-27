@@ -600,5 +600,25 @@
  },
  "good-for-you": {
   "de": "Good For You ist ein niederländischer Shop für Nahrungsergänzung, Vitamine, Mineralstoffe und Naturkosmetik. Der Versand nach Deutschland kostet 7,95 € und ist ab 60 € gratis."
+ },
+ "aesthetic-posters": {
+  "de": "Aesthetic Posters verkauft Poster zu Manga, Filmen, Musik, Autos und Sport. Du kannst auch ein eigenes Foto als Poster drucken lassen.",
+  "fr": "Aesthetic Posters vend des posters sur les mangas, les films, la musique, les voitures et le sport. Vous pouvez aussi faire imprimer votre propre photo.",
+  "es": "Aesthetic Posters vende pósteres de manga, cine, música, coches y deporte. También puedes imprimir tu propia foto como póster."
+ },
+ "bima-nails": {
+  "de": "BIMA Nails verkauft Press-on-Nägel, Gelnagelsticker und Nagelfolien, mit denen du deine Nägel zu Hause selbst machst."
+ },
+ "engwe": {
+  "en": "ENGWE sells electric bikes: folding bikes, city bikes and fat-tyre bikes, plus batteries and accessories.",
+  "de": "ENGWE verkauft E-Bikes: Klappräder, Stadträder und Fatbikes, dazu Akkus und Zubehör.",
+  "fr": "ENGWE vend des vélos électriques : vélos pliants, vélos de ville et fatbikes, ainsi que des batteries et des accessoires.",
+  "es": "ENGWE vende bicicletas eléctricas: plegables, urbanas y de rueda ancha, además de baterías y accesorios."
+ },
+ "santa-s-light-shop": {
+  "en": "Santa's Light Shop sells outdoor Christmas lighting: LED motifs, string lights, 3D stars and Christmas villages. Orders ship from a warehouse in Sweden, with VAT included within the EU.",
+  "de": "Santa's Light Shop verkauft Weihnachtsbeleuchtung für draußen: LED-Motive, Lichterketten, 3D-Sterne und Weihnachtsdörfer. Der Versand erfolgt aus einem Lager in Schweden.",
+  "fr": "Santa's Light Shop vend des illuminations de Noël pour l'extérieur : motifs LED, guirlandes lumineuses, étoiles 3D et villages de Noël. Les commandes partent d'un entrepôt en Suède.",
+  "es": "Santa's Light Shop vende iluminación navideña para exterior: figuras LED, guirnaldas de luces, estrellas 3D y pueblos navideños. Los pedidos salen de un almacén en Suecia."
  }
 }

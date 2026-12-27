@@ -3374,4 +3374,48 @@ export const brandContent: Record<string, BrandContent> = {
     savings: [{ text: "De code geldt eenmalig per klant, zonder minimumbedrag, en gaat niet samen met andere kortingscodes.", source: "https://goodforyouonline.nl/" }],
     checked: "2026-12-26",
   },
+  "sneakermood": {
+    about: "SneakerMood verkoopt sneakers en streetwear van merken als Nike, Air Jordan en Essentials. De winkel levert uit eigen voorraad en via Europese leveranciers en wederverkopers.",
+    shipping: { text: "Verzending kost €3,95 in Nederland en €4,95 in België, en is gratis vanaf €180. De levertijd is 2 tot 14 werkdagen.", source: "https://sneakermood.eu/policies/shipping-policy" },
+    returns: { text: "Je hebt 14 dagen bedenktijd. De retourkosten zijn voor jou; een retourlabel van de winkel kost €14,95.", source: "https://sneakermood.eu/policies/refund-policy" },
+    checked: "2026-12-27",
+  },
+  "ecoflow": {
+    about: "EcoFlow verkoopt draagbare energiestations, zonnepanelen, thuisbatterijen en powerbanks, voor thuis en onderweg.",
+    shipping: { text: "Verzending is gratis in de meeste EU-landen. Bestellingen worden meestal binnen 3 tot 7 werkdagen geleverd.", source: "https://nl.ecoflow.com/pages/shipping-policy" },
+    returns: { text: "Je kunt binnen 30 dagen na ontvangst een retour aanvragen. Bij bedenktijd betaal je de verzendkosten en 1,5% tot 2,6% transactiekosten.", source: "https://nl.ecoflow.com/pages/refund-policy" },
+    checked: "2026-12-27",
+  },
+  "inktweb": {
+    about: "Inktweb.nl uit Alkmaar verkoopt sinds 2009 inktcartridges, toners, papier en labels, van printermerken en van het eigen huismerk FLWR.",
+    shipping: { text: "Verzending kost €4,95 in Nederland en €6,95 in België.", source: "https://www.inktweb.nl/informatie/bestelling-levering/" },
+    returns: { text: "Je hebt 14 dagen bedenktijd. Een cartridge of toner waarvan de verzegeling open is, neemt de winkel niet terug.", source: "https://www.inktweb.nl/help/retouren-ruilen/algemene-retourvoorwaarden/" },
+    savings: [{ text: "Nieuwe abonnees van de nieuwsbrief krijgen minstens 10% korting op huismerkartikelen.", source: "https://www.inktweb.nl/informatie/kortingscode/" }],
+    checked: "2026-12-27",
+  },
+  "bima-nails": {
+    about: "BIMA Nails verkoopt press-on nagels, gellakstickers en nagelwraps waarmee je thuis zelf je nagels doet.",
+    shipping: { text: "Verzending kost €4,25 in Nederland en €6,95 in België. In België is verzending gratis vanaf €100.", source: "https://bimanails.nl/policies/shipping-policy" },
+    returns: { text: "Je kunt binnen 14 dagen na ontvangst retourneren, in de originele verpakking. De verzendkosten van de retour zijn voor jou.", source: "https://bimanails.nl/policies/refund-policy" },
+    savings: [{ text: "Wie zich inschrijft voor de nieuwsbrief krijgt 10% korting.", source: "https://bimanails.nl/" }],
+    checked: "2026-12-27",
+  },
+  "santa-s-light-shop": {
+    about: "Santa's Light Shop verkoopt kerstverlichting voor buiten: LED-figuren, lichtslingers, 3D-sterren en kerstdorpen. De winkel is van het Noorse LE Trading AS.",
+    shipping: { text: "Bestellingen worden verzonden vanuit een magazijn in Zweden, met DPD en PostNord. Binnen de EU is de btw inbegrepen en betaal je geen douanekosten.", source: "https://santaslightshop.nl/policies/shipping-policy" },
+    returns: { text: "Je kunt ongebruikte artikelen binnen 14 dagen terugsturen naar Zweden. De retourkosten zijn voor jou.", source: "https://santaslightshop.nl/policies/shipping-policy" },
+    checked: "2026-12-27",
+  },
+  "aesthetic-posters": {
+    about: "Aesthetic Posters verkoopt posters van onder meer manga, films, muziek, auto's en sport. Je kunt ook een eigen foto of tekening als poster laten drukken.",
+    shipping: { text: "Verzending is gratis vanaf €39. Je bestelling wordt binnen 3 werkdagen klaargemaakt en daarna binnen 5 tot 7 werkdagen geleverd.", source: "https://aesthetic-posters.nl/policies/shipping-policy" },
+    returns: { text: "Je hebt 14 dagen na ontvangst om een retour te melden. De verzendkosten van de retour zijn voor jou.", source: "https://aesthetic-posters.nl/policies/refund-policy" },
+    checked: "2026-12-27",
+  },
+  "engwe": {
+    about: "ENGWE verkoopt elektrische fietsen: vouwfietsen, stadsfietsen en fatbikes, met accu's en accessoires.",
+    shipping: { text: "Verzending naar Nederland is gratis. De geschatte levertijd is 7 tot 10 werkdagen.", source: "https://engwe-bikes-eu.com/nl/policies/shipping-policy" },
+    returns: { text: "Je kunt binnen 30 dagen na ontvangst een retour aanvragen. Is er niets mis met de fiets, dan rekent de winkel €200 per e-bike en €100 per accu.", source: "https://engwe-bikes-eu.com/policies/refund-policy" },
+    checked: "2026-12-27",
+  },
 };
