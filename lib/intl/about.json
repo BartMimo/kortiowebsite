@@ -623,5 +623,65 @@
  },
  "clearwipe": {
   "de": "Clearwipe verkauft Trockentücher aus Mikrofaser und weitere Putzhelfer für Bad, Küche und Fenster. Die Ware kommt direkt von einem Lieferanten im Ausland. Laut Shop zahlst du mögliche Einfuhrumsatzsteuer, Zoll und Abfertigungskosten selbst."
+ },
+ "petrusse": {
+  "en": "Petrusse is a French brand from Bordeaux that makes scarves and stoles in silk, cashmere, wool and cotton.",
+  "de": "Petrusse ist eine französische Marke aus Bordeaux für Tücher und Stolen aus Seide, Kaschmir, Wolle und Baumwolle.",
+  "fr": "Petrusse est une marque bordelaise de foulards et d'étoles en soie, cachemire, laine et coton.",
+  "es": "Petrusse es una marca francesa de Burdeos que hace pañuelos y estolas de seda, cachemira, lana y algodón."
+ },
+ "stubbrn": {
+  "en": "Stubbrn is a Madrid activewear brand for women: sports bras, tops, leggings and shorts, made in Portugal from Italian fabric. Check the delivery fee first: on a small order it can be more than the discount.",
+  "de": "Stubbrn ist eine Marke aus Madrid für Damen-Sportbekleidung: Sport-BHs, Tops, Leggings und Shorts, hergestellt in Portugal aus italienischem Stoff. Der Shop ist auf Englisch. In unserem Test kostete der Versand nach Deutschland 8,99 €.",
+  "fr": "Stubbrn est une marque madrilène de vêtements de sport pour femme : brassières, hauts, leggings et shorts, fabriqués au Portugal dans un tissu italien. La boutique est en anglais. Dans notre test, la livraison en France coûtait 7,99 €.",
+  "es": "Stubbrn es una marca madrileña de ropa deportiva para mujer: sujetadores deportivos, tops, leggings y shorts, hechos en Portugal con tejido italiano. La tienda está en inglés. En nuestra prueba, el envío a España costaba 4,99 €."
+ },
+ "rewired": {
+  "en": "Rewired is a British brand selling trucker caps, baseball caps, beanies and hoodies. Orders ship from the UK, so import charges may apply elsewhere.",
+  "de": "Rewired ist eine britische Marke für Trucker-Caps, Baseballcaps, Mützen und Hoodies. Der Shop ist auf Englisch. Der Versand erfolgt aus Großbritannien, daher können Einfuhrkosten anfallen.",
+  "fr": "Rewired est une marque britannique de casquettes trucker, casquettes de baseball, bonnets et sweats à capuche. La boutique est en anglais. Les colis partent du Royaume-Uni : des frais d'importation sont possibles.",
+  "es": "Rewired es una marca británica de gorras trucker, gorras de béisbol, gorros y sudaderas con capucha. La tienda está en inglés. Los pedidos salen del Reino Unido, así que puede haber gastos de importación."
+ },
+ "le-rivage-paris": {
+  "en": "Le Rivage Paris is a French vegan skincare brand built around red algae and co-founded by a pharmacist. It delivers within Europe, but not to the UK or the US.",
+  "de": "Le Rivage Paris ist eine französische Marke für vegane Gesichtspflege mit Rotalge. Der Shop ist auf Englisch. In unserem Test kostete der Versand nach Deutschland 9,90 €.",
+  "fr": "Le Rivage Paris est une marque française de soins du visage vegan à l'algue rouge. La boutique est en français.",
+  "es": "Le Rivage Paris es una marca francesa de cuidado facial vegano con alga roja. La tienda está en inglés."
+ },
+ "swedish-linens": {
+  "en": "Swedish Linens is a Swedish brand selling bedding made from 100% GOTS-certified organic cotton.",
+  "de": "Swedish Linens ist eine schwedische Marke für Bettwäsche aus 100 % GOTS-zertifizierter Bio-Baumwolle. Der Shop ist auf Englisch.",
+  "fr": "Swedish Linens est une marque suédoise de linge de lit en coton 100 % biologique certifié GOTS. La boutique est en anglais.",
+  "es": "Swedish Linens es una marca sueca de ropa de cama de algodón 100 % ecológico con certificado GOTS. La tienda está en inglés."
+ },
+ "artdesigna": {
+  "en": "Artdesigna is a Vienna-based shop for wall art on glass, canvas, wood and metal. Delivery is free. Its policy only offers refunds for damaged, faulty or wrong items.",
+  "de": "Artdesigna aus Wien verkauft Wandbilder auf Glas, Leinwand, Holz und Metall. Der Versand ist kostenlos. Geld zurück gibt es laut Shop nur bei Schäden, Mängeln oder Falschlieferung. Der Shop ist auf Englisch.",
+  "fr": "Artdesigna, basée à Vienne, vend des décorations murales sur verre, toile, bois et métal. La livraison est gratuite. Selon ses conditions, la boutique ne rembourse qu'en cas de dommage, de défaut ou d'erreur de livraison. La boutique est en anglais.",
+  "es": "Artdesigna, con sede en Viena, vende decoración de pared sobre vidrio, lienzo, madera y metal. El envío es gratuito. Según sus condiciones, solo devuelve el dinero si el producto llega dañado, defectuoso o equivocado. La tienda está en inglés."
+ },
+ "casecraft": {
+  "en": "CaseCraft is a Polish shop selling phone cases for iPhone 13 to iPhone 18. Each case is printed to order, so you can't return it if you change your mind.",
+  "de": "CaseCraft ist ein polnischer Shop für Handyhüllen vom iPhone 13 bis zum iPhone 18. Jede Hülle wird erst nach der Bestellung bedruckt und kann bei Nichtgefallen nicht zurückgegeben werden. Der Shop ist auf Englisch.",
+  "fr": "CaseCraft est une boutique polonaise de coques pour iPhone 13 à iPhone 18. Chaque coque est imprimée à la commande et ne peut pas être retournée si vous changez d'avis. La boutique est en anglais.",
+  "es": "CaseCraft es una tienda polaca de fundas para iPhone 13 a iPhone 18. Cada funda se imprime por encargo y no se puede devolver si cambias de opinión. La tienda está en inglés."
+ },
+ "urbanic": {
+  "en": "Urbanic is an Italian vegan skincare brand, with products such as eye cream and face cream.",
+  "de": "Urbanic ist eine italienische Marke für vegane Hautpflege, zum Beispiel Augencreme und Gesichtscreme. Der Shop ist auf Englisch. Der Versand nach Deutschland kostet 3,90 € und ist über 59,90 € gratis.",
+  "fr": "Urbanic est une marque italienne de soins vegan, comme des crèmes pour les yeux et le visage. La boutique est en anglais. La livraison en France coûte 3,90 € et est gratuite au-delà de 59,90 €.",
+  "es": "Urbanic es una marca italiana de cosmética vegana, con productos como contorno de ojos y crema facial. La tienda está en inglés. El envío a España cuesta 3,90 € y es gratis en pedidos de más de 59,90 €."
+ },
+ "christies-cashmere": {
+  "en": "Christies Cashmere is a Scottish shop selling jumpers, scarves and hats in cashmere, merino and lambswool. In our test, UK delivery was free.",
+  "de": "Christies Cashmere ist ein schottischer Shop für Pullover, Schals und Mützen aus Kaschmir, Merino und Lammwolle. Der Shop ist auf Englisch. Einfuhrumsatzsteuer und Zoll zahlst du selbst.",
+  "fr": "Christies Cashmere est une boutique écossaise de pulls, écharpes et bonnets en cachemire, mérinos et laine d'agneau. La boutique est en anglais. La TVA à l'importation et les droits de douane sont à votre charge.",
+  "es": "Christies Cashmere es una tienda escocesa de jerséis, bufandas y gorros de cachemira, merino y lana de cordero. La tienda está en inglés. El IVA de importación y los aranceles corren de tu cuenta."
+ },
+ "linenstill": {
+  "en": "Linenstill sells linen clothing for women and accessories. The company is based in Hong Kong and prices are in US dollars.",
+  "de": "Linenstill verkauft Damenkleidung aus Leinen und Accessoires. Die Firma sitzt in Hongkong, die Preise sind in US-Dollar. Der Shop ist auf Englisch.",
+  "fr": "Linenstill vend des vêtements en lin pour femme et des accessoires. L'entreprise est basée à Hong Kong et les prix sont en dollars. La boutique est en anglais.",
+  "es": "Linenstill vende ropa de lino para mujer y accesorios. La empresa está en Hong Kong y los precios están en dólares. La tienda está en inglés."
  }
 }

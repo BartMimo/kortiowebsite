@@ -447,6 +447,90 @@
    }
   }
  },
+ "artdesigna": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://eu.artdesigna.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 154.5,
+    "after": 139.05,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://eu.artdesigna.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 144.95,
+    "after": 130.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://eu.artdesigna.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 144.95,
+    "after": 130.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://eu.artdesigna.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 144.95,
+    "after": 130.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "athletic-bee": {
   "code": "WELCOME10",
   "locales": {
@@ -1055,6 +1139,90 @@
    }
   }
  },
+ "casecraft": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://casecraft.store/",
+    "country": "US",
+    "currency": "USD",
+    "before": 89.98,
+    "after": 80.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://casecraft.store/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 85.9,
+    "after": 77.31,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://casecraft.store/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 85.9,
+    "after": 77.31,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://casecraft.store/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 85.9,
+    "after": 77.31,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "catwalk-junkie": {
   "code": "kortio5%",
   "locales": {
@@ -1074,6 +1242,90 @@
      "IE"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "christies-cashmere": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://christiescashmere.co.uk/",
+    "country": "US",
+    "currency": "USD",
+    "before": 102.0,
+    "after": 91.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://christiescashmere.co.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://christiescashmere.co.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://christiescashmere.co.uk/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 84.95,
+    "after": 76.46,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
    }
   }
  },
@@ -3966,6 +4218,81 @@
    }
   }
  },
+ "le-rivage-paris": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://lerivageparis.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 64.9,
+    "after": 58.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://lerivageparis.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 64.9,
+    "after": 58.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://lerivageparis.com",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 64.9,
+    "after": 58.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://lerivageparis.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 64.9,
+    "after": 58.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "licentie2go": {
   "code": "WELKOM10",
   "locales": {
@@ -4094,6 +4421,90 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "linenstill": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://linenstill.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://linenstill.com/",
+    "country": "DE",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://linenstill.com/",
+    "country": "FR",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://linenstill.com/",
+    "country": "ES",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
    }
   }
  },
@@ -5004,6 +5415,87 @@
    }
   }
  },
+ "petrusse": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.petrusse.com/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 95.0,
+    "after": 85.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://www.petrusse.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://www.petrusse.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://www.petrusse.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "pink-gellac": {
   "code": "ROSALIE10",
   "locales": {
@@ -5207,6 +5699,90 @@
      "US"
     ],
     "tested": "2026-12-26"
+   }
+  }
+ },
+ "rewired": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://rewiredclothing.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 72.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://rewiredclothing.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 57.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://rewiredclothing.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 57.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://rewiredclothing.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 67.95,
+    "after": 57.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
    }
   }
  },
@@ -5988,6 +6564,90 @@
    }
   }
  },
+ "stubbrn": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.stubbrn.co/",
+    "country": "US",
+    "currency": "USD",
+    "before": 125.0,
+    "after": 112.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://www.stubbrn.co/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://www.stubbrn.co/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://www.stubbrn.co/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   }
+  }
+ },
  "superdry": {
   "code": "EXTRA10",
   "locales": {
@@ -6116,6 +6776,90 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "swedish-linens": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.swedishlinens.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 78.0,
+    "after": 70.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://www.swedishlinens.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 70.0,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://www.swedishlinens.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 70.0,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://www.swedishlinens.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 70.0,
+    "after": 63.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
    }
   }
  },
@@ -6301,6 +7045,86 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "urbanic": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.urbanic-cosmetics.com/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 62.0,
+    "after": 55.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-27"
+   },
+   "de": {
+    "url": "https://www.urbanic-cosmetics.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 72.0,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "fr": {
+    "url": "https://www.urbanic-cosmetics.com/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 72.0,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
+   },
+   "es": {
+    "url": "https://www.urbanic-cosmetics.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 72.0,
+    "after": 64.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-27"
    }
   }
  },
