@@ -97,12 +97,11 @@ export function brandAlternates(slug: string, available: string | undefined): Al
 // Voor bezoekers met een andere taal: Engels als dat er is, anders Nederlands.
 export const xDefault = (a: Alternates) => a.en ?? a.nl;
 // In welke winkel is de app in de landen van deze taal te downloaden? Alleen dan verschijnt die appknop.
-// Google Play: 4.1.0 live in alle acht landen (gecontroleerd 25 december 2026). Apple: 4.1.0 wacht nog op
-// goedkeuring; zet ios per taal op true zodra de app daar in de App Store staat.
+// Google Play (25 december 2026) en App Store (27 december 2026): 4.1.0 live in alle acht landen.
 export const appAvailable: Record<Locale, { ios: boolean; android: boolean }> = {
   nl: { ios: true, android: true },
-  en: { ios: false, android: true },
-  de: { ios: false, android: true },
-  fr: { ios: false, android: true },
-  es: { ios: false, android: true },
+  en: { ios: true, android: true },
+  de: { ios: true, android: true },
+  fr: { ios: true, android: true },
+  es: { ios: true, android: true },
 };
