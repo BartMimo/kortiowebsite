@@ -215,6 +215,90 @@
    }
   }
  },
+ "alive-leather": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://aliveleather.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 14.99,
+    "after": 13.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://aliveleather.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 14.25,
+    "after": 12.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://aliveleather.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 14.25,
+    "after": 12.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://aliveleather.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 14.25,
+    "after": 12.83,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
  "amori-mori": {
   "code": "WELCOME10",
   "locales": {
@@ -528,6 +612,82 @@
     ],
     "shop": "en",
     "tested": "2026-12-27"
+   }
+  }
+ },
+ "atelier-vesper": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.ateliervesper.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 111.0,
+    "after": 99.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://www.ateliervesper.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 111.0,
+    "after": 99.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://www.ateliervesper.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 111.0,
+    "after": 99.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://www.ateliervesper.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 111.0,
+    "after": 99.9,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
    }
   }
  },
@@ -3493,6 +3653,174 @@
    }
   }
  },
+ "helloloomi": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://helloloomi.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 88.0,
+    "after": 79.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://helloloomi.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://helloloomi.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://helloloomi.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.99,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
+ "henryka": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.henryka.co.uk/",
+    "country": "US",
+    "currency": "USD",
+    "before": 106.0,
+    "after": 95.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://www.henryka.co.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 98.95,
+    "after": 89.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://www.henryka.co.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 98.95,
+    "after": 89.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://www.henryka.co.uk/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 98.95,
+    "after": 89.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
  "hexlox": {
   "code": "WELCOME10",
   "locales": {
@@ -3814,6 +4142,89 @@
    }
   }
  },
+ "inanlou": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://inanlou.com/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 570.0,
+    "after": 513.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://inanlou.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 570.0,
+    "after": 513.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://inanlou.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 570.0,
+    "after": 513.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://inanlou.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 570.0,
+    "after": 513.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
  "iscooter": {
   "code": "ISC5%",
   "locales": {
@@ -4005,6 +4416,87 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "keratinova": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://keratinova.com/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 115.0,
+    "after": 103.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://keratinova.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 115.0,
+    "after": 103.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://keratinova.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 115.0,
+    "after": 103.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://keratinova.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 115.0,
+    "after": 103.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
    }
   }
  },
@@ -4656,6 +5148,69 @@
      "IE"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "medik8": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://us.medik8.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 80.0,
+    "after": 68.0,
+    "works": [
+     "NL",
+     "BE",
+     "FR",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28",
+    "urls": {
+     "GB": "https://www.medik8.com/",
+     "NL": "https://nl.medik8.com/en",
+     "BE": "https://nl.medik8.com/en",
+     "FR": "https://eu.medik8.com/",
+     "IE": "https://eu.medik8.com/"
+    }
+   },
+   "de": {
+    "url": "https://de.medik8.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 68.0,
+    "works": [
+     "NL",
+     "DE",
+     "AT"
+    ],
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://fr.medik8.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 68.0,
+    "works": [
+     "FR"
+    ],
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://es.medik8.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 68.0,
+    "works": [
+     "ES"
+    ],
+    "tested": "2026-12-28"
    }
   }
  },
@@ -5600,6 +6155,90 @@
    }
   }
  },
+ "printworks": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://printworksmarket.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 85.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://printworksmarket.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://printworksmarket.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://printworksmarket.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
  "proglow": {
   "code": "PROGLOW10",
   "locales": {
@@ -6225,6 +6864,90 @@
    }
   }
  },
+ "shesha-ayurveda": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://int.sheshaayurveda.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://int.sheshaayurveda.com/",
+    "country": "DE",
+    "currency": "USD",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://int.sheshaayurveda.com/",
+    "country": "FR",
+    "currency": "USD",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://int.sheshaayurveda.com/",
+    "country": "ES",
+    "currency": "USD",
+    "before": 100.0,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   }
+  }
+ },
  "shop-at-lot": {
   "code": "marlon15",
   "locales": {
@@ -6394,6 +7117,90 @@
      "IE"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "smilla-brav": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.smillabrav.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 82.0,
+    "after": 73.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://www.smillabrav.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://www.smillabrav.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://www.smillabrav.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
    }
   }
  },
@@ -6967,6 +7774,90 @@
     ],
     "shop": "en",
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "the-unrivaled-brand": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://theunrivaledbrand.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 85.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-28"
+   },
+   "de": {
+    "url": "https://theunrivaledbrand.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.95,
+    "after": 72.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "fr": {
+    "url": "https://theunrivaledbrand.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.95,
+    "after": 72.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
+   },
+   "es": {
+    "url": "https://theunrivaledbrand.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.95,
+    "after": 72.86,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-28"
    }
   }
  },

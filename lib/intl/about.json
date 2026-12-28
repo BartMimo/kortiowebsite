@@ -683,5 +683,71 @@
   "de": "Linenstill verkauft Damenkleidung aus Leinen und Accessoires. Die Firma sitzt in Hongkong, die Preise sind in US-Dollar. Der Shop ist auf Englisch.",
   "fr": "Linenstill vend des vêtements en lin pour femme et des accessoires. L'entreprise est basée à Hong Kong et les prix sont en dollars. La boutique est en anglais.",
   "es": "Linenstill vende ropa de lino para mujer y accesorios. La empresa está en Hong Kong y los precios están en dólares. La tienda está en inglés."
+ },
+ "medik8": {
+  "en": "Medik8 is a British skincare brand with vitamin C and vitamin A serums and creams. In our test the code worked on the Daily Radiance Vitamin C cream, but not on discounted sets.",
+  "de": "Medik8 ist eine britische Hautpflegemarke mit Seren und Cremes mit Vitamin C und Vitamin A. In unserem Test galt der Code für die Creme Daily Radiance Vitamin C, nicht für reduzierte Sets.",
+  "fr": "Medik8 est une marque britannique de soins de la peau, avec des sérums et crèmes à la vitamine C et à la vitamine A. Dans notre test, le code valait pour la crème Daily Radiance Vitamin C, pas pour les coffrets en promotion.",
+  "es": "Medik8 es una marca británica de cuidado de la piel, con sérums y cremas con vitamina C y vitamina A. En nuestra prueba, el código funcionó con la crema Daily Radiance Vitamin C, pero no con los sets rebajados."
+ },
+ "henryka": {
+  "en": "Henryka is a jewellery brand from Hereford, England. It sells sterling silver and amber pieces made in workshops in Poland. Delivery costs £3.99 in the UK and £15 to the US.",
+  "de": "Henryka ist eine Schmuckmarke aus Hereford in England. Der Schmuck aus Silber und Bernstein entsteht in Werkstätten in Polen. Der Versand in die EU kostet 10 £, dazu können Einfuhrkosten kommen. Der Shop ist auf Englisch.",
+  "fr": "Henryka est une marque de bijoux de Hereford, en Angleterre. Ses pièces en argent et en ambre sont fabriquées dans des ateliers en Pologne. La livraison vers l'UE coûte 10 £, et des frais d'importation peuvent s'ajouter. La boutique est en anglais.",
+  "es": "Henryka es una marca de joyas de Hereford, Inglaterra. Sus piezas de plata y ámbar se hacen en talleres de Polonia. El envío a la UE cuesta 10 £ y puede haber gastos de importación. La tienda está en inglés."
+ },
+ "smilla-brav": {
+  "en": "Smilla Brav is a German jewellery brand from Heidelberg with handmade earrings, necklaces and rings. In our test, delivery cost €28 to the UK and about €35 to the US. It is free above €250.",
+  "de": "Smilla Brav ist eine Schmuckmarke aus Heidelberg mit handgefertigten Ohrringen, Ketten und Ringen. In Deutschland ist der Versand ab 30 € kostenlos, darunter kostet er 6,95 €. Der Shop ist auf Englisch.",
+  "fr": "Smilla Brav est une marque de bijoux allemande de Heidelberg : boucles d'oreilles, colliers et bagues faits main. La livraison en Europe coûte 16 €, plus que la remise sur une petite commande. Elle est offerte dès 250 €. La boutique est en anglais.",
+  "es": "Smilla Brav es una marca alemana de joyas de Heidelberg, con pendientes, collares y anillos hechos a mano. El envío en Europa cuesta 16 €, más que el descuento en un pedido pequeño. Es gratis desde 250 €. La tienda está en inglés."
+ },
+ "inanlou": {
+  "en": "Inanlou is an independent watch brand from Dubai, founded in 2017 by designer Tara Inanlou. Shipping is free worldwide; return shipping to Dubai is at your own cost.",
+  "de": "Inanlou ist eine unabhängige Uhrenmarke aus Dubai, 2017 von der Designerin Tara Inanlou gegründet. Der Versand ist weltweit kostenlos, die Rücksendung nach Dubai zahlst du selbst. Der Shop ist auf Englisch.",
+  "fr": "Inanlou est une marque de montres indépendante de Dubaï, créée en 2017 par Tara Inanlou. La livraison est offerte dans le monde entier ; le retour vers Dubaï est à votre charge.",
+  "es": "Inanlou es una marca de relojes independiente de Dubái, creada en 2017 por Tara Inanlou. El envío es gratis a todo el mundo; la devolución a Dubái corre de tu cuenta. La tienda está en inglés."
+ },
+ "alive-leather": {
+  "en": "Alive Leather is an American brand with leather bags for work, travel and every day. In our test, shipping was free to the UK and the US, and the code also worked on sale items.",
+  "de": "Alive Leather ist eine amerikanische Marke für Ledertaschen für Arbeit, Reise und Alltag. In unserem Test war der Versand kostenlos und der Code galt auch für reduzierte Taschen. Der Shop ist auf Englisch.",
+  "fr": "Alive Leather est une marque américaine de sacs en cuir pour le travail, les voyages et le quotidien. Dans notre test, la livraison était offerte et le code valait aussi pour les sacs en promotion. La boutique est en anglais.",
+  "es": "Alive Leather es una marca estadounidense de bolsos de cuero para el trabajo, los viajes y el día a día. En nuestra prueba, el envío era gratis y el código también valía para bolsos rebajados. La tienda está en inglés."
+ },
+ "helloloomi": {
+  "en": "HelloLoomi is a Dutch shop with merino wool baby clothes, wooden Montessori toys and nursery items. In our test, delivery cost €34.95 to the UK and €39.95 to the US, duties included.",
+  "de": "HelloLoomi ist ein niederländischer Shop mit Babykleidung aus Merinowolle, Montessori-Spielzeug aus Holz und Babyzimmer-Zubehör. In unserem Test kostete der Versand nach Deutschland 14,95 €. Der Shop ist auf Englisch.",
+  "fr": "HelloLoomi est une boutique néerlandaise : vêtements bébé en laine mérinos, jouets Montessori en bois et articles pour la chambre. Dans notre test, la livraison en France coûtait 14,95 €. La boutique est en anglais.",
+  "es": "HelloLoomi es una tienda neerlandesa con ropa de bebé de lana merina, juguetes Montessori de madera y artículos para la habitación. En nuestra prueba, el envío a España costaba 14,95 €. La tienda está en inglés."
+ },
+ "printworks": {
+  "en": "Printworks is a Swedish brand from Stockholm with photo albums, games and gifts for the home. In our test the code worked on full-price products, but not on sale items. Shipping is free from £79 in the UK and $90 in the US.",
+  "de": "Printworks ist eine schwedische Marke aus Stockholm mit Fotoalben, Spielen und Geschenken fürs Zuhause. In unserem Test galt der Code nicht für reduzierte Ware. In Deutschland ist der Versand ab 69 € kostenlos. Der Shop ist auf Englisch.",
+  "fr": "Printworks est une marque suédoise de Stockholm : albums photo, jeux et cadeaux pour la maison. Dans notre test, le code ne valait pas pour les articles en promotion. La boutique est en anglais.",
+  "es": "Printworks es una marca sueca de Estocolmo con álbumes de fotos, juegos y regalos para la casa. En nuestra prueba, el código no funcionó con productos rebajados. La tienda está en inglés."
+ },
+ "atelier-vesper": {
+  "en": "Atelier Vesper is a Dutch perfume brand that also sells a scented candle. It delivers to Ireland and the rest of the EU, but not to the UK or the US.",
+  "de": "Atelier Vesper ist eine niederländische Parfümmarke, die auch eine Duftkerze verkauft. In unserem Test war der Versand nach Deutschland und Österreich kostenlos. Der Shop ist auf Englisch.",
+  "fr": "Atelier Vesper est une marque de parfum néerlandaise, qui vend aussi une bougie parfumée. Dans notre test, la livraison en France était offerte. La boutique est en anglais.",
+  "es": "Atelier Vesper es una marca neerlandesa de perfumes que también vende una vela perfumada. En nuestra prueba, el envío a España era gratis. La tienda está en inglés."
+ },
+ "shesha-ayurveda": {
+  "en": "Shesha Ayurveda is an Indian brand with herbal hair oils, face creams and other care products. DHL Express shipping is free above $59. Import duties and taxes are at your own cost.",
+  "de": "Shesha Ayurveda ist eine Marke aus Indien mit Haarölen, Gesichtscremes und weiterer Pflege auf Kräuterbasis. Der Versand ist ab 59 $ kostenlos, Zoll und Einfuhrsteuer zahlst du selbst. Der Shop ist auf Englisch.",
+  "fr": "Shesha Ayurveda est une marque indienne d'huiles pour cheveux et de crèmes pour le visage à base de plantes. La livraison est offerte dès 59 $ ; les droits de douane et la TVA sont à votre charge. La boutique est en anglais.",
+  "es": "Shesha Ayurveda es una marca de la India con aceites para el pelo y cremas faciales a base de hierbas. El envío es gratis desde 59 $; los aranceles y el IVA corren de tu cuenta. La tienda está en inglés."
+ },
+ "the-unrivaled-brand": {
+  "en": "The Unrivaled Brand is a streetwear label from Miami. Shipping is free worldwide and takes 5 to 9 business days. Returns are possible within 30 days at your own cost.",
+  "de": "The Unrivaled Brand ist ein Streetwear-Label aus Miami. Der Versand ist weltweit kostenlos und dauert 5 bis 9 Werktage, die Mehrwertsteuer ist im Preis enthalten. Der Shop ist auf Englisch.",
+  "fr": "The Unrivaled Brand est une marque de streetwear de Miami. La livraison est offerte dans le monde entier et prend 5 à 9 jours ouvrés ; la TVA est comprise dans le prix. La boutique est en anglais.",
+  "es": "The Unrivaled Brand es una marca de streetwear de Miami. El envío es gratis a todo el mundo y tarda de 5 a 9 días laborables; el IVA está incluido en el precio. La tienda está en inglés."
+ },
+ "keratinova": {
+  "en": "Keratinova is a Dutch online shop with keratin treatments and hair care from brands such as Luxliss, Felps and Natureza. In our test the code was refused below €70.",
+  "de": "Keratinova ist ein niederländischer Onlineshop für Keratinbehandlungen und Haarpflege von Marken wie Luxliss, Felps und Natureza. In unserem Test wurde der Code unter 70 € abgelehnt.",
+  "fr": "Keratinova est une boutique en ligne néerlandaise de soins à la kératine et de produits capillaires de marques comme Luxliss, Felps et Natureza. Dans notre test, le code était refusé sous 70 €.",
+  "es": "Keratinova es una tienda online neerlandesa con tratamientos de queratina y cuidado del cabello de marcas como Luxliss, Felps y Natureza. En nuestra prueba, el código se rechazó por debajo de 70 €."
  }
 }
