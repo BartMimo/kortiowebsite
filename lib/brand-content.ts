@@ -3604,4 +3604,10 @@ export const brandContent: Record<string, BrandContent> = {
     returns: { text: "Je kunt ongebruikte producten binnen 14 dagen terugsturen, op eigen kosten. Gratis cadeaus gaan mee terug.", source: "https://nl.caudalie.com/faq/terugzendbeleid" },
     checked: "2026-12-28",
   },
+  "topdierenshop": {
+    about: "Topdierenshop is een Nederlandse webshop met voer, snacks, verzorging en accessoires voor hond, kat, knaagdier, vogel, vis en erfdier. De winkel hoort bij Pets Place.",
+    shipping: { text: "Verzending is gratis vanaf €32. Daaronder kost het €4,95.", source: "https://www.topdierenshop.nl/verzending" },
+    returns: { text: "Je hebt 40 dagen bedenktijd na ontvangst. Daarna heb je 14 dagen om het pakket terug te sturen, op eigen kosten.", source: "https://www.topdierenshop.nl/retour" },
+    checked: "2026-12-28",
+  },
 };
