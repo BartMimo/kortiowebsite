@@ -1700,6 +1700,82 @@
    }
   }
  },
+ "cult-beauty": {
+  "code": "CBWELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://www.cultbeauty.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 47.52,
+    "after": 40.39,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.cultbeauty.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 39.0,
+    "after": 33.15,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.cultbeauty.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 39.0,
+    "after": 33.15,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.cultbeauty.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 39.0,
+    "after": 33.15,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
  "cycleur-de-luxe": {
   "code": "WELCOME10",
   "locales": {
@@ -2764,6 +2840,75 @@
      "FR"
     ],
     "tested": "2026-12-25"
+   }
+  }
+ },
+ "frnch": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://www.frnch.fr/en",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 79.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.frnch.fr/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 79.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.frnch.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 79.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.frnch.fr/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 89.0,
+    "after": 79.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-29"
    }
   }
  },
@@ -3905,6 +4050,82 @@
    }
   }
  },
+ "hobbybricks": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://hobbybricks.net/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 230.0,
+    "after": 207.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://hobbybricks.net/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 230.0,
+    "after": 207.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://hobbybricks.net/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 230.0,
+    "after": 207.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://hobbybricks.net/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 230.0,
+    "after": 207.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
  "humanoid": {
   "code": "WELCOME10",
   "locales": {
@@ -4600,6 +4821,53 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "l-occitane": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://uk.loccitane.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 27.0,
+    "after": 24.3,
+    "works": [
+     "NL",
+     "DE",
+     "ES",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://de.loccitane.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 27.0,
+    "after": 24.3,
+    "works": [
+     "NL",
+     "DE",
+     "ES",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://es.loccitane.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 27.0,
+    "after": 24.3,
+    "works": [
+     "NL",
+     "DE",
+     "ES",
+     "GB"
+    ],
+    "tested": "2026-12-29"
    }
   }
  },
@@ -8215,6 +8483,393 @@
    }
   }
  },
+ "veltroni-uomo": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.veltroniuomo.com/en/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 150.0,
+    "after": 135.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.veltroniuomo.com/en/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 146.31,
+    "after": 131.68,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.veltroniuomo.com/en/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 147.54,
+    "after": 132.79,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.veltroniuomo.com/en/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 148.77,
+    "after": 133.89,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
+ "venezianico": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.venezianico.com/",
+    "country": "GB",
+    "currency": "EUR",
+    "before": 850.0,
+    "after": 765.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.venezianico.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 850.0,
+    "after": 765.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.venezianico.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 850.0,
+    "after": 765.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.venezianico.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 850.0,
+    "after": 765.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
+ "victoria-health": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://victoriahealth.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 35.0,
+    "after": 31.49,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://victoriahealth.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 33.0,
+    "after": 29.69,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://victoriahealth.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 33.0,
+    "after": 29.69,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://victoriahealth.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 33.0,
+    "after": 29.69,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
+ "vindicta-bijoux": {
+  "code": "BIENVENUE10",
+  "locales": {
+   "en": {
+    "url": "https://vindicta-bijoux.com/en-us",
+    "country": "US",
+    "currency": "USD",
+    "before": 112.0,
+    "after": 100.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://vindicta-bijoux.com/en-eu",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://vindicta-bijoux.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://vindicta-bijoux.com/en-eu",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
+ "vitaliano": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.vitaliano1947.com/en/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 110.0,
+    "after": 99.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.vitaliano1947.com/en/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 110.0,
+    "after": 99.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.vitaliano1947.com/en/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 110.0,
+    "after": 99.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.vitaliano1947.com/en/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 110.0,
+    "after": 99.0,
+    "works": [
+     "NL",
+     "DE",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   }
+  }
+ },
  "vivid-green": {
   "code": "KORTIO20",
   "locales": {
@@ -8410,6 +9065,89 @@
     ],
     "shop": "en",
     "tested": "2026-12-26"
+   }
+  }
+ },
+ "wixez": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.wixez.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 83.15,
+    "after": 74.84,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
+   },
+   "de": {
+    "url": "https://www.wixez.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "fr": {
+    "url": "https://www.wixez.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-29"
+   },
+   "es": {
+    "url": "https://www.wixez.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.95,
+    "after": 71.96,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-29"
    }
   }
  },

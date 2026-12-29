@@ -2,6 +2,14 @@
 // Alleen toevoegen als de zoekterm echt anders is dan de naam in Kortio (bijv. "1608" voor "16/08"):
 // de slug en dus de URL blijven gelijk.
 const aliases: Record<string, string> = {
+  "vindicta-bijoux": "Vindicta",
+  "hobbybricks": "Hobby Bricks",
+  "vitaliano": "Vitaliano 1947",
+  "veltroni-uomo": "Veltroniuomo",
+  "l-occitane": "Loccitane",
+  "italian-style": "Italian-Style.nl",
+  "zuss-sap": "Zussensap",
+  "the-health-house": "thehealthhouse",
   "topdierenshop": "Top Dieren Shop",
   "rewired": "Rewired Clothing",
   "exul": "Exul Sanitair",

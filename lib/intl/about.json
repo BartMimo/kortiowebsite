@@ -749,5 +749,64 @@
   "de": "Keratinova ist ein niederländischer Onlineshop für Keratinbehandlungen und Haarpflege von Marken wie Luxliss, Felps und Natureza. In unserem Test wurde der Code unter 70 € abgelehnt.",
   "fr": "Keratinova est une boutique en ligne néerlandaise de soins à la kératine et de produits capillaires de marques comme Luxliss, Felps et Natureza. Dans notre test, le code était refusé sous 70 €.",
   "es": "Keratinova es una tienda online neerlandesa con tratamientos de queratina y cuidado del cabello de marcas como Luxliss, Felps y Natureza. En nuestra prueba, el código se rechazó por debajo de 70 €."
+ },
+ "victoria-health": {
+  "en": "Victoria Health is a British family business with supplements, skincare and haircare, including its own DoSe by VH range. Enter the code on the basket page; it can't be combined with sales and doesn't apply to TempleSpa.",
+  "de": "Victoria Health ist ein britisches Familienunternehmen für Nahrungsergänzung, Haut- und Haarpflege. Gib den Code im Warenkorb ein; er gilt nicht für Angebote und nicht für TempleSpa. Bestellungen nach Deutschland sind auf 150 € begrenzt. Der Shop ist auf Englisch.",
+  "fr": "Victoria Health est une entreprise familiale britannique de compléments, de soins de la peau et des cheveux. Saisissez le code dans le panier ; il ne vaut ni sur les promotions ni sur TempleSpa. La boutique est en anglais.",
+  "es": "Victoria Health es una empresa familiar británica de suplementos y cuidado de la piel y el cabello. Introduce el código en la cesta; no vale para ofertas ni para TempleSpa. Algunos suplementos no se envían a España. La tienda está en inglés."
+ },
+ "cult-beauty": {
+  "en": "Cult Beauty is a British beauty retailer with more than 300 skincare, make-up, hair and fragrance brands. The code is for a first order over €30. The 20% code CBNEW on its site only works when you're logged in.",
+  "de": "Cult Beauty ist ein britischer Beauty-Shop mit über 300 Marken für Hautpflege, Make-up, Haare und Duft. Der Versand in die EU kostet 3,95 €. Der Code CBNEW auf der Seite funktioniert nur mit Kundenkonto. Der Shop ist auf Englisch.",
+  "fr": "Cult Beauty est une boutique beauté britannique avec plus de 300 marques de soin, maquillage, cheveux et parfum. La livraison standard dans l'UE coûte 3,95 €. Le code CBNEW affiché sur le site exige un compte. La boutique est en anglais.",
+  "es": "Cult Beauty es una tienda de belleza británica con más de 300 marcas de cuidado de la piel, maquillaje, cabello y perfume. El envío estándar en la UE cuesta 3,95 €. El código CBNEW de la web solo funciona con cuenta. La tienda está en inglés."
+ },
+ "l-occitane": {
+  "en": "L'Occitane en Provence makes hand creams, shower oils, fragrance and skincare with ingredients such as shea butter and almond. In the UK shop the code takes 10% off full-price items.",
+  "de": "L'Occitane en Provence steht für Handcremes, Duschöle, Düfte und Gesichtspflege mit Zutaten wie Sheabutter und Mandel. In unserem Test galt der Code direkt im Warenkorb, ohne Newsletter-Anmeldung.",
+  "es": "L'Occitane en Provence elabora cremas de manos, aceites de ducha, fragancias y cuidado facial con ingredientes como el karité y la almendra. En nuestra prueba el código funcionó directamente en la cesta, sin suscribirse a la newsletter."
+ },
+ "veltroni-uomo": {
+  "en": "Veltroni Uomo is a menswear store in Rome that ships worldwide, with shirts, polos, knitwear and suits from brands such as Polo Ralph Lauren. The code doesn't apply to outlet or already reduced items. Shipping came to €20 for the UK and €48 for the US in our test.",
+  "de": "Veltroni Uomo ist ein Herrenmodegeschäft in Rom mit Hemden, Polos, Strick und Anzügen, unter anderem von Polo Ralph Lauren. Der Code gilt nicht für Outlet und reduzierte Ware. Der Versand nach Deutschland kostete im Test 14 €. Der Shop ist auf Englisch.",
+  "fr": "Veltroni Uomo est une boutique de mode masculine à Rome : chemises, polos, mailles et costumes, notamment de Polo Ralph Lauren. Le code ne vaut pas sur l'outlet ni sur les articles déjà remisés. La livraison vers la France coûtait 14 € lors du test. La boutique est en anglais.",
+  "es": "Veltroni Uomo es una tienda de moda masculina de Roma con camisas, polos, punto y trajes, entre otros de Polo Ralph Lauren. El código no vale para outlet ni artículos ya rebajados. El envío a España costó 14 € en la prueba. La tienda está en inglés."
+ },
+ "vitaliano": {
+  "en": "Vitaliano 1947 makes silk ties, bow ties and pocket squares by hand in Bologna, Italy. Shipping came to €30 for the UK and €20 for the US in our test, and import duties outside the EU are for you to pay, so the code pays off most on the pricier ties.",
+  "de": "Vitaliano 1947 fertigt in Bologna Seidenkrawatten, Fliegen und Einstecktücher von Hand. Der Versand nach Deutschland kostet 24,40 €, der Code lohnt sich also vor allem bei teureren Krawatten. Der Shop ist auf Englisch.",
+  "fr": "Vitaliano 1947 fabrique à la main, à Bologne, des cravates, nœuds papillon et pochettes en soie. La livraison vers la France coûte 24,40 € : le code est surtout intéressant pour les cravates plus chères. La boutique est en anglais.",
+  "es": "Vitaliano 1947 hace a mano, en Bolonia, corbatas, pajaritas y pañuelos de bolsillo de seda. El envío a España cuesta 24,40 €, así que el código compensa sobre todo en las corbatas más caras. La tienda está en inglés."
+ },
+ "hobbybricks": {
+  "en": "HobbyBricks is a Spanish maker of brick-built racing cars, driver minifigures, helmets and stickers for F1 and GT3 fans. Its own kits aren't official LEGO products. EU and UK orders ship free from €125; duties are included for the US.",
+  "de": "HobbyBricks aus Spanien baut Rennwagen, Fahrer-Minifiguren, Helme und Sticker aus Klemmbausteinen für Fans von Formel 1 und GT3. Die eigenen Sets sind keine offiziellen LEGO-Produkte. Ab 125 € ist der Versand in der EU gratis. Der Shop ist auf Englisch.",
+  "fr": "HobbyBricks, en Espagne, crée des voitures de course en briques, des figurines de pilotes, des casques et des autocollants pour les fans de F1 et de GT3. Ses propres kits ne sont pas des produits LEGO officiels. La livraison dans l'UE est offerte dès 125 €. La boutique est en anglais.",
+  "es": "HobbyBricks es una marca española de coches de carreras hechos con bricks, minifiguras de pilotos, cascos y pegatinas para fans de la F1 y el GT3. Sus propios kits no son productos oficiales de LEGO. El envío en España es gratis desde 80 €. La tienda está en inglés."
+ },
+ "vindicta-bijoux": {
+  "en": "Vindicta is a jeweller in Rennes, France, selling 925 sterling silver rings, necklaces and bracelets, often set with natural stones. The code covers eligible pieces priced above €69 that aren't already reduced.",
+  "de": "Vindicta ist ein Juwelier aus Rennes in Frankreich mit Ringen, Ketten und Armbändern aus 925er Silber, oft mit Natursteinen. Der Code gilt für ausgewählte, nicht reduzierte Stücke über 69 €. Der Shop ist auf Englisch.",
+  "fr": "Vindicta est une bijouterie de Rennes spécialisée dans l'argent 925 : bagues, colliers et bracelets, souvent ornés de pierres naturelles. Le code vaut pour les bijoux éligibles de plus de 69 €, hors articles déjà remisés.",
+  "es": "Vindicta es una joyería de Rennes, en Francia, con anillos, collares y pulseras de plata 925, a menudo con piedras naturales. El código vale para piezas seleccionadas de más de 69 € que no estén rebajadas. La tienda está en inglés."
+ },
+ "wixez": {
+  "en": "Wixez is a Florida-based store for sunglasses, glasses frames and watches from brands such as Carrera and Invicta. Standard shipping is free within the US; for the UK and Ireland, import duties and tax may be added.",
+  "de": "Wixez aus Florida verkauft Sonnenbrillen, Brillenfassungen und Uhren von Marken wie Carrera und Invicta. Der Versand nach Deutschland kostete im Test 10,95 €; dazu können Einfuhrabgaben kommen. Der Shop ist auf Englisch.",
+  "fr": "Wixez, basé en Floride, vend des lunettes de soleil, des montures et des montres de marques comme Carrera et Invicta. La livraison vers la France coûtait 12,95 € lors du test, et des frais de douane peuvent s'ajouter. La boutique est en anglais.",
+  "es": "Wixez, con sede en Florida, vende gafas de sol, monturas y relojes de marcas como Carrera e Invicta. El envío a España costó 13,95 € en la prueba y pueden añadirse impuestos de importación."
+ },
+ "frnch": {
+  "en": "FRNCH is a Parisian womenswear label with dresses, blouses, knitwear and bags in bold colours and prints. The code takes €10 off a first order over €60. Delivery is €10 to the UK, duties included, and €8 to €10 to Ireland.",
+  "de": "FRNCH ist ein Pariser Damenmodelabel mit Kleidern, Blusen, Strick und Taschen in kräftigen Farben und Mustern. Der Versand nach Deutschland kostet 5 € an eine Abholstation oder 8 € nach Hause.",
+  "fr": "FRNCH est une marque parisienne de mode féminine : robes, chemises, mailles et sacs aux couleurs et imprimés affirmés. La livraison en point relais coûte 4,50 € et devient gratuite dès 120 €.",
+  "es": "FRNCH es una marca parisina de moda femenina con vestidos, blusas, punto y bolsos de colores y estampados llamativos. El envío a España cuesta 8 € a un punto de recogida o 10 € a domicilio."
+ },
+ "venezianico": {
+  "en": "Venezianico is an Italian watch brand founded by two brothers and inspired by Venice, with mechanical watches and straps. Shipping is free worldwide from €230, and UK prices include duties and taxes.",
+  "de": "Venezianico ist eine italienische Uhrenmarke zweier Brüder, inspiriert von Venedig, mit mechanischen Uhren und Armbändern. Ab 230 € ist der Versand gratis. Der Shop ist auf Englisch.",
+  "fr": "Venezianico est une marque horlogère italienne fondée par deux frères et inspirée de Venise : montres mécaniques et bracelets. La livraison est gratuite dès 230 €. La boutique est en anglais.",
+  "es": "Venezianico es una marca italiana de relojes creada por dos hermanos e inspirada en Venecia, con relojes mecánicos y correas. El envío es gratis desde 230 €. La tienda está en inglés."
  }
 }
