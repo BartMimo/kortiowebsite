@@ -78,6 +78,90 @@
    }
   }
  },
+ "a-gallo-colors": {
+  "code": "BENVENUTO10",
+  "locales": {
+   "en": {
+    "url": "https://agallocolors.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 85.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://agallocolors.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 72.5,
+    "after": 65.25,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://agallocolors.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 72.5,
+    "after": 65.25,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://agallocolors.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 72.5,
+    "after": 65.25,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   }
+  }
+ },
  "aaiko": {
   "code": "WELKOM10",
   "locales": {
@@ -296,6 +380,90 @@
     ],
     "shop": "en",
     "tested": "2026-12-28"
+   }
+  }
+ },
+ "amberta": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://amberta.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 72.08,
+    "after": 64.88,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://amberta.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 85.78,
+    "after": 77.21,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://amberta.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 86.49,
+    "after": 77.85,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://amberta.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 87.22,
+    "after": 78.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
    }
   }
  },
@@ -1489,6 +1657,90 @@
    }
   }
  },
+ "clarindon": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.clarindon.co.uk/",
+    "country": "US",
+    "currency": "USD",
+    "before": 1384.0,
+    "after": 1245.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://www.clarindon.co.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 1303.95,
+    "after": 1173.56,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://www.clarindon.co.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 1303.95,
+    "after": 1173.56,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://www.clarindon.co.uk/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 1303.95,
+    "after": 1173.56,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   }
+  }
+ },
  "clay-and-glow": {
   "code": "VERAXGLOW",
   "locales": {
@@ -2342,6 +2594,87 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "fancime": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://fanci.me/",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://fanci.me/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 75.46,
+    "after": 67.92,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://fanci.me/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 75.46,
+    "after": 67.92,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://fanci.me/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 75.46,
+    "after": 67.92,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
    }
   }
  },
@@ -3432,6 +3765,82 @@
    }
   }
  },
+ "glowstation": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://glowstation.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://glowstation.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://glowstation.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://glowstation.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   }
+  }
+ },
  "good-american": {
   "code": "WELCOME15",
   "locales": {
@@ -3552,6 +3961,90 @@
      "IE"
     ],
     "tested": "2026-12-26"
+   }
+  }
+ },
+ "great-games": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://greatgames.co/",
+    "country": "US",
+    "currency": "USD",
+    "before": 66.0,
+    "after": 59.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://greatgames.co/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 61.9,
+    "after": 55.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://greatgames.co/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 61.9,
+    "after": 55.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://greatgames.co/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 61.9,
+    "after": 55.71,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
    }
   }
  },
@@ -5674,6 +6167,83 @@
    }
   }
  },
+ "molis-co": {
+  "code": "WILLKOMMEN10",
+  "locales": {
+   "en": {
+    "url": "https://molisandco.com/en-gb",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 104.0,
+    "after": 93.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://molisandco.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 119.9,
+    "after": 107.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://molisandco.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 119.9,
+    "after": 107.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://molisandco.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 119.9,
+    "after": 107.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2026-12-30"
+   }
+  }
+ },
  "moodstreet": {
   "code": "WELKOM10",
   "locales": {
@@ -7723,6 +8293,90 @@
    }
   }
  },
+ "sunplusmoon": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://global.sunplusmoon.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 87.8,
+    "after": 79.02,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://global.sunplusmoon.com/",
+    "country": "DE",
+    "currency": "USD",
+    "before": 87.8,
+    "after": 79.02,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://global.sunplusmoon.com/",
+    "country": "FR",
+    "currency": "USD",
+    "before": 87.8,
+    "after": 79.02,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://global.sunplusmoon.com/",
+    "country": "ES",
+    "currency": "USD",
+    "before": 87.8,
+    "after": 79.02,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   }
+  }
+ },
  "superdry": {
   "code": "EXTRA10",
   "locales": {
@@ -8126,6 +8780,162 @@
     ],
     "shop": "en",
     "tested": "2026-12-28"
+   }
+  }
+ },
+ "tokki-shop": {
+  "code": "FIRST",
+  "locales": {
+   "en": {
+    "url": "https://tokki-shop.de/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 78.95,
+    "after": 71.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://tokki-shop.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 78.95,
+    "after": 71.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://tokki-shop.de/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 78.95,
+    "after": 71.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://tokki-shop.de/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 78.95,
+    "after": 71.06,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-30"
+   }
+  }
+ },
+ "tweedchasse": {
+  "code": "BIENVENUE10",
+  "locales": {
+   "en": {
+    "url": "https://www.tweedchasse.com/en",
+    "country": "US",
+    "currency": "USD",
+    "before": 66.58,
+    "after": 59.93,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "de": {
+    "url": "https://www.tweedchasse.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.23,
+    "after": 71.31,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
+   },
+   "fr": {
+    "url": "https://www.tweedchasse.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-30"
+   },
+   "es": {
+    "url": "https://www.tweedchasse.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.56,
+    "after": 72.51,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-30"
    }
   }
  },
