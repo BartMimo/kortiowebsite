@@ -2213,7 +2213,7 @@
   }
  },
  "engwe": {
-  "code": "BARTVANGEMERT",
+  "code": "KORTIO",
   "locales": {
    "en": {
     "url": "https://engwe-bikes-eu.com/?ref=nzgwvttd",
@@ -2231,7 +2231,7 @@
      "IE",
      "GB"
     ],
-    "tested": "2026-12-27"
+    "tested": "2026-12-30"
    },
    "de": {
     "url": "https://engwe-bikes-eu.com/de?ref=nzgwvttd",
@@ -2249,7 +2249,7 @@
      "IE",
      "GB"
     ],
-    "tested": "2026-12-27"
+    "tested": "2026-12-30"
    },
    "fr": {
     "url": "https://engwe-bikes-eu.com/fr?ref=nzgwvttd",
@@ -2267,7 +2267,7 @@
      "IE",
      "GB"
     ],
-    "tested": "2026-12-27"
+    "tested": "2026-12-30"
    },
    "es": {
     "url": "https://engwe-bikes-eu.com/es?ref=nzgwvttd",
@@ -2285,7 +2285,7 @@
      "IE",
      "GB"
     ],
-    "tested": "2026-12-27"
+    "tested": "2026-12-30"
    }
   }
  },
