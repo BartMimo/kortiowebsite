@@ -783,6 +783,79 @@
    }
   }
  },
+ "atelier-poilu": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.atelierpoilu.com/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://www.atelierpoilu.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://www.atelierpoilu.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://www.atelierpoilu.com/es-es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 68.0,
+    "after": 61.2,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2026-12-31"
+   }
+  }
+ },
  "atelier-vesper": {
   "code": "WELCOME10",
   "locales": {
@@ -1148,6 +1221,90 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "bechiva": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.bechiva.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 86.0,
+    "after": 77.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://www.bechiva.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://www.bechiva.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://www.bechiva.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
    }
   }
  },
@@ -2150,6 +2307,87 @@
      "BE"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "divoom": {
+  "code": "DIVOOM10",
+  "locales": {
+   "en": {
+    "url": "https://divoom.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 89.99,
+    "after": 81.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://divoom.com/de-de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 91.95,
+    "after": 82.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://divoom.com/fr-fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 91.95,
+    "after": 82.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://divoom.com/es-es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 91.95,
+    "after": 82.76,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
    }
   }
  },
@@ -4619,6 +4857,81 @@
    }
   }
  },
+ "holy-skin": {
+  "code": "BIENVENUE10",
+  "locales": {
+   "en": {
+    "url": "https://holyskin.fr/en",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 63.0,
+    "after": 56.7,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://holyskin.fr/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 71.7,
+    "after": 64.53,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://holyskin.fr/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 71.7,
+    "after": 64.53,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB"
+    ],
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://holyskin.fr/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 71.7,
+    "after": 64.53,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   }
+  }
+ },
  "humanoid": {
   "code": "WELCOME10",
   "locales": {
@@ -5361,6 +5674,89 @@
      "GB"
     ],
     "tested": "2026-12-29"
+   }
+  }
+ },
+ "labote": {
+  "code": "BIENVENUE10",
+  "locales": {
+   "en": {
+    "url": "https://labote.com/en",
+    "country": "US",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://labote.com/en",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://labote.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://labote.com/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
    }
   }
  },
@@ -6325,6 +6721,89 @@
    }
   }
  },
+ "murier": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://murier.store/",
+    "country": "US",
+    "currency": "USD",
+    "before": 98.0,
+    "after": 83.3,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://murier.store/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 90.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://murier.store/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 90.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://murier.store/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 90.0,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   }
+  }
+ },
  "mvolo": {
   "code": "KORTIO5",
   "locales": {
@@ -6460,6 +6939,90 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "nali": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://nalishop.eu/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 66.0,
+    "after": 59.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://nalishop.eu/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 66.0,
+    "after": 59.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://nalishop.eu/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 66.0,
+    "after": 59.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://nalishop.eu/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 66.0,
+    "after": 59.4,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
    }
   }
  },
@@ -7093,6 +7656,125 @@
      "AT"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "qed": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://the-qed.com/",
+    "country": "US",
+    "currency": "EUR",
+    "before": 99.16,
+    "after": 89.25,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://the-qed.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://the-qed.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://the-qed.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 119.98,
+    "after": 107.99,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   }
+  }
+ },
+ "reef": {
+  "code": "WELCOME20",
+  "locales": {
+   "de": {
+    "url": "https://www.reef.eu/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 94.42,
+    "after": 75.54,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://www.reef.eu/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 96.0,
+    "after": 76.8,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "tested": "2026-12-31"
    }
   }
  },
@@ -8592,6 +9274,61 @@
    }
   }
  },
+ "taranis": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://taraniskids.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://taraniskids.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 76.95,
+    "after": 69.26,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://taraniskids.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 76.95,
+    "after": 69.26,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "FR",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   }
+  }
+ },
  "teveo": {
   "code": "TEVEO10",
   "locales": {
@@ -9442,6 +10179,90 @@
     ],
     "shop": "en",
     "tested": "2026-12-29"
+   }
+  }
+ },
+ "vescari": {
+  "code": "WELCOME15",
+  "locales": {
+   "en": {
+    "url": "https://vescari.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 96.0,
+    "after": 81.6,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2026-12-31"
+   },
+   "de": {
+    "url": "https://vescari.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 73.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "fr": {
+    "url": "https://vescari.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 73.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
+   },
+   "es": {
+    "url": "https://vescari.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 87.0,
+    "after": 73.95,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2026-12-31"
    }
   }
  },

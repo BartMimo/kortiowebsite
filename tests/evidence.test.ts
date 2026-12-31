@@ -13,7 +13,7 @@ import { siteOffer } from "../lib/site-offers.ts";
 const all: Record<string, TestEvidence> = JSON.parse(
   readFileSync(new URL("../lib/test-evidence.json", import.meta.url), "utf8"),
 );
-const now = new Date("2026-12-26T10:00:00Z");
+const now = new Date("2026-12-31T10:00:00Z");
 const brandOf = (name: string, e: Partial<TestEvidence>, over: Record<string, unknown> = {}) =>
   ({
     id: name,
