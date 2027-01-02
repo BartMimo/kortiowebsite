@@ -114,6 +114,7 @@ export function shortOffers(discount: string | null | undefined, code: string | 
   if (/^korting op je 2e pizza/i.test(rest)) return [`${amount} op je 2e pizza`];
   if (/nieuwe klanten/i.test(rest)) return [`${amount} voor nieuwe klanten`];
   if (/niet op sale/i.test(rest)) return [`${amount}, niet op sale`];
+  if (/^extra korting op sale vanaf 2 artikelen$/i.test(rest)) return [`${amount} extra bij 2 sale-items`];
   if (/niet op alle producten/i.test(rest)) return [`${amount}, niet op alles`];
   // "10% korting op accessoires" -> "10% op accessoires", "10% korting (alleen in de app)" -> "10%, alleen in de app"
   const plain = rest.replace(/ ?\bkorting\b/, "").trim();

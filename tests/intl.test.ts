@@ -37,6 +37,7 @@ test("every language route is served by Vercel, with a fallback for brand pages"
 
 test("conditions we know are named in every language", () => {
   assert.equal(intlOffer("15% Korting op losse pods", "de"), `15${NB}% Rabatt auf Pods`);
+  assert.equal(intlOffer("10% Extra korting op sale vanaf 2 artikelen", "en"), "10% extra off sale items when you buy 2 or more");
   assert.equal(intlOffer("10% Extra korting op sale", "fr"), `10${NB}% de réduction supplémentaire sur les articles soldés`);
   assert.equal(intlOffer("10% Korting vanaf €125", "es"), `10${NB}% de descuento en pedidos a partir de 125${NB}€`);
   // Elke korting van een merk met een anderstalige pagina heeft een vertaling.

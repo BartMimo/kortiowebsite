@@ -54,6 +54,16 @@ const suffixes: [RegExp, Words | null, Words?][] = [
     { en: "%a extra off sale", de: "%a extra auf Sale", fr: "%a en plus sur les soldes", es: "%a extra en rebajas" },
   ],
   [
+    /^op sale vanaf 2 artikelen$/,
+    {
+      en: "sale items when you buy 2 or more",
+      de: "auf reduzierte Ware ab 2 Artikeln",
+      fr: "sur les articles soldés dès 2 articles",
+      es: "en artículos rebajados a partir de 2 artículos",
+    },
+    { en: "%a extra off 2+ sale items", de: "%a extra ab 2 Sale-Artikeln", fr: "%a en plus dès 2 soldes", es: "%a extra desde 2 rebajas" },
+  ],
+  [
     /^op sieraden$/,
     { en: "jewellery", de: "auf Schmuck", fr: "sur les bijoux", es: "en joyas" },
     { en: "%a off jewellery", de: "%a auf Schmuck", fr: "%a sur les bijoux", es: "%a en joyas" },
