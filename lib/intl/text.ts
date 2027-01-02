@@ -235,7 +235,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: "Which data the Kortio website processes, why, and how to contact us.",
       label: "Good to know", crumb: "Privacy",
       h1: ["Your privacy.", "In plain words."],
-      intro: "This page explains which data the Kortio website uses. Kortio is a product of Bartio (Bart van Gemert), Vezelstraat 20, 5411 AP Zeeland, the Netherlands, KvK 42025522. Bartio is responsible for processing your data.",
+      intro: "This page explains which data the Kortio website uses. Kortio is a product of Bartio (Bart van Gemert), Rogstraat 19, 5373 AP Herpen, the Netherlands, KvK 42025522. Bartio is responsible for processing your data.",
       sections: [
         { id: "data", h: "What we process", p: ["We count which pages are viewed and whether a code is shown or copied or a shop is opened, along with the referring website and the type of device (mobile or computer). We don't use cookies and we don't store IP addresses. We use a random ID that disappears when you close the browser tab.", "If you email us, we use your email address and message to answer you."] },
         { id: "why", h: "Why we do this", p: ["We use these figures to see which codes are useful and to find codes that no longer work. We don't sell or rent out your data."] },
@@ -380,7 +380,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: "Welche Daten die Website von Kortio verarbeitet, warum, und wie du uns erreichst.",
       label: "Gut zu wissen", crumb: "Datenschutz",
       h1: ["Deine Daten.", "Klar erklärt."],
-      intro: "Hier steht, welche Daten die Website von Kortio nutzt. Kortio ist ein Produkt von Bartio (Bart van Gemert), Vezelstraat 20, 5411 AP Zeeland, Niederlande, KvK 42025522. Bartio ist für die Verarbeitung deiner Daten verantwortlich.",
+      intro: "Hier steht, welche Daten die Website von Kortio nutzt. Kortio ist ein Produkt von Bartio (Bart van Gemert), Rogstraat 19, 5373 AP Herpen, Niederlande, KvK 42025522. Bartio ist für die Verarbeitung deiner Daten verantwortlich.",
       sections: [
         { id: "daten", h: "Was wir verarbeiten", p: ["Wir zählen, welche Seiten angesehen werden und ob ein Code angezeigt oder kopiert oder ein Shop geöffnet wird, dazu die verweisende Website und die Art des Geräts (Handy oder Computer). Wir verwenden keine Cookies und speichern keine IP-Adressen. Wir nutzen eine zufällige ID, die beim Schließen des Browsertabs verschwindet.", "Wenn du uns schreibst, nutzen wir deine E-Mail-Adresse und Nachricht, um dir zu antworten."] },
         { id: "zweck", h: "Warum wir das tun", p: ["Mit diesen Zahlen sehen wir, welche Codes nützlich sind und welche nicht mehr funktionieren. Wir verkaufen oder vermieten deine Daten nicht."] },
@@ -507,7 +507,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: "Les données traitées par le site Kortio, pourquoi, et comment nous contacter.",
       label: "Bon à savoir", crumb: "Confidentialité",
       h1: ["Vos données.", "En clair."],
-      intro: "Cette page explique quelles données le site Kortio utilise. Kortio est un produit de Bartio (Bart van Gemert), Vezelstraat 20, 5411 AP Zeeland, Pays-Bas, KvK 42025522. Bartio est responsable du traitement de vos données.",
+      intro: "Cette page explique quelles données le site Kortio utilise. Kortio est un produit de Bartio (Bart van Gemert), Rogstraat 19, 5373 AP Herpen, Pays-Bas, KvK 42025522. Bartio est responsable du traitement de vos données.",
       sections: [
         { id: "donnees", h: "Ce que nous traitons", p: ["Nous comptons les pages vues et les codes affichés ou copiés ainsi que les boutiques ouvertes, avec le site d'origine et le type d'appareil (mobile ou ordinateur). Nous n'utilisons pas de cookies et n'enregistrons pas d'adresse IP. Nous utilisons un identifiant aléatoire qui disparaît à la fermeture de l'onglet.", "Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message pour vous répondre."] },
         { id: "pourquoi", h: "Pourquoi", p: ["Ces chiffres nous montrent quels codes sont utiles et lesquels ne marchent plus. Nous ne vendons ni ne louons vos données."] },
@@ -634,7 +634,7 @@ export const intlText: Record<IntlLocale, IntlText> = {
       description: "Qué datos trata la web de Kortio, para qué y cómo contactar con nosotros.",
       label: "Información útil", crumb: "Privacidad",
       h1: ["Tu privacidad.", "Explicada con claridad."],
-      intro: "Aquí explicamos qué datos usa la web de Kortio. Kortio es un producto de Bartio (Bart van Gemert), Vezelstraat 20, 5411 AP Zeeland, Países Bajos, KvK 42025522. Bartio es responsable del tratamiento de tus datos.",
+      intro: "Aquí explicamos qué datos usa la web de Kortio. Kortio es un producto de Bartio (Bart van Gemert), Rogstraat 19, 5373 AP Herpen, Países Bajos, KvK 42025522. Bartio es responsable del tratamiento de tus datos.",
       sections: [
         { id: "datos", h: "Qué tratamos", p: ["Contamos qué páginas se ven y si se muestra o copia un código o se abre una tienda, junto con la web de procedencia y el tipo de dispositivo (móvil u ordenador). No usamos cookies ni guardamos direcciones IP. Usamos un identificador aleatorio que desaparece al cerrar la pestaña.", "Si nos escribes, usamos tu correo y tu mensaje para responderte."] },
         { id: "motivo", h: "Para qué", p: ["Con estas cifras vemos qué códigos son útiles y cuáles han dejado de funcionar. No vendemos ni alquilamos tus datos."] },

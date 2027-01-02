@@ -129,7 +129,7 @@ export default function OverKortio() {
               <h2 id="wie">Wie zit erachter</h2>
               <p>
                 Kortio is een product van Bartio, de eenmanszaak van Bart van Gemert, gevestigd in
-                Zeeland (Noord-Brabant) en ingeschreven bij de KvK onder nummer 42025522. Vragen of
+                Herpen (Noord-Brabant) en ingeschreven bij de KvK onder nummer 42025522. Vragen of
                 een merk aanmelden? Mail naar <a href="mailto:info@kortio.app">info@kortio.app</a>.
               </p>
               <p>

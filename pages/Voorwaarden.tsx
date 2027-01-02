@@ -46,7 +46,7 @@ export default function Voorwaarden() {
             </p>
             <p className="section-copy">
               Kortio is een product van Bartio (eenmanszaak van Bart van
-              Gemert), Vezelstraat 20, 5411 AP Zeeland, KvK 42025522. Hoe we met
+              Gemert), Rogstraat 19, 5373 AP Herpen, KvK 42025522. Hoe we met
               je gegevens omgaan, lees je in ons{" "}
               <Link to="/privacy">privacybeleid</Link>.
             </p>
@@ -69,7 +69,7 @@ export default function Voorwaarden() {
               <h2 id="privacy-1">1. Wie we zijn</h2>
               <p>
                 Kortio wordt aangeboden door Bartio, eenmanszaak van Bart van
-                Gemert, Vezelstraat 20, 5411 AP Zeeland, KvK 42025522. Je
+                Gemert, Rogstraat 19, 5373 AP Herpen, KvK 42025522. Je
                 bereikt ons via{" "}
                 <a href="mailto:info@kortio.app">info@kortio.app</a>.
               </p>
