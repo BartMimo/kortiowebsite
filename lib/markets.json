@@ -3759,62 +3759,6 @@
    }
   }
  },
- "gina-tricot": {
-  "code": "FLOOR15",
-  "locales": {
-   "en": {
-    "url": "https://www.ginatricot.com/uk",
-    "country": "GB",
-    "currency": "GBP",
-    "before": 39.99,
-    "after": 34.0,
-    "works": [
-     "NL",
-     "DE",
-     "FR",
-     "ES",
-     "IE",
-     "GB"
-    ],
-    "tested": "2026-12-24",
-    "urls": {
-     "IE": "https://www.ginatricot.com/eu"
-    }
-   },
-   "de": {
-    "url": "https://www.ginatricot.com/de",
-    "country": "DE",
-    "currency": "EUR",
-    "before": 39.99,
-    "after": 34.0,
-    "works": [
-     "NL",
-     "DE",
-     "FR",
-     "ES",
-     "IE",
-     "GB"
-    ],
-    "tested": "2026-12-24"
-   },
-   "fr": {
-    "url": "https://www.ginatricot.com/fr",
-    "country": "FR",
-    "currency": "EUR",
-    "before": 39.99,
-    "after": 34.0,
-    "works": [
-     "NL",
-     "DE",
-     "FR",
-     "ES",
-     "IE",
-     "GB"
-    ],
-    "tested": "2026-12-24"
-   }
-  }
- },
  "gisser-jewels": {
   "code": "GISSER10",
   "locales": {
@@ -10984,6 +10928,875 @@
      "GB"
     ],
     "tested": "2026-12-24"
+   }
+  }
+ },
+ "allies-of-skin": {
+  "code": "GOODSKIN15",
+  "locales": {
+   "en": {
+    "url": "https://eu.allies.shop/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 139.0,
+    "after": 118.15,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://eu.allies.shop/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 139.0,
+    "after": 118.15,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://eu.allies.shop/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 139.0,
+    "after": 118.15,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://eu.allies.shop/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 139.0,
+    "after": 118.15,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "lumio": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://www.hellolumio.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 200.0,
+    "after": 180.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://www.hellolumio.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 215.0,
+    "after": 193.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://www.hellolumio.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 215.0,
+    "after": 193.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://www.hellolumio.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 215.0,
+    "after": 193.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "pearl-smile": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://www.pearlsmile.de/en",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 74.7,
+    "after": 67.23,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://www.pearlsmile.de/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 74.7,
+    "after": 67.23,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://www.pearlsmile.de/en",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 74.7,
+    "after": 67.23,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://www.pearlsmile.de/en",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 74.7,
+    "after": 67.23,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "rb-atelier": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://rbatelier.com/",
+    "country": "IE",
+    "currency": "EUR",
+    "before": 90.45,
+    "after": 81.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://rbatelier.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 90.45,
+    "after": 81.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://rbatelier.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 90.45,
+    "after": 81.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://rbatelier.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 90.45,
+    "after": 81.41,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "doiy": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://doiydesign.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 79.9,
+    "after": 71.91,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://doiydesign.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://doiydesign.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://doiydesign.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "tropicfeel": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://shop.tropicfeel.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 175.0,
+    "after": 157.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://shop.tropicfeel.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 189.0,
+    "after": 170.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://shop.tropicfeel.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 189.0,
+    "after": 170.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://shop.tropicfeel.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 189.0,
+    "after": 170.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "lefrik": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://www.lefrik.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 75.0,
+    "after": 67.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://www.lefrik.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://www.lefrik.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://www.lefrik.com/es",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 79.0,
+    "after": 71.1,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "petsdojo": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://petsdojo.com/",
+    "country": "GB",
+    "currency": "GBP",
+    "before": 80.0,
+    "after": 72.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://petsdojo.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 84.99,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://petsdojo.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 84.99,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://petsdojo.com/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 84.99,
+    "after": 76.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "theglowk": {
+  "code": "WELCOME10",
+  "locales": {
+   "en": {
+    "url": "https://theglowk.com/",
+    "country": "US",
+    "currency": "USD",
+    "before": 135.98,
+    "after": 122.39,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://theglowk.com/",
+    "country": "DE",
+    "currency": "USD",
+    "before": 135.98,
+    "after": 122.39,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://theglowk.com/",
+    "country": "FR",
+    "currency": "USD",
+    "before": 135.98,
+    "after": 122.39,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://theglowk.com/",
+    "country": "ES",
+    "currency": "USD",
+    "before": 135.98,
+    "after": 122.39,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "hannah-turner": {
+  "code": "HELLO10",
+  "locales": {
+   "en": {
+    "url": "https://hannahturner.co.uk/",
+    "country": "US",
+    "currency": "USD",
+    "before": 175.0,
+    "after": 157.5,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "tested": "2027-01-02"
+   },
+   "de": {
+    "url": "https://hannahturner.co.uk/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 165.95,
+    "after": 149.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://hannahturner.co.uk/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 165.95,
+    "after": 149.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "es": {
+    "url": "https://hannahturner.co.uk/",
+    "country": "ES",
+    "currency": "EUR",
+    "before": 165.95,
+    "after": 149.36,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE",
+     "GB",
+     "US"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "yumi-skincare": {
+  "code": "WELCOME10",
+  "locales": {
+   "de": {
+    "url": "https://www.yumiskincare.com/",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 89.85,
+    "after": 80.87,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://www.yumiskincare.com/",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 89.85,
+    "after": 80.87,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR"
+    ],
+    "shop": "en",
+    "tested": "2027-01-02"
+   }
+  }
+ },
+ "ekselans": {
+  "code": "WELKOM10",
+  "locales": {
+   "de": {
+    "url": "https://ekselansonline.com/de",
+    "country": "DE",
+    "currency": "EUR",
+    "before": 99.99,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
+   },
+   "fr": {
+    "url": "https://ekselansonline.com/fr",
+    "country": "FR",
+    "currency": "EUR",
+    "before": 99.99,
+    "after": 90.0,
+    "works": [
+     "NL",
+     "BE",
+     "DE",
+     "AT",
+     "FR",
+     "ES",
+     "IE"
+    ],
+    "tested": "2027-01-02"
    }
   }
  }

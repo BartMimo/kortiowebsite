@@ -19,7 +19,7 @@ const codes: Record<string, [string, string]> = {
 // controle]. Staat op elke kaart en in elk rijtje, tot er in de database een latere geslaagde test staat.
 // tests/evidence.test.ts bewaakt dat dit gelijk loopt met test-evidence.json.
 const warnings: Record<string, [string, string, string]> = {
-  "mim-amsterdam": ["MAUDX20X", "Gaf bij onze laatste test geen korting", "2026-12-24"],
+  "mim-amsterdam": ["MAUDX20X", "Gaf bij onze laatste test geen korting", "2027-01-02"],
   geurwolkje: ["EMILY60253", "Gaf bij onze laatste test geen korting", "2026-12-24"],
   rituals: ["Klik op Website voor de app", "Liep niet toen we keken", "2026-12-25"],
 };

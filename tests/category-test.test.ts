@@ -8,7 +8,7 @@ import type { TestEvidence } from "../lib/evidence.ts";
 const all: Record<string, TestEvidence> = JSON.parse(
   readFileSync(new URL("../lib/test-evidence.json", import.meta.url), "utf8"),
 );
-const now = new Date("2026-12-31T10:00:00Z");
+const now = new Date("2027-01-02T10:00:00Z");
 const brand = (slug: string, over: Record<string, unknown> = {}) =>
   ({
     id: slug,

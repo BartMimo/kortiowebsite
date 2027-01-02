@@ -768,7 +768,7 @@
   "es": "L'Occitane en Provence elabora cremas de manos, aceites de ducha, fragancias y cuidado facial con ingredientes como el karité y la almendra. En nuestra prueba el código funcionó directamente en la cesta, sin suscribirse a la newsletter."
  },
  "veltroni-uomo": {
-  "en": "Veltroni Uomo is a menswear store in Rome that ships worldwide, with shirts, polos, knitwear and suits from brands such as Polo Ralph Lauren. The code doesn't apply to outlet or already reduced items. Shipping came to €20 for the UK and €48 for the US in our test.",
+  "en": "Veltroni Uomo is a menswear store in Rome that ships worldwide, with shirts, polos, knitwear and suits from brands such as Polo Ralph Lauren. The code doesn't apply to outlet or already reduced items. In our test shipping came to €20 for the UK and €48 for the US.",
   "de": "Veltroni Uomo ist ein Herrenmodegeschäft in Rom mit Hemden, Polos, Strick und Anzügen, unter anderem von Polo Ralph Lauren. Der Code gilt nicht für Outlet und reduzierte Ware. Der Versand nach Deutschland kostete im Test 14 €. Der Shop ist auf Englisch.",
   "fr": "Veltroni Uomo est une boutique de mode masculine à Rome : chemises, polos, mailles et costumes, notamment de Polo Ralph Lauren. Le code ne vaut pas sur l'outlet ni sur les articles déjà remisés. La livraison vers la France coûtait 14 € lors du test. La boutique est en anglais.",
   "es": "Veltroni Uomo es una tienda de moda masculina de Roma con camisas, polos, punto y trajes, entre otros de Polo Ralph Lauren. El código no vale para outlet ni artículos ya rebajados. El envío a España costó 14 € en la prueba. La tienda está en inglés."
@@ -931,5 +931,73 @@
  "reef": {
   "de": "Reef ist für Zehentrenner und Sandalen bekannt und verkauft auch Schuhe und Kleidung. Der Versand nach Deutschland kostet 8 € und ist ab 70 € gratis. In unserem Test galt der Code auch für reduzierte Ware.",
   "fr": "Reef est connue pour ses tongs et sandales, et vend aussi des chaussures et des vêtements. La livraison en France coûte 10 €, offerte dès 70 €. Dans notre test, le code valait aussi sur des articles soldés."
+ },
+ "allies-of-skin": {
+  "en": "Allies of Skin makes skincare with active ingredients such as peptides, retinal and vitamin C. This is its EU store: it ships to Ireland, but not to the UK or US. In our test the code worked on single products, not on sets.",
+  "de": "Allies of Skin macht Hautpflege mit Wirkstoffen wie Peptiden, Retinal und Vitamin C. Ab 100 € ist der Versand gratis. In unserem Test galt der Code für einzelne Produkte, nicht für Sets. Der Shop ist auf Englisch.",
+  "fr": "Allies of Skin propose des soins aux actifs comme les peptides, le rétinal et la vitamine C. La livraison est offerte dès 100 €. Dans notre test, le code valait sur des produits à l'unité, pas sur les coffrets. La boutique est en anglais.",
+  "es": "Allies of Skin hace cuidado de la piel con activos como péptidos, retinal y vitamina C. El envío es gratis desde 100 €. En nuestra prueba el código valió en productos sueltos, no en sets. La tienda está en inglés."
+ },
+ "lumio": {
+  "en": "Lumio designs lights and speakers, such as Lito, a lamp that opens like a book. Standard shipping is free worldwide. In our test the code worked on Lito mini and Lito classic, not on Ovo or accessories.",
+  "de": "Lumio entwirft Leuchten und Lautsprecher, etwa Lito, eine Lampe zum Aufklappen wie ein Buch. Der Standardversand ist gratis. In unserem Test galt der Code für Lito mini und Lito classic, nicht für Ovo und Zubehör. Der Shop ist auf Englisch.",
+  "fr": "Lumio crée des lampes et des enceintes, dont Lito, une lampe qui s'ouvre comme un livre. La livraison standard est offerte. Dans notre test, le code valait sur Lito mini et Lito classic, pas sur Ovo ni les accessoires. La boutique est en anglais.",
+  "es": "Lumio diseña lámparas y altavoces, como Lito, una lámpara que se abre como un libro. El envío estándar es gratis. En nuestra prueba el código valió en Lito mini y Lito classic, no en Ovo ni en accesorios. La tienda está en inglés."
+ },
+ "pearl-smile": {
+  "en": "PearlSmile from Düsseldorf sells fluoride-free tooth powder that helps remove surface stains. Shipping to Ireland is free. In our test the store did not sell to the UK or US, and the whitening gel was excluded.",
+  "de": "PearlSmile aus Düsseldorf verkauft Zahnpulver ohne Fluorid gegen oberflächliche Verfärbungen. Versand und Rückgabe sind in Deutschland gratis. In unserem Test galt der Code nicht für das reduzierte Whitening Gel.",
+  "fr": "PearlSmile, de Düsseldorf, vend une poudre dentaire sans fluor contre les taches en surface. La livraison est offerte dans l'UE. Dans notre test, le code ne valait pas sur le gel blanchissant en promotion. La boutique est en anglais.",
+  "es": "PearlSmile, de Düsseldorf, vende polvo dental sin flúor contra las manchas superficiales. El envío es gratis en la UE. En nuestra prueba el código no valió en el gel blanqueador rebajado. La tienda está en inglés."
+ },
+ "rb-atelier": {
+  "en": "RB Atelier is a Dutch piercing jewellery shop from Utrecht, with nose rings, studs and labrets in silver and 9K or 14K gold. In our test shipping to Ireland cost €5. It does not sell to the UK or US.",
+  "de": "RB Atelier aus Utrecht verkauft Piercingschmuck aus Silber und aus 9 oder 14 Karat Gold: Nasenringe, Stecker und Labrets. In unserem Test kostete der Versand 5 €. Der Shop ist auf Englisch.",
+  "fr": "RB Atelier, à Utrecht, vend des bijoux de piercing en argent et en or 9 ou 14 carats : anneaux de nez, clous et labrets. Dans notre test, la livraison coûtait 5 €. La boutique est en anglais.",
+  "es": "RB Atelier, de Utrecht, vende joyas para piercing de plata y de oro de 9 o 14 quilates: aros de nariz, pendientes y labrets. En nuestra prueba el envío costó 5 €. La tienda está en inglés."
+ },
+ "doiy": {
+  "en": "DOIY is a design brand from Barcelona with playful vases, glasses, candle holders and gifts. In our test shipping to the US was free on an $80 order. Returns are possible within 14 days at your own cost.",
+  "de": "DOIY ist eine Designmarke aus Barcelona mit verspielten Vasen, Gläsern, Kerzenhaltern und Geschenken. In unserem Test war der Versand bei 72 € Bestellwert gratis. Der Shop ist auf Englisch.",
+  "fr": "DOIY est une marque de design de Barcelone : vases, verres, bougeoirs et cadeaux pleins d'humour. Dans notre test, la livraison était offerte pour une commande de 72 €. Les retours sont à vos frais, sous 14 jours.",
+  "es": "DOIY es una marca de diseño de Barcelona con jarrones, vasos, portavelas y regalos divertidos. En nuestra prueba el envío fue gratis con un pedido de 72 €. Tienes 14 días para devolver, a tu cargo."
+ },
+ "tropicfeel": {
+  "en": "Tropicfeel is a Spanish travel brand with water-friendly sneakers, expandable backpacks and layered jackets. In our test the code worked on 4 of 7 products, mostly jackets. Returns cost £10 from the UK.",
+  "de": "Tropicfeel ist eine spanische Reisemarke mit wasserfreundlichen Sneakern, erweiterbaren Rucksäcken und Jacken zum Kombinieren. In unserem Test galt der Code für 4 von 7 Produkten. Eine Rückgabe kostet 15 €. Der Shop ist auf Englisch.",
+  "fr": "Tropicfeel est une marque de voyage espagnole : baskets qui supportent l'eau, sacs à dos extensibles et vestes à superposer. Dans notre test, le code valait sur 4 produits sur 7. Un retour coûte 10 €. La boutique est en anglais.",
+  "es": "Tropicfeel es una marca de viaje española con zapatillas aptas para el agua, mochilas extensibles y chaquetas por capas. En nuestra prueba el código valió en 4 de 7 productos. Devolver cuesta 10 €."
+ },
+ "lefrik": {
+  "en": "Lefrik makes light backpacks and travel bags from recycled materials in a clean Madrid design. UK delivery is free over £50. In our test the code gave no discount on sale items.",
+  "de": "Lefrik aus Madrid macht leichte Rucksäcke und Reisetaschen aus recycelten Materialien. Der Versand ist ab 50 € gratis und du hast 60 Werktage für die Rückgabe. Der Shop ist auf Englisch.",
+  "fr": "Lefrik, à Madrid, conçoit des sacs à dos et sacs de voyage légers en matières recyclées. La livraison est offerte dès 50 € et vous avez 60 jours ouvrés pour un retour. La boutique est en anglais.",
+  "es": "Lefrik, de Madrid, hace mochilas y bolsas de viaje ligeras con materiales reciclados. El envío a la Península es gratis desde 40 € y tienes 60 días laborables para devolver."
+ },
+ "petsdojo": {
+  "en": "Petsdojo from Karlsruhe, Germany, sells raincoats, jumpers, beds and car seats for dogs and cats. In our test shipping to the UK cost £6. You can return items within 30 days at your own cost.",
+  "de": "Petsdojo aus Karlsruhe verkauft Regenjacken, Pullover, Betten und Autositze für Hunde und Katzen. Der Versand kostet 4,99 € und ist ab 99 € gratis. Rückgaben sind 30 Tage lang möglich, auf eigene Kosten.",
+  "fr": "Petsdojo, à Karlsruhe, vend des imperméables, pulls, paniers et sièges auto pour chiens et chats. La livraison coûte 4,99 €, offerte dès 99 €. Les retours sont possibles sous 30 jours, à vos frais.",
+  "es": "Petsdojo, de Karlsruhe, vende chubasqueros, jerséis, camas y asientos de coche para perros y gatos. El envío cuesta 4,99 € y es gratis desde 99 €. La tienda está en inglés."
+ },
+ "theglowk": {
+  "en": "Theglowk ships Korean skincare and make-up from South Korea, with brands such as Anua, Medicube and Round Lab. US shipping costs $15 and is free over $70. In our test the store did not sell to the UK.",
+  "de": "Theglowk verschickt koreanische Hautpflege und Make-up aus Südkorea, von Marken wie Anua und Medicube. Der Versand kostet 15 $ und ist ab 70 $ gratis; Zollkosten können dazukommen. Der Shop ist auf Englisch.",
+  "fr": "Theglowk expédie des soins et du maquillage coréens depuis la Corée du Sud, de marques comme Anua et Medicube. La livraison coûte 15 $, offerte dès 70 $ ; des frais de douane sont possibles. La boutique est en anglais.",
+  "es": "Theglowk envía cosmética y maquillaje coreanos desde Corea del Sur, de marcas como Anua y Medicube. El envío cuesta 15 $ y es gratis desde 70 $; puede haber gastos de aduana. La tienda está en inglés."
+ },
+ "hannah-turner": {
+  "en": "Hannah Turner makes animal-themed ceramics: mugs, bowls, money boxes and wall art. In our test UK delivery was free on a £121 order, while shipping to the US cost $26.",
+  "de": "Hannah Turner ist eine britische Keramikmarke mit Tassen, Schalen und Spardosen in Tierform. In unserem Test kostete der Versand nach Deutschland 21,95 €, der Code lohnt sich also erst bei größeren Bestellungen. Der Shop ist auf Englisch.",
+  "fr": "Hannah Turner est une marque britannique de céramique : tasses, bols et tirelires en forme d'animaux. Dans notre test, la livraison en France coûtait 21,95 € ; le code est donc surtout utile pour une grosse commande. La boutique est en anglais.",
+  "es": "Hannah Turner es una marca británica de cerámica con tazas, cuencos y huchas con forma de animal. En nuestra prueba el envío a España costó 21,95 €, así que el código compensa en pedidos grandes. La tienda está en inglés."
+ },
+ "yumi-skincare": {
+  "de": "Yumi Skincare ist ein niederländischer Shop für koreanische Hautpflege: Seren, Cremes, Reiniger und Masken. Der Versand nach Deutschland kostet 8,95 € und ist ab 80 € gratis. Der Shop ist auf Englisch.",
+  "fr": "Yumi Skincare est une boutique néerlandaise de soins coréens : sérums, crèmes, nettoyants et masques. La livraison en France coûte 11,95 €, offerte dès 80 €. La boutique est en anglais."
+ },
+ "ekselans": {
+  "de": "Ekselans aus Amsterdam verkauft Geschirr, Töpfe, Gläser und Pflege von vor allem türkischen Marken wie Karaca und Paşabahçe. Der Versand nach Deutschland kostet 9,99 € und ist ab 99 € gratis.",
+  "fr": "Ekselans, à Amsterdam, vend de la vaisselle, des casseroles, des verres et des soins de marques surtout turques, comme Karaca et Paşabahçe. La livraison en France coûte 14,99 €, offerte dès 99 €."
  }
 }
