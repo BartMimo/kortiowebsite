@@ -74,3 +74,14 @@ export function withClickRef(
   }
   return url;
 }
+
+// Winkel waar Kortio een vergoeding van krijgt: de winkellink loopt via een netwerk of heeft onze ref.
+export function earnsCommission(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    const { hostname, pathname, searchParams } = new URL(url);
+    return /(^|\.)awin1\.com$/.test(hostname) || (pathname === "/c/" && searchParams.has("wi")) || searchParams.has("ref");
+  } catch {
+    return false;
+  }
+}

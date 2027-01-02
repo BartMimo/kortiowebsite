@@ -61,7 +61,11 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Je kunt de bestelling binnen 14 dagen na ontvangst herroepen. De kosten van de retourzending betaal je zelf.",
       source: "https://powercure.shop/policies/refund-policy",
     },
-    checked: "2026-12-08",
+    shipping: {
+      text: "Verzenden is gratis. Dat geldt voor de hele EU. Bestel je in Nederland op een werkdag voor 13:00, dan heb je je pakket binnen één werkdag.",
+      source: "https://powercure.shop/pages/faq",
+    },
+    checked: "2027-01-02",
   },
   "hans-breuker-art": {
     about: "Hans Breuker maakt kleurrijke pop art op canvas en plexiglas, met thema's als champagne, dineren en muziek.",
@@ -129,7 +133,17 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Je meldt een retour binnen 14 dagen na ontvangst aan via het retourportaal; daarna heb je nog 14 dagen om het pakket terug te sturen.",
       source: "https://kinderkleding.nl/policies/refund-policy",
     },
-    checked: "2026-12-02",
+    shipping: {
+      text: "Verzenden kost €6,49 in Nederland en €8,49 in België; vanaf €75 is het gratis.",
+      source: "https://kinderkleding.nl/policies/shipping-policy",
+    },
+    savings: [
+      {
+        text: "Meld je je aan voor de nieuwsbrief, dan krijg je ook 10% korting.",
+        source: "https://kinderkleding.nl/",
+      },
+    ],
+    checked: "2027-01-02",
   },
   anodyne: {
     about: "Anodyne maakt houdingcorrigerende kleding, zoals het Posture Shirt en de Posture Bra, voor mannen en vrouwen.",
@@ -355,7 +369,11 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Je hebt 14 dagen bedenktijd vanaf de dag nadat je de bestelling hebt ontvangen.",
       source: "https://bb-essentials.nl/policies/refund-policy",
     },
-    checked: "2026-12-01",
+    shipping: {
+      text: "Vanaf €150 is verzenden gratis. De levertijd is gemiddeld 2 tot 4 werkdagen.",
+      source: "https://bb-essentials.nl/policies/shipping-policy",
+    },
+    checked: "2027-01-02",
   },
   svensson: {
     about: "Svensson verkoopt supplementen en functionele voeding, ingedeeld per gezondheidsdoel.",
@@ -363,7 +381,17 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Verzenden binnen Nederland en België kost €6; vanaf €50 is het gratis. Meestal heb je je bestelling binnen 1 tot 2 werkdagen.",
       source: "https://svensson.eu/policies/shipping-policy",
     },
-    checked: "2026-12-01",
+    returns: {
+      text: "Je hebt 14 dagen bedenktijd na ontvangst en meldt je retour per e-mail. De kosten van het terugsturen kunnen voor jou zijn.",
+      source: "https://svensson.eu/policies/refund-policy",
+    },
+    savings: [
+      {
+        text: "Svensson heeft een vaste pagina met aanbiedingen, zoals 1+1 gratis en 2+1 gratis.",
+        source: "https://svensson.eu/pages/aanbiedingen",
+      },
+    ],
+    checked: "2027-01-02",
   },
   workliving: {
     about:
@@ -398,7 +426,11 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Een ongebruikt product kun je binnen 30 dagen na levering terugsturen; meld de retour binnen 7 dagen. Voor een niet-defecte retour gelden restockingkosten (15% bij een ongeopende step).",
       source: "https://www.iscooterglobal.eu/policies/refund-policy",
     },
-    checked: "2026-11-28",
+    shipping: {
+      text: "Voor onder meer de steps W3, W6 en W8 betaal je €25 verzendkosten naar Nederland en België.",
+      source: "https://www.iscooterglobal.eu/policies/shipping-policy",
+    },
+    checked: "2027-01-02",
   },
   finbike: {
     about:
@@ -436,7 +468,11 @@ export const brandContent: Record<string, BrandContent> = {
         "Verzenden kost €4,95; vanaf €60 is het gratis.",
       source: "https://xxlnutrition.com/nl/verzending",
     },
-    checked: "2026-11-27",
+    returns: {
+      text: "Je kunt je bestelling binnen 30 dagen na ontvangst terugsturen. Het geld staat binnen 10 werkdagen na aankomst op je rekening.",
+      source: "https://xxlnutrition.com/nl/retourneren",
+    },
+    checked: "2027-01-02",
   },
   "gina-tricot": {
     about:
@@ -535,7 +571,13 @@ export const brandContent: Record<string, BrandContent> = {
       text: "Je hebt 100 dagen om gratis te ruilen of te retourneren (bezorging op het Nederlandse vasteland), zolang de labels er nog aan zitten.",
       source: "https://www.mrmarvis.com/pages/exchange-returns",
     },
-    checked,
+    savings: [
+      {
+        text: "Schrijf je je voor het eerst in voor de nieuwsbrief, dan krijg je 10% welkomstkorting.",
+        source: "https://www.mrmarvis.com/nl-nl/faq",
+      },
+    ],
+    checked: "2027-01-02",
   },
   "smartphonehoesjes-nl": {
     about:
@@ -2638,7 +2680,15 @@ export const brandContent: Record<string, BrandContent> = {
   "vivid-green": {
     about:
       "Vivid Green verkoopt huishoudproducten, zoals keukenmachines, airfryers, koffieapparaten en stofzuigers.",
-    checked: "2026-11-30",
+    shipping: {
+      text: "Bestellingen worden volgens de winkel op de eerstvolgende werkdag bezorgd. Zijn er verzendkosten, dan zie je die bij het afrekenen.",
+      source: "https://www.vividgreen.nl/policies/shipping-policy",
+    },
+    returns: {
+      text: "Je kunt je bestelling binnen 14 dagen annuleren of retourneren, zolang het product ongebruikt is.",
+      source: "https://www.vividgreen.nl/policies/refund-policy",
+    },
+    checked: "2027-01-02",
   },
   waterdrop: {
     about:
@@ -3416,7 +3466,17 @@ export const brandContent: Record<string, BrandContent> = {
     about: "ENGWE verkoopt elektrische fietsen: vouwfietsen, stadsfietsen en fatbikes, met accu's en accessoires.",
     shipping: { text: "Verzending naar Nederland is gratis. De geschatte levertijd is 7 tot 10 werkdagen.", source: "https://engwe-bikes-eu.com/nl/policies/shipping-policy" },
     returns: { text: "Je kunt binnen 30 dagen na ontvangst een retour aanvragen. Is er niets mis met de fiets, dan rekent de winkel €200 per e-bike en €100 per accu.", source: "https://engwe-bikes-eu.com/policies/refund-policy" },
-    checked: "2026-12-27",
+    savings: [
+      {
+        text: "Met het gratis spaarprogramma van ENGWE verdien je punten met aankopen. Vanaf 2.000 punten wissel je ze in voor korting.",
+        source: "https://engwe-bikes-eu.com/nl/pages/loyalty-program",
+      },
+      {
+        text: "Word je uitgenodigd door iemand die al klant is, dan krijg je een persoonlijke code voor 15% korting. Je mag dan nog niet eerder bij ENGWE hebben besteld.",
+        source: "https://engwe-bikes-eu.com/nl/pages/loyalty-program",
+      },
+    ],
+    checked: "2027-01-02",
   },
   "clearwipe": {
     about: "Clearwipe verkoopt droogdoeken van microvezel en andere schoonmaakspullen voor de badkamer, keuken en ramen. De winkel is van het Amerikaanse Ecomvest LLC.",

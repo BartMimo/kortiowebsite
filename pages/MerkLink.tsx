@@ -13,6 +13,8 @@ import { isCurrentBrand, safeWebURL, withClickRef } from "../lib/catalog";
 import { brandAlias, nameWithAlias } from "../lib/brand-aliases";
 import { brandAnswer, lastTested } from "../lib/brand-answer";
 import { brandContent } from "../lib/brand-content";
+import { questionsFor } from "../lib/brand-questions";
+import { earnsCommission } from "../lib/brand-utils";
 import {
   brandDescription,
   brandTitle,
@@ -55,6 +57,7 @@ export default function MerkLink() {
   const evidence = brand ? testEvidence(brand) : null;
   const answer = brand && !expired ? brandAnswer(brand, offer, evidence) : null;
   const receipt = amounts(evidence);
+  const questions = brand && !expired ? questionsFor(brand) : [];
   // Winkels waar het anders gaat dan met een veld bij het afrekenen, zoals een code die alleen in de app werkt.
   const how =
     evidence?.how ??
@@ -109,14 +112,17 @@ export default function MerkLink() {
   const schema = answer
     ? {
         "@type": "FAQPage",
-        mainEntity: {
-          "@type": "Question",
-          name: answer.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: [answer.text, ...terms.map((t) => `${t.label}: ${t.text}`)].join(" "),
+        mainEntity: [
+          {
+            question: answer.question,
+            answer: [answer.text, ...terms.map((t) => `${t.label}: ${t.text}`)].join(" "),
           },
-        },
+          ...questions,
+        ].map((q) => ({
+          "@type": "Question",
+          name: q.question,
+          acceptedAnswer: { "@type": "Answer", text: q.answer },
+        })),
       }
     : undefined;
 
@@ -288,6 +294,13 @@ export default function MerkLink() {
                   </p>
                 </section>
 
+                {questions.map((q) => (
+                  <section key={q.question} className="mt-10">
+                    <h2 className="mb-3 text-xl font-semibold">{q.question}</h2>
+                    <p>{q.answer}</p>
+                  </section>
+                ))}
+
                 <section className="mt-10">
                   <h2 className="mb-3 text-xl font-semibold">
                     {kind === "code"
@@ -436,6 +449,11 @@ export default function MerkLink() {
                     </li>
                   ))}
                 </ul>
+                {related.some((b) => earnsCommission(b.website_url)) && (
+                  <p className="mt-3 text-xs" style={{ color: "var(--muted)" }}>
+                    Winkels die Kortio een vergoeding betalen, krijgen in dit rijtje voorrang.
+                  </p>
+                )}
                 {category && (
                   <p className="mt-3 text-sm">
                     <Link to={`/kortingscodes/${category.slug}`} className="underline">

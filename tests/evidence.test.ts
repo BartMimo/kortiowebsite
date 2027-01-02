@@ -13,7 +13,7 @@ import { siteOffer } from "../lib/site-offers.ts";
 const all: Record<string, TestEvidence> = JSON.parse(
   readFileSync(new URL("../lib/test-evidence.json", import.meta.url), "utf8"),
 );
-const now = new Date("2026-12-31T10:00:00Z");
+const now = new Date("2027-01-02T10:00:00Z");
 const brandOf = (name: string, e: Partial<TestEvidence>, over: Record<string, unknown> = {}) =>
   ({
     id: name,
@@ -149,7 +149,7 @@ test("an offer that was not running is never promised, and the page says what yo
   };
   const b = brandOf("Rituals", e);
   const answer = brandAnswer(b, offerText(e.discount), e, now);
-  assert.equal(brandTitle(b, now, e), "Rituals kortingscode december 2026: 10% via de app | Kortio");
+  assert.equal(brandTitle(b, now, e), "Rituals kortingscode januari 2027: 10% via de app | Kortio");
   assert.equal(
     brandDescription(b, undefined, now, e),
     "Rituals kortingscode: 10% korting op je eerste bestelling via de app. De studentenkorting van 15% via UNiDAYS liep niet toen we keken.",
@@ -159,7 +159,7 @@ test("an offer that was not running is never promised, and the page says what yo
   assert.equal(answer.checked, "25 december 2026, door Kortio");
   // Zonder alternatief staat er geen korting in de titel.
   const without = { ...e, instead: undefined };
-  assert.equal(brandTitle(b, now, without), "Rituals kortingscode december 2026 | Kortio");
+  assert.equal(brandTitle(b, now, without), "Rituals kortingscode januari 2027 | Kortio");
 });
 
 test("conditions read at the shop are full sentences with a source", () => {

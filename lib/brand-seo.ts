@@ -4,6 +4,7 @@ import type { Brand } from "./catalog.ts";
 import type { BrandContent } from "./brand-content.ts";
 import { brandAlias, nameWithAlias } from "./brand-aliases.ts";
 import { amsterdamDate, dateNL, daysSince, testedWithin } from "./dates.ts";
+import { earnsCommission } from "./brand-utils.ts";
 import { slugify } from "./slug.ts";
 import { plainAmounts } from "./evidence.ts";
 import type { TestEvidence } from "./evidence.ts";
@@ -285,5 +286,9 @@ export function relatedBrands(brand: Brand, brands: Brand[], count = 8, now = ne
   const recent = others
     .filter((b) => b.created_at && daysSince(b.created_at, now) <= RELATED_NEW_DAYS)
     .slice(0, 4);
-  return [...picked, ...recent, ...others.filter((b) => !recent.includes(b))].slice(0, count);
+  // Twee plekken voor winkels met een vergoeding (2-1-2027): Google had toen 15 van die 31 pagina's nog nooit
+  // opgehaald. Ook hier de eerstvolgende in de kring, zodat ze over alle pagina's verdeeld zijn. De pagina meldt dit.
+  const paid = others.filter((b) => earnsCommission(b.website_url) && !recent.includes(b)).slice(0, 2);
+  const first = [...picked, ...paid, ...recent];
+  return [...first, ...others.filter((b) => !first.includes(b))].slice(0, count);
 }
